@@ -58,6 +58,9 @@ export class WebCantoneseModelRunner implements LocalCantoneseModelRunner {
         };
         this.setStatus(next);
       } else if (msg.type === 'result') {
+        if (typeof msg.error === 'string' && msg.error) {
+          console.error('[CantoneseModel] worker infer error:', msg.error);
+        }
         const id = msg.id as number;
         const resolve = this.pending.get(id);
         this.pending.delete(id);

@@ -132,52 +132,6 @@ function computeMaxNewTokens(input: string): number {
   return Math.min(48, Math.max(8, Math.ceil(len * 1.4) + 4));
 }
 
-async function validateSessions(
-  enc: ort.InferenceSession,
-  dec: ort.InferenceSession,
-  tok: T5Gemma2BpeTokenizer,
-): Promise<void> {
-  const inputIds = new ort.Tensor(
-    'int64',
-    BigInt64Array.from([BigInt(tok.bosId), BigInt(tok.eosId)]),
-    [1, 2],
-  );
-  const attnMask = new ort.Tensor('int64', BigInt64Array.from([1n, 1n]), [1, 2]);
-  const emptyKv = new ort.Tensor('float32', new Float32Array(0), [1, 1, 0, HEAD_DIM]);
-  const curIds = new ort.Tensor('int64', BigInt64Array.from([BigInt(tok.bosId)]), [1, 1]);
-  const posIds = new ort.Tensor('int64', BigInt64Array.from([0n]), [1, 1]);
-  let crossKvs: ort.InferenceSession.OnnxValueMapType | null = null;
-  let outs: ort.InferenceSession.OnnxValueMapType | null = null;
-
-  try {
-    crossKvs = await enc.run({ input_ids: inputIds, attention_mask: attnMask });
-    const feed: Record<string, ort.Tensor> = {
-      input_ids: curIds,
-      position_ids: posIds,
-      encoder_attention_mask: attnMask,
-      ...crossKvs,
-    };
-    for (let i = 0; i < NUM_LAYERS; i++) {
-      feed[`past_self_k_${i}`] = emptyKv;
-      feed[`past_self_v_${i}`] = emptyKv;
-    }
-    outs = await dec.run(feed);
-    if (!outs.logits) throw new Error('Warmup missing logits output');
-  } finally {
-    if (outs) {
-      for (const v of Object.values(outs)) v.dispose();
-    }
-    if (crossKvs) {
-      for (const v of Object.values(crossKvs)) v.dispose();
-    }
-    posIds.dispose();
-    curIds.dispose();
-    emptyKv.dispose();
-    attnMask.dispose();
-    inputIds.dispose();
-  }
-}
-
 async function initModels(msg: InitMessage): Promise<void> {
   const base = msg.repoBaseUrl.endsWith('/') ? msg.repoBaseUrl : `${msg.repoBaseUrl}/`;
   const tLoadStart = performance.now();
@@ -232,10 +186,13 @@ async function initModels(msg: InitMessage): Promise<void> {
     try {
       encSession = await ort.InferenceSession.create(buffers.encoder!, webGpuOpts);
       decSession = await ort.InferenceSession.create(buffers.decoder!, webGpuOpts);
-      await validateSessions(encSession, decSession, tokenizer);
+      const probe = await runInfer('這個多少錢');
+      if (!probe || !/[\u3400-\u9fff]/.test(probe) || probe === '這個多少錢') {
+        throw new Error(`Unexpected WebGPU probe output: "${probe}"`);
+      }
       activeBackend = 'webgpu';
     } catch (err) {
-      console.warn('[CantoneseModel] WebGPU init/warmup failed, falling back to WASM:', err);
+      console.warn('[CantoneseModel] WebGPU probe failed, falling back to WASM:', err);
       await encSession?.release().catch(() => {});
       await decSession?.release().catch(() => {});
       encSession = null;
@@ -301,7 +258,7 @@ async function runInfer(src: string): Promise<string> {
 
     const logitsTensor = outs.logits;
     if (!logitsTensor) throw new Error('Missing logits output');
-    const rawLogits = logitsTensor.data as Float32Array;
+    const rawLogits = (await logitsTensor.getData()) as Float32Array;
     const vocabLen = tokenizer.vocabSize;
     const startOffset = rawLogits.length > vocabLen ? rawLogits.length - vocabLen : 0;
     const stepLogits = Float32Array.from(rawLogits.subarray(startOffset));
