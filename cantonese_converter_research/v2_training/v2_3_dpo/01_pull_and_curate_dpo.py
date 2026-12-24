@@ -60,7 +60,13 @@ def pull_from_worker(endpoint: str, token: str, since_id: int = 0) -> list[dict[
     base = endpoint.rstrip("/")
     while True:
         url = f"{base}/api/export?since_id={cursor}&limit=1000"
-        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "User-Agent": "cantonese-dpo-curator/1.0",
+            },
+        )
         with urllib.request.urlopen(req, timeout=30) as r:
             body = r.read().decode("utf-8")
         batch = [json.loads(line) for line in body.splitlines() if line.strip()]
