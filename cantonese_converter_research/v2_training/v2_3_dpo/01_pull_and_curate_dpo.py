@@ -8,13 +8,17 @@ Workflow:
      to produce authentic Hong Kong colloquial Cantonese references (`chosen`).
      Recommended winner from `teacher_benchmark_report.md` on `sctsvr1`:
        ./llama.cpp/build/bin/llama-server \\
-         -m <path/to/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf> \\
-         --host 127.0.0.1 --port 18090 -c 4096 -ngl 999 --split-mode layer --jinja
+         -m <path/to/DeepSeek-V4.1-Flash-1214-Q8_0-00001-of-00009.gguf> \\
+         --host 127.0.0.1 --port 18090 -c 4096 -ngl 999 --split-mode layer --lazy-mode auto --jinja
      Then run this script with:
        --base-url http://127.0.0.1:18090/v1
   4. Validate every `chosen` candidate deterministically (0 simplified leak, 100% G2P,
      no polarity flip, length bounds).
-  5. Keep pairs where the deployed model's output (`rejected`) differs materially from `chosen`,
+  5. Run bidirectional position-debiased Judge Margin Filtering (enabled by default;
+     disable with `--no-judge-filter` for ablations) so equivalent paraphrases
+     (`margin_tie`) and cases where the deployed model beats the teacher (`teacher_worse`)
+     are excluded from DPO training pairs.
+  6. Keep only strict teacher wins where `chosen` differs materially from `rejected`,
      splitting out a deterministic holdout slice for regression gating.
 """
 
@@ -49,6 +53,20 @@ SYSTEM_PROMPT = (
     "如果輸入已經係地道香港粵語、菜名或專有名詞，請原樣輸出。"
 )
 
+JUDGE_SYSTEM = (
+    "你係一位嚴格嘅香港母語粵語評審。你會見到一句中文原文，同埋兩個粵語改寫答案 A 同 B。\n"
+    "請根據「地道香港口語程度、語意忠實度（唔好漏意或反轉否定）、自然度同埋菜名/地名/已是粵語時嘅保留準確度」揀出較好嘅一個。\n"
+    "只輸出單一字母：A、B 或 T（平手/難分高下）。唔好加任何解釋或標點。"
+)
+
+
+def parse_judge_verdict(raw: str) -> str:
+    text = raw.upper().strip()
+    for ch in text:
+        if ch in ("A", "B", "T"):
+            return ch
+    return "T"
+
 
 def norm_text(s: str) -> str:
     return re.sub(r"[\s。？！，、；：,.!?;:~～…\"'“”‘’「」『』（）()]+", "", s.strip())
@@ -79,15 +97,22 @@ def pull_from_worker(endpoint: str, token: str, since_id: int = 0) -> list[dict[
     return rows
 
 
-def call_openai_compat(base_url: str, model: str, text: str, api_key: str = "local") -> str:
+def call_openai_compat_chat(
+    base_url: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    api_key: str = "local",
+    max_tokens: int = 96,
+) -> str:
     url = base_url.rstrip("/") + "/chat/completions"
     base_payload: dict[str, Any] = {
         "model": model,
         "temperature": 0.0,
-        "max_tokens": 96,
+        "max_tokens": max_tokens,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": text},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
         ],
     }
     headers = {
@@ -106,9 +131,26 @@ def call_openai_compat(base_url: str, model: str, text: str, api_key: str = "loc
         with urllib.request.urlopen(req, timeout=120) as r:
             data = json.loads(r.read().decode("utf-8"))
     raw = str(data["choices"][0]["message"]["content"] or "").strip()
-    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+    return re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+
+
+def call_openai_compat(base_url: str, model: str, text: str, api_key: str = "local") -> str:
+    raw = call_openai_compat_chat(base_url, model, SYSTEM_PROMPT, text, api_key=api_key, max_tokens=96)
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
     return lines[0].strip('"“”\'「」『』') if lines else ""
+
+
+def judge_openai_compat(
+    base_url: str,
+    model: str,
+    src: str,
+    a_text: str,
+    b_text: str,
+    api_key: str = "local",
+) -> str:
+    user = f"原文：{src}\n答案 A：{a_text}\n答案 B：{b_text}"
+    raw = call_openai_compat_chat(base_url, model, JUDGE_SYSTEM, user, api_key=api_key, max_tokens=8)
+    return parse_judge_verdict(raw)
 
 
 def load_local_teacher(model_id: str):
@@ -120,10 +162,10 @@ def load_local_teacher(model_id: str):
         model_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True
     ).eval()
 
-    def infer(text: str) -> str:
+    def run_chat(system_prompt: str, user_prompt: str, max_new_tokens: int) -> str:
         msgs = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": text},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
         ]
         try:
             prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
@@ -131,13 +173,20 @@ def load_local_teacher(model_id: str):
             prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
         inp = tok(prompt, return_tensors="pt").to(model.device)
         with torch.no_grad():
-            out = model.generate(**inp, max_new_tokens=96, do_sample=False, pad_token_id=tok.eos_token_id)
+            out = model.generate(**inp, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=tok.eos_token_id)
         gen = tok.decode(out[0][inp["input_ids"].shape[-1] :], skip_special_tokens=True)
-        gen = re.sub(r"<think>.*?</think>", "", gen, flags=re.DOTALL).strip()
-        lines = [ln.strip() for ln in gen.splitlines() if ln.strip()]
+        return re.sub(r"<think>.*?</think>", "", gen, flags=re.DOTALL).strip()
+
+    def infer(text: str) -> str:
+        raw = run_chat(SYSTEM_PROMPT, text, max_new_tokens=96)
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
         return lines[0].strip('"“”\'「」『』') if lines else ""
 
-    return infer
+    def judge(src: str, a_text: str, b_text: str) -> str:
+        user = f"原文：{src}\n答案 A：{a_text}\n答案 B：{b_text}"
+        return parse_judge_verdict(run_chat(JUDGE_SYSTEM, user, max_new_tokens=8))
+
+    return infer, judge
 
 
 def main() -> int:
@@ -153,10 +202,15 @@ def main() -> int:
     )
     parser.add_argument(
         "--teacher-model",
-        default="unsloth/DeepSeek-V4.1-Flash-1214-GGUF:UD-Q2_K_XL",
+        default="unsloth/DeepSeek-V4.1-Flash-1214-GGUF:Q8_0",
     )
     parser.add_argument("--out-dir", type=Path, default=HERE / "curated_data")
     parser.add_argument("--holdout-pct", type=int, default=10)
+    parser.add_argument(
+        "--no-judge-filter",
+        action="store_true",
+        help="Disable bidirectional position-debiased Judge Margin Filtering (for ablations).",
+    )
     args = parser.parse_args()
 
     if args.input_jsonl:
@@ -194,13 +248,22 @@ def main() -> int:
     if args.base_url:
         api_key = os.environ.get("TEACHER_API_KEY", "local")
         teacher_fn = lambda t: call_openai_compat(args.base_url, args.teacher_model, t, api_key)
+        judge_fn = lambda src, a, b: judge_openai_compat(args.base_url, args.teacher_model, src, a, b, api_key)
     else:
-        teacher_fn = load_local_teacher(args.teacher_model)
+        teacher_fn, judge_fn = load_local_teacher(args.teacher_model)
 
     validator = G2PValidator()
     train_pairs: list[dict[str, str]] = []
     holdout_pairs: list[dict[str, str]] = []
-    dropped = {"same": 0, "simp": 0, "g2p": 0, "polarity": 0, "len": 0}
+    dropped = {
+        "same": 0,
+        "simp": 0,
+        "g2p": 0,
+        "polarity": 0,
+        "len": 0,
+        "margin_tie": 0,
+        "teacher_worse": 0,
+    }
 
     for item in candidates:
         src_s2t = safe_s2t(item["input"])
@@ -228,6 +291,16 @@ def main() -> int:
         if check_polarity_flip(src_s2t, chosen) is not None:
             dropped["polarity"] += 1
             continue
+
+        if not args.no_judge_filter:
+            v1 = judge_fn(src_s2t, rejected_s2t, chosen)  # A=rejected, B=chosen
+            v2 = judge_fn(src_s2t, chosen, rejected_s2t)  # A=chosen, B=rejected
+            if v1 == "A" and v2 == "B":
+                dropped["teacher_worse"] += 1
+                continue
+            if not (v1 == "B" and v2 == "A"):
+                dropped["margin_tie"] += 1
+                continue
 
         pair = {"src": src_s2t, "chosen": chosen, "rejected": rejected_s2t}
         bucket = int(hashlib.sha256(src_s2t.encode("utf-8")).hexdigest()[:8], 16) % 100

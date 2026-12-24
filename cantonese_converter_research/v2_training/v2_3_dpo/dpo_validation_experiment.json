@@ -1,0 +1,1039 @@
+{
+  "teacher_model": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF:Q8_0",
+  "teacher_eval_mini": {
+    "exact_variant_pct": 22.0,
+    "clean_cjk_chrf_c6w0": 66.63,
+    "pos_chrf2": 59.69,
+    "neg_verbatim_count": 15,
+    "p50_latency_ms": 379.9
+  },
+  "curation": {
+    "judge_margin_filter": true,
+    "n_train_filtered": 38,
+    "n_train_unfiltered": 132,
+    "n_holdout": 8,
+    "dropped": {
+      "same": 43,
+      "simp": 0,
+      "g2p": 0,
+      "polarity": 0,
+      "len": 0,
+      "margin_tie": 104,
+      "teacher_worse": 7
+    },
+    "judge_samples": {
+      "strict_win": [
+        {
+          "src": "這杯奶茶可以去冰嗎",
+          "chosen": "呢杯奶茶可唔可以走冰？",
+          "rejected": "呢杯奶茶可唔可以去冰？",
+          "ab": "B",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "這道菜是現做的還是提前做好的",
+          "chosen": "呢道菜係即叫即做定係預先做好嘅？",
+          "rejected": "呢道菜係即叫定係早煮好嘅",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "幫我把牛排煎到七成熟",
+          "chosen": "幫我將塊牛扒煎到七成熟",
+          "rejected": "唔該幫我煎到牛扒",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問現在還有早餐供應嗎",
+          "chosen": "請問而家仲有冇早餐供應呀",
+          "rejected": "請問而家仲有得早餐？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我要兩籠蝦餃和一份腸粉",
+          "chosen": "我要兩籠蝦餃同埋一份腸粉",
+          "rejected": "我要兩籠蝦餃同一份腸粉",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這杯咖啡太苦了，能給點糖漿嗎",
+          "chosen": "呢杯咖啡太苦喇，可唔可以畀啲糖漿我呀？",
+          "rejected": "呢杯咖啡太苦，可唔可以畀多啲糖漿我呀？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問這裡幾點開始午市套餐",
+          "chosen": "請問呢度幾點開始有午市套餐？",
+          "rejected": "請問呢度幾點開始午市套餐",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我想預定今晚七點四個人的位置",
+          "chosen": "我想訂今晚七點四位嘅位",
+          "rejected": "我想預定今晚七點四個人的位",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "麻煩幫我把桌子擦一下",
+          "chosen": "唔該幫我抹一抹張枱",
+          "rejected": "唔該幫我抹一張枱",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問去銅鑼灣應該從哪個出口出去",
+          "chosen": "請問去銅鑼灣應該由邊個出口出去？",
+          "rejected": "請問去銅鑼灣應該喺邊個出口出去",
+          "ab": "B",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "請問從這裡打車到太平山頂大概要多少錢",
+          "chosen": "請問由呢度搭的士去太平山頂大概要幾多錢？",
+          "rejected": "請問由呢度搭車去太平山頂大概要幾多錢",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問紅綠燈前面可以左轉嗎",
+          "chosen": "請問紅綠燈前面可唔可以左轉？",
+          "rejected": "請問紅綠燈前面可以左轉嗎",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問這個巴士站還有最後一班車嗎",
+          "chosen": "請問呢個巴士站仲有冇尾班車呀",
+          "rejected": "請問呢個巴士站仲有得尾班車？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我坐過站了，要怎麼坐回去",
+          "chosen": "我坐過咗站，要點樣坐返轉頭",
+          "rejected": "我坐過閘喇，要點樣坐返去",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問這趟船幾點開航",
+          "chosen": "請問呢班船幾點開航",
+          "rejected": "請問呢趟船幾點開航",
+          "ab": "B",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "電梯壞了嗎，有扶手電梯嗎",
+          "chosen": "部𨋢壞咗呀？有冇扶手電梯呀？",
+          "rejected": "升降機壞咗未，有扶手升降",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問停車場收費怎麼計算",
+          "chosen": "請問停車場收費點計？",
+          "rejected": "請問停車場幾錢使唔使計",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問行李託運超重怎麼付費",
+          "chosen": "請問行李託運超重點樣俾錢？",
+          "rejected": "請問行李託運超重點樣使錢",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "司機，在前面銀行門口停一下",
+          "chosen": "司機，喺前面銀行門口停一停",
+          "rejected": "司機，前面銀行門口停一停",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個款式是今年新款還是去年的",
+          "chosen": "呢個款式係今年新款定係去年嘅",
+          "rejected": "呢個款係今年新款定年去年的",
+          "ab": "B",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "這雙運動鞋穿起來有點擠腳",
+          "chosen": "呢對波鞋着落有啲頂腳",
+          "rejected": "呢對波著落有啲逼腳，著上嚟有啲燶。",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "有沒有更透氣的純棉襪子",
+          "chosen": "有冇透氣啲嘅純棉襪？",
+          "rejected": "有冇透氣啲嘅粉棉襪？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問這台手機支持香港的電話卡嗎",
+          "chosen": "請問呢部手機支唔支援香港嘅電話卡？",
+          "rejected": "請問呢部手機支援唔支援港嘅電話卡？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "有沒有不犯困的止咳糖漿",
+          "chosen": "有冇唔會眼瞓嘅止咳糖漿",
+          "rejected": "有冇唔傷眼嘅止咳糖漿",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個護膚品適合敏感肌使用嗎",
+          "chosen": "呢隻護膚品啱唔啱敏感肌用㗎？",
+          "rejected": "呢隻護膚品適合敏感肌？",
+          "ab": "B",
+          "ba": "A",
+          "split": "train"
+        }
+      ],
+      "margin_tie": [
+        {
+          "src": "老闆，給我來一份叉燒雙拼飯",
+          "chosen": "老闆，畀我嚟一份叉燒雙拼飯",
+          "rejected": "老細，畀份叉燒雙拼飯我啦",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我們三個人，請問需要等位多久",
+          "chosen": "我哋三個人，請問要等位等幾耐",
+          "rejected": "我哋三個人，請問要等幾耐先至得？",
+          "ab": "A",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "請問這裡有沒有兒童座椅",
+          "chosen": "請問呢度有冇兒童座椅",
+          "rejected": "請問呢度有冇BB椅？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我要一杯熱鴛鴦，不要加糖",
+          "chosen": "我要一杯熱鴛鴦，唔要加糖",
+          "rejected": "我要杯熱鴛鴦，唔要加糖",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個湯裡面有沒有放花生",
+          "chosen": "呢個湯入面有冇落花生",
+          "rejected": "呢個湯入面有冇放花生",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我過敏，不能吃海鮮和蝦",
+          "chosen": "我敏感，食唔到海鮮同蝦",
+          "rejected": "我過敏，唔食得海鮮同蝦",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "麻煩幫我換一個乾淨的碗",
+          "chosen": "唔該幫我換過隻乾淨嘅碗",
+          "rejected": "唔該幫我換隻乾淨嘅碗",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個套餐包含飲料嗎",
+          "chosen": "呢個套餐包唔包飲品㗎？",
+          "rejected": "呢個套餐包唔包飲嘢飲？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我想再加一碗白米飯和一份青菜",
+          "chosen": "我想再加多一碗白飯同埋一份青菜",
+          "rejected": "我想再加碗白飯同一份青菜",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "不好意思，你上錯菜了，我點的不是這個",
+          "chosen": "唔好意思，你上錯菜喇，我點嘅唔係呢個",
+          "rejected": "唔好意思，你上錯餸，我叫嘅唔係呢個",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個可以做不辣的嗎",
+          "chosen": "呢個可唔可以做唔辣㗎？",
+          "rejected": "呢個可唔可以整唔辣㗎？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這裡的奶茶茶味很濃，真好喝",
+          "chosen": "呢度嘅奶茶茶味好濃，真係好好飲",
+          "rejected": "呢度嘅奶茶茶味好濃，真係好飲",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "麻煩把賬單分開算一下",
+          "chosen": "唔該幫我分開張單計吖",
+          "rejected": "唔該將張單分開計嚇",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問這裡需要收服務費嗎",
+          "chosen": "請問呢度要唔要收服務費㗎？",
+          "rejected": "請問呢度使唔使畀服務費㗎？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我們可以打包剩下的菜嗎",
+          "chosen": "我哋可唔可以打包啲剩餸呀",
+          "rejected": "我哋可唔可以拎走剩低嘅餸？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "門口排隊的號碼怎麼領取",
+          "chosen": "門口排隊嘅號碼點樣攞？",
+          "rejected": "門口排隊嘅號點攞",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這個甜品是不是太甜了",
+          "chosen": "呢個甜品係咪太甜呀",
+          "rejected": "呢個甜品係咪太甜",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這碗麵可以換成河粉或者米粉嗎",
+          "chosen": "呢碗麵可唔可以轉河粉或者米粉呀",
+          "rejected": "呢碗麵可唔可以轉河粉或者米粉？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我想買兩個菠蘿包帶走吃",
+          "chosen": "我想買兩個菠蘿包攞走食",
+          "rejected": "我想買兩個菠蘿包拎走食",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "請問有推薦的招牌菜嗎",
+          "chosen": "請問有冇推薦嘅招牌菜呀",
+          "rejected": "請問有冇推介嘅招牌菜？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這盤燒鴨賣完了嗎",
+          "chosen": "呢碟燒鴨賣晒未呀",
+          "rejected": "呢碟燒鴨賣晒未",
+          "ab": "A",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "請幫我拿一個打包盒和吸管",
+          "chosen": "唔該幫我攞個外賣盒同埋飲管",
+          "rejected": "唔該幫我拎個外賣盒同飲管",
+          "ab": "A",
+          "ba": "A",
+          "split": "holdout"
+        },
+        {
+          "src": "我剛吃完，等會兒再結賬",
+          "chosen": "我啱啱食完，等陣先埋單",
+          "rejected": "我啱啱食完，等陣先埋單啦",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "我把手機落在出租車上了，怎麼辦",
+          "chosen": "我漏咗部手機喺的士度，點算好",
+          "rejected": "我唔小心留低部手機喺的士上面，點算好？",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        },
+        {
+          "src": "這張地鐵單程票怎麼使用",
+          "chosen": "呢張地鐵單程票點用㗎？",
+          "rejected": "呢張地鐵單程票點樣用",
+          "ab": "A",
+          "ba": "A",
+          "split": "train"
+        }
+      ],
+      "teacher_worse": [
+        {
+          "src": "請問去海洋公園要坐幾號線",
+          "chosen": "請問去海洋公園要坐幾號線",
+          "rejected": "請問去海洋公園要搭幾號線",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        },
+        {
+          "src": "登機口在哪個航站樓",
+          "chosen": "登機口喺邊個航站樓",
+          "rejected": "登機閘喺邊個客運大樓",
+          "ab": "A",
+          "ba": "B",
+          "split": "holdout"
+        },
+        {
+          "src": "請問這件外套可以試穿嗎",
+          "chosen": "請問呢件外套可唔可以試穿呀",
+          "rejected": "唔該，呢件外套可唔可以試身？",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        },
+        {
+          "src": "這個充電寶可以帶上飛機嗎",
+          "chosen": "呢個尿袋可以帶上飛機嗎",
+          "rejected": "呢個尿袋可唔可以帶上飛機？",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        },
+        {
+          "src": "麻煩給我拿一瓶未開封的新貨",
+          "chosen": "唔該幫我攞一瓶未開封嘅新貨",
+          "rejected": "唔該幫我拎支未開封嘅新貨",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        },
+        {
+          "src": "請問這裡的插座電壓是多少伏",
+          "chosen": "請問呢度嘅插座電壓係幾多伏",
+          "rejected": "請問呢度嘅插蘇電壓係幾多伏",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        },
+        {
+          "src": "我覺得價格有點太貴了，再看看別家吧",
+          "chosen": "我覺得價錢有啲太貴，睇下第二間啦",
+          "rejected": "我覺得價錢有啲太貴，再睇下第二間啦",
+          "ab": "A",
+          "ba": "B",
+          "split": "train"
+        }
+      ]
+    }
+  },
+  "train_logs": {
+    "dpo_e2_lr5e6": {
+      "steps": 5,
+      "elapsed_sec": 13.6,
+      "history": [
+        {
+          "step": 1,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 0.7439,
+          "margin": 0.0,
+          "grad_norm": 5.7812,
+          "lr": 5e-06
+        },
+        {
+          "step": 2,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 1.1882,
+          "margin": 0.0,
+          "grad_norm": 5.7188,
+          "lr": 4.267766952966369e-06
+        },
+        {
+          "step": 3,
+          "epoch": 2,
+          "dpo_loss": 0.6842,
+          "nll_loss": 0.6944,
+          "margin": 0.0181,
+          "grad_norm": 5.0625,
+          "lr": 2.5e-06
+        },
+        {
+          "step": 4,
+          "epoch": 2,
+          "dpo_loss": 0.6776,
+          "nll_loss": 0.7222,
+          "margin": 0.0316,
+          "grad_norm": 3.6406,
+          "lr": 7.322330470336314e-07
+        },
+        {
+          "step": 5,
+          "epoch": 2,
+          "dpo_loss": 0.672,
+          "nll_loss": 1.4662,
+          "margin": 0.0431,
+          "grad_norm": 5.0938,
+          "lr": 0.0
+        }
+      ]
+    },
+    "dpo_e3_lr3e6": {
+      "steps": 8,
+      "elapsed_sec": 19.4,
+      "history": [
+        {
+          "step": 1,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 0.7439,
+          "margin": 0.0,
+          "grad_norm": 7.5938,
+          "lr": 3e-06
+        },
+        {
+          "step": 2,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 1.1882,
+          "margin": 0.0,
+          "grad_norm": 7.4375,
+          "lr": 2.851453301853629e-06
+        },
+        {
+          "step": 3,
+          "epoch": 2,
+          "dpo_loss": 0.6904,
+          "nll_loss": 0.79,
+          "margin": 0.0055,
+          "grad_norm": 6.6875,
+          "lr": 2.4352347027881005e-06
+        },
+        {
+          "step": 4,
+          "epoch": 2,
+          "dpo_loss": 0.6862,
+          "nll_loss": 0.824,
+          "margin": 0.014,
+          "grad_norm": 5.5312,
+          "lr": 1.8337814009344715e-06
+        },
+        {
+          "step": 5,
+          "epoch": 2,
+          "dpo_loss": 0.684,
+          "nll_loss": 1.7198,
+          "margin": 0.0184,
+          "grad_norm": 7.4062,
+          "lr": 1.1662185990655286e-06
+        },
+        {
+          "step": 6,
+          "epoch": 3,
+          "dpo_loss": 0.6808,
+          "nll_loss": 0.6734,
+          "margin": 0.0249,
+          "grad_norm": 5.125,
+          "lr": 5.647652972118998e-07
+        },
+        {
+          "step": 7,
+          "epoch": 3,
+          "dpo_loss": 0.6803,
+          "nll_loss": 0.6204,
+          "margin": 0.026,
+          "grad_norm": 6.3125,
+          "lr": 1.4854669814637145e-07
+        }
+      ]
+    },
+    "dpo_unfiltered_e2_lr5e6": {
+      "steps": 17,
+      "elapsed_sec": 42.4,
+      "history": [
+        {
+          "step": 1,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 0.6541,
+          "margin": 0.0,
+          "grad_norm": 4.625,
+          "lr": 5e-06
+        },
+        {
+          "step": 2,
+          "epoch": 1,
+          "dpo_loss": 0.6931,
+          "nll_loss": 0.6033,
+          "margin": 0.0,
+          "grad_norm": 4.7812,
+          "lr": 4.9519632010080765e-06
+        },
+        {
+          "step": 3,
+          "epoch": 1,
+          "dpo_loss": 0.6907,
+          "nll_loss": 0.6921,
+          "margin": 0.0049,
+          "grad_norm": 3.9531,
+          "lr": 4.809698831278217e-06
+        },
+        {
+          "step": 4,
+          "epoch": 1,
+          "dpo_loss": 0.693,
+          "nll_loss": 0.7161,
+          "margin": 0.0004,
+          "grad_norm": 3.8594,
+          "lr": 4.578674030756364e-06
+        },
+        {
+          "step": 5,
+          "epoch": 1,
+          "dpo_loss": 0.6882,
+          "nll_loss": 0.7288,
+          "margin": 0.0099,
+          "grad_norm": 6.4062,
+          "lr": 4.267766952966369e-06
+        },
+        {
+          "step": 6,
+          "epoch": 1,
+          "dpo_loss": 0.689,
+          "nll_loss": 0.6092,
+          "margin": 0.0083,
+          "grad_norm": 4.9688,
+          "lr": 3.888925582549006e-06
+        },
+        {
+          "step": 7,
+          "epoch": 1,
+          "dpo_loss": 0.6926,
+          "nll_loss": 0.5559,
+          "margin": 0.0011,
+          "grad_norm": 4.2188,
+          "lr": 3.4567085809127247e-06
+        },
+        {
+          "step": 8,
+          "epoch": 1,
+          "dpo_loss": 0.6868,
+          "nll_loss": 0.5829,
+          "margin": 0.0128,
+          "grad_norm": 4.0,
+          "lr": 2.9877258050403214e-06
+        },
+        {
+          "step": 9,
+          "epoch": 2,
+          "dpo_loss": 0.6715,
+          "nll_loss": 1.1313,
+          "margin": 0.044,
+          "grad_norm": 4.9062,
+          "lr": 2.5e-06
+        },
+        {
+          "step": 10,
+          "epoch": 2,
+          "dpo_loss": 0.6904,
+          "nll_loss": 0.2457,
+          "margin": 0.0054,
+          "grad_norm": 3.2812,
+          "lr": 2.01227419495968e-06
+        },
+        {
+          "step": 11,
+          "epoch": 2,
+          "dpo_loss": 0.6793,
+          "nll_loss": 0.5206,
+          "margin": 0.0279,
+          "grad_norm": 4.0625,
+          "lr": 1.5432914190872757e-06
+        },
+        {
+          "step": 12,
+          "epoch": 2,
+          "dpo_loss": 0.6899,
+          "nll_loss": 0.2485,
+          "margin": 0.0066,
+          "grad_norm": 3.5469,
+          "lr": 1.1110744174509952e-06
+        },
+        {
+          "step": 13,
+          "epoch": 2,
+          "dpo_loss": 0.6837,
+          "nll_loss": 0.7593,
+          "margin": 0.019,
+          "grad_norm": 3.875,
+          "lr": 7.322330470336314e-07
+        },
+        {
+          "step": 14,
+          "epoch": 2,
+          "dpo_loss": 0.6781,
+          "nll_loss": 0.6573,
+          "margin": 0.0305,
+          "grad_norm": 3.9062,
+          "lr": 4.2132596924363666e-07
+        },
+        {
+          "step": 15,
+          "epoch": 2,
+          "dpo_loss": 0.6746,
+          "nll_loss": 0.4643,
+          "margin": 0.0377,
+          "grad_norm": 3.125,
+          "lr": 1.9030116872178317e-07
+        },
+        {
+          "step": 16,
+          "epoch": 2,
+          "dpo_loss": 0.6771,
+          "nll_loss": 0.4576,
+          "margin": 0.0325,
+          "grad_norm": 3.3594,
+          "lr": 4.8036798991923925e-08
+        }
+      ]
+    }
+  },
+  "selected_candidate": "dpo_e3_lr3e6",
+  "evaluations": {
+    "baseline_v2_2": {
+      "eval_mini": {
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 16.0,
+        "pos_chrf_c6w0": 63.62,
+        "neg_preservation_pct": 100.0,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "dpo_holdout": {
+        "n": 8,
+        "exact_match_pct": 25.0,
+        "chrf_c6w0": 75.26,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "gate_passed": true
+    },
+    "dpo_e2_lr5e6": {
+      "eval_mini": {
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 16.0,
+        "pos_chrf_c6w0": 63.88,
+        "neg_preservation_pct": 100.0,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "dpo_holdout": {
+        "n": 8,
+        "exact_match_pct": 25.0,
+        "chrf_c6w0": 71.83,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "gate_passed": true
+    },
+    "dpo_e3_lr3e6": {
+      "eval_mini": {
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 16.0,
+        "pos_chrf_c6w0": 63.88,
+        "neg_preservation_pct": 100.0,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "dpo_holdout": {
+        "n": 8,
+        "exact_match_pct": 25.0,
+        "chrf_c6w0": 75.26,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "gate_passed": true
+    },
+    "dpo_unfiltered_e2_lr5e6": {
+      "eval_mini": {
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 12.0,
+        "pos_chrf_c6w0": 64.73,
+        "neg_preservation_pct": 100.0,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "dpo_holdout": {
+        "n": 8,
+        "exact_match_pct": 25.0,
+        "chrf_c6w0": 75.62,
+        "simp_leaks": 0,
+        "g2p_fails": 0,
+        "polarity_flips": 0
+      },
+      "gate_passed": true
+    }
+  },
+  "blind_judge": {
+    "filtered_candidate": "dpo_e3_lr3e6",
+    "filtered": {
+      "eval_mini": {
+        "n_changed": 2,
+        "dpo_win": 0,
+        "base_win": 0,
+        "tie": 2,
+        "items": [
+          {
+            "src": "我可以試穿一下這雙鞋子嗎",
+            "base": "我可唔可以試着對鞋？",
+            "dpo": "我可唔可以試着下呢對鞋？",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "不好意思，我聽不懂廣東話，請說慢一點",
+            "base": "唔好意思，我聽唔明廣東話，可唔可以講慢啲呀？",
+            "dpo": "唔好意思，我聽唔明廣東話，可唔可以講慢啲？",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          }
+        ]
+      },
+      "dpo_holdout": {
+        "n_changed": 0,
+        "dpo_win": 0,
+        "base_win": 0,
+        "tie": 0,
+        "items": []
+      }
+    },
+    "unfiltered_candidate": "dpo_unfiltered_e2_lr5e6",
+    "unfiltered": {
+      "eval_mini": {
+        "n_changed": 8,
+        "dpo_win": 0,
+        "base_win": 0,
+        "tie": 8,
+        "items": [
+          {
+            "src": "請問地鐵站在哪裡",
+            "base": "請問地鐵站喺邊度呀？",
+            "dpo": "請問地鐵站喺邊度",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "我要在這個站轉乘荃灣線",
+            "base": "我要喺呢個站轉荃灣線",
+            "dpo": "我要喺呢個站轉乘荃灣線",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "我可以試穿一下這雙鞋子嗎",
+            "base": "我可唔可以試着對鞋？",
+            "dpo": "我可唔可以試着下呢對鞋？",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "不好意思，我聽不懂廣東話，請說慢一點",
+            "base": "唔好意思，我聽唔明廣東話，可唔可以講慢啲呀？",
+            "dpo": "唔好意思，我聽唔明廣東話，可唔可以講慢啲？",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "非常感謝你的幫忙",
+            "base": "多謝你幫手呀",
+            "dpo": "多謝你幫手",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "現在幾點了",
+            "base": "而家幾點喇",
+            "dpo": "而家幾點",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "别生气了，大家随便聊聊天",
+            "base": "唔好嬲啦，大家傾下偈啦。",
+            "dpo": "唔好嬲啦，大家隨便傾下偈啦",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          },
+          {
+            "src": "如果沒什麼事，我就先回家了",
+            "base": "如果冇乜事，我就先返屋企喇",
+            "dpo": "如果冇乜嘢，我就先返屋企喇",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          }
+        ]
+      },
+      "dpo_holdout": {
+        "n_changed": 1,
+        "dpo_win": 0,
+        "base_win": 0,
+        "tie": 1,
+        "items": [
+          {
+            "src": "這個款式是今年新款還是去年的",
+            "base": "呢個款係今年新款定係去年嗰啲",
+            "dpo": "呢個款係今年新款定係去年",
+            "ab": "A",
+            "ba": "A",
+            "outcome": "tie"
+          }
+        ]
+      }
+    }
+  },
+  "sample_diffs": {
+    "eval_mini_all_changed": [
+      {
+        "src": "我可以試穿一下這雙鞋子嗎",
+        "base": "我可唔可以試着對鞋？",
+        "dpo": "我可唔可以試着下呢對鞋？"
+      },
+      {
+        "src": "不好意思，我聽不懂廣東話，請說慢一點",
+        "base": "唔好意思，我聽唔明廣東話，可唔可以講慢啲呀？",
+        "dpo": "唔好意思，我聽唔明廣東話，可唔可以講慢啲？"
+      }
+    ],
+    "dpo_holdout_all_changed": [],
+    "unfiltered_eval_mini_all_changed": [
+      {
+        "src": "請問地鐵站在哪裡",
+        "base": "請問地鐵站喺邊度呀？",
+        "dpo": "請問地鐵站喺邊度"
+      },
+      {
+        "src": "我要在這個站轉乘荃灣線",
+        "base": "我要喺呢個站轉荃灣線",
+        "dpo": "我要喺呢個站轉乘荃灣線"
+      },
+      {
+        "src": "我可以試穿一下這雙鞋子嗎",
+        "base": "我可唔可以試着對鞋？",
+        "dpo": "我可唔可以試着下呢對鞋？"
+      },
+      {
+        "src": "不好意思，我聽不懂廣東話，請說慢一點",
+        "base": "唔好意思，我聽唔明廣東話，可唔可以講慢啲呀？",
+        "dpo": "唔好意思，我聽唔明廣東話，可唔可以講慢啲？"
+      },
+      {
+        "src": "非常感謝你的幫忙",
+        "base": "多謝你幫手呀",
+        "dpo": "多謝你幫手"
+      },
+      {
+        "src": "現在幾點了",
+        "base": "而家幾點喇",
+        "dpo": "而家幾點"
+      },
+      {
+        "src": "别生气了，大家随便聊聊天",
+        "base": "唔好嬲啦，大家傾下偈啦。",
+        "dpo": "唔好嬲啦，大家隨便傾下偈啦"
+      },
+      {
+        "src": "如果沒什麼事，我就先回家了",
+        "base": "如果冇乜事，我就先返屋企喇",
+        "dpo": "如果冇乜嘢，我就先返屋企喇"
+      }
+    ],
+    "unfiltered_dpo_holdout_all_changed": [
+      {
+        "src": "這個款式是今年新款還是去年的",
+        "base": "呢個款係今年新款定係去年嗰啲",
+        "dpo": "呢個款係今年新款定係去年"
+      }
+    ]
+  }
+}
