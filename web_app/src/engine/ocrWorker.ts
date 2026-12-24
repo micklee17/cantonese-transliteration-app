@@ -279,10 +279,8 @@ function ctcGreedyDecode(
 }
 
 async function initOcr(msg: InitMsg): Promise<void> {
-  const isolated = typeof self !== 'undefined' && Boolean((self as unknown as { crossOriginIsolated?: boolean }).crossOriginIsolated);
-  const hw = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
   ort.env.wasm.simd = true;
-  ort.env.wasm.numThreads = isolated ? Math.min(4, Math.max(2, hw)) : 1;
+  ort.env.wasm.numThreads = 1;
   ort.env.wasm.proxy = false;
 
   const [detBuf, recBuf, keysBuf] = await Promise.all([

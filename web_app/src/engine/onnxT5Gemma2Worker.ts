@@ -132,16 +132,58 @@ function computeMaxNewTokens(input: string): number {
   return Math.min(48, Math.max(8, Math.ceil(len * 1.4) + 4));
 }
 
+async function validateSessions(
+  enc: ort.InferenceSession,
+  dec: ort.InferenceSession,
+  tok: T5Gemma2BpeTokenizer,
+): Promise<void> {
+  const inputIds = new ort.Tensor(
+    'int64',
+    BigInt64Array.from([BigInt(tok.bosId), BigInt(tok.eosId)]),
+    [1, 2],
+  );
+  const attnMask = new ort.Tensor('int64', BigInt64Array.from([1n, 1n]), [1, 2]);
+  const emptyKv = new ort.Tensor('float32', new Float32Array(0), [1, 1, 0, HEAD_DIM]);
+  const curIds = new ort.Tensor('int64', BigInt64Array.from([BigInt(tok.bosId)]), [1, 1]);
+  const posIds = new ort.Tensor('int64', BigInt64Array.from([0n]), [1, 1]);
+  let crossKvs: ort.InferenceSession.OnnxValueMapType | null = null;
+  let outs: ort.InferenceSession.OnnxValueMapType | null = null;
+
+  try {
+    crossKvs = await enc.run({ input_ids: inputIds, attention_mask: attnMask });
+    const feed: Record<string, ort.Tensor> = {
+      input_ids: curIds,
+      position_ids: posIds,
+      encoder_attention_mask: attnMask,
+      ...crossKvs,
+    };
+    for (let i = 0; i < NUM_LAYERS; i++) {
+      feed[`past_self_k_${i}`] = emptyKv;
+      feed[`past_self_v_${i}`] = emptyKv;
+    }
+    outs = await dec.run(feed);
+    if (!outs.logits) throw new Error('Warmup missing logits output');
+  } finally {
+    if (outs) {
+      for (const v of Object.values(outs)) v.dispose();
+    }
+    if (crossKvs) {
+      for (const v of Object.values(crossKvs)) v.dispose();
+    }
+    posIds.dispose();
+    curIds.dispose();
+    emptyKv.dispose();
+    attnMask.dispose();
+    inputIds.dispose();
+  }
+}
+
 async function initModels(msg: InitMessage): Promise<void> {
   const base = msg.repoBaseUrl.endsWith('/') ? msg.repoBaseUrl : `${msg.repoBaseUrl}/`;
   const tLoadStart = performance.now();
 
-  const isolated = typeof self !== 'undefined' && Boolean((self as unknown as { crossOriginIsolated?: boolean }).crossOriginIsolated);
-  const hw = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
-  const threads = isolated ? Math.min(4, Math.max(2, hw)) : 1;
-
   ort.env.wasm.simd = true;
-  ort.env.wasm.numThreads = threads;
+  ort.env.wasm.numThreads = 1;
   ort.env.wasm.proxy = false;
 
   const files = [
@@ -168,18 +210,47 @@ async function initModels(msg: InitMessage): Promise<void> {
   const tokText = new TextDecoder('utf-8').decode(buffers.tokenizer);
   tokenizer = T5Gemma2BpeTokenizer.fromJsonString(tokText);
 
-  activeBackend = 'wasm';
+  const hasWebGpu =
+    typeof navigator !== 'undefined' &&
+    'gpu' in navigator &&
+    Boolean(
+      await (navigator as { gpu?: { requestAdapter?: () => Promise<unknown> } }).gpu
+        ?.requestAdapter?.()
+        .catch(() => null),
+    );
 
-  const opts: ort.InferenceSession.SessionOptions = {
+  const wasmOpts: ort.InferenceSession.SessionOptions = {
     executionProviders: ['wasm'],
     graphOptimizationLevel: 'all',
   };
 
-  encSession = await ort.InferenceSession.create(buffers.encoder!, opts);
-  decSession = await ort.InferenceSession.create(buffers.decoder!, opts);
+  if (hasWebGpu) {
+    const webGpuOpts: ort.InferenceSession.SessionOptions = {
+      executionProviders: ['webgpu', 'wasm'],
+      graphOptimizationLevel: 'all',
+    };
+    try {
+      encSession = await ort.InferenceSession.create(buffers.encoder!, webGpuOpts);
+      decSession = await ort.InferenceSession.create(buffers.decoder!, webGpuOpts);
+      await validateSessions(encSession, decSession, tokenizer);
+      activeBackend = 'webgpu';
+    } catch (err) {
+      console.warn('[CantoneseModel] WebGPU init/warmup failed, falling back to WASM:', err);
+      await encSession?.release().catch(() => {});
+      await decSession?.release().catch(() => {});
+      encSession = null;
+      decSession = null;
+    }
+  }
+
+  if (!encSession || !decSession) {
+    activeBackend = 'wasm';
+    encSession = await ort.InferenceSession.create(buffers.encoder!, wasmOpts);
+    decSession = await ort.InferenceSession.create(buffers.decoder!, wasmOpts);
+  }
 
   console.info(
-    `[CantoneseModel] ready backend=${activeBackend} threads=${threads} isolated=${isolated} load=${Math.round(performance.now() - tLoadStart)}ms`,
+    `[CantoneseModel] ready backend=${activeBackend} threads=1 webgpu_probe=${hasWebGpu} load=${Math.round(performance.now() - tLoadStart)}ms`,
   );
   post({ type: 'status', status: 'ready', backend: activeBackend });
 }
