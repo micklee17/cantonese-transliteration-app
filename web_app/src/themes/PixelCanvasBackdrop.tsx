@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { FestiveTheme } from './festiveThemes.ts';
+import type { ColorScheme, FestiveTheme } from './festiveThemes.ts';
 
 interface Particle {
   x: number;
@@ -13,10 +13,11 @@ interface Particle {
 
 interface Props {
   theme: FestiveTheme;
+  colorScheme: ColorScheme;
   enabled: boolean;
 }
 
-export function PixelCanvasBackdrop({ theme, enabled }: Props) {
+export function PixelCanvasBackdrop({ theme, colorScheme, enabled }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -28,6 +29,9 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const palette = theme.palettes[colorScheme];
+    const baseAlpha = colorScheme === 'light' ? 0.16 : 0.24;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -57,15 +61,14 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
     const step = () => {
       tick++;
       ctx.clearRect(0, 0, width, height);
-      ctx.globalAlpha = 0.24;
+      ctx.globalAlpha = baseAlpha;
 
       if (theme.particleKind === 'moon') {
-        // Subtle pixel full moon in top-right sky
-        ctx.fillStyle = theme.colors.particle;
-        ctx.globalAlpha = 0.14;
+        ctx.fillStyle = palette.particle;
+        ctx.globalAlpha = colorScheme === 'light' ? 0.1 : 0.14;
         ctx.fillRect(width - 76, 84, 36, 36);
         ctx.fillRect(width - 80, 90, 44, 24);
-        ctx.globalAlpha = 0.24;
+        ctx.globalAlpha = baseAlpha;
       }
 
       for (const p of particles) {
@@ -84,7 +87,7 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
 
         const px = Math.round(p.x / 2) * 2;
         const py = Math.round(p.y / 2) * 2;
-        ctx.fillStyle = p.alt ? theme.colors.particleAlt : theme.colors.particle;
+        ctx.fillStyle = p.alt ? palette.particleAlt : palette.particle;
 
         if (theme.particleKind === 'snow') {
           ctx.fillRect(px, py, p.size, p.size);
@@ -94,7 +97,7 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
           }
         } else if (theme.particleKind === 'lantern') {
           ctx.fillRect(px, py, 8, 10);
-          ctx.fillStyle = theme.colors.particleAlt;
+          ctx.fillStyle = palette.particleAlt;
           ctx.fillRect(px + 2, py + 10, 4, 3);
         } else if (theme.particleKind === 'firework') {
           ctx.fillRect(px, py, p.size, p.size);
@@ -125,7 +128,7 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
     };
-  }, [theme, enabled]);
+  }, [theme, colorScheme, enabled]);
 
   if (!enabled || !theme.supportsFx) return null;
 

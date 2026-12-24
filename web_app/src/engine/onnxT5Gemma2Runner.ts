@@ -12,6 +12,7 @@ export class WebCantoneseModelRunner implements LocalCantoneseModelRunner {
   private status: LocalModelStatusEvent = { status: 'idle' };
   private readonly listeners = new Set<(s: LocalModelStatusEvent) => void>();
   private readonly pending = new Map<number, (text: string | null) => void>();
+  private readonly cache = new Map<string, string>();
   private nextId = 1;
   private readonly repoBaseUrl: string;
 
@@ -74,13 +75,20 @@ export class WebCantoneseModelRunner implements LocalCantoneseModelRunner {
   }
 
   async rewrite(input: string): Promise<string | null> {
-    if (!input.trim() || !this.worker || this.status.status !== 'ready') {
+    const key = input.trim();
+    if (!key) return null;
+    const hit = this.cache.get(key);
+    if (hit !== undefined) return hit;
+    if (!this.worker || this.status.status !== 'ready') {
       return null;
     }
     return new Promise<string | null>((resolve) => {
       const id = this.nextId++;
-      this.pending.set(id, resolve);
-      this.worker!.postMessage({ type: 'infer', id, input });
+      this.pending.set(id, (text) => {
+        if (text) this.cache.set(key, text);
+        resolve(text);
+      });
+      this.worker!.postMessage({ type: 'infer', id, input: key });
     });
   }
 }

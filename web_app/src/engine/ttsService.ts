@@ -16,6 +16,16 @@ export class WebCantoneseTtsService {
     }
   }
 
+  /** Eagerly warms up browser speech synthesis voices (preferring zh-HK / yue-HK). */
+  warmup(): void {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      this.pickVoice();
+    } catch {
+      // ignore voice enumeration errors
+    }
+  }
+
   private pickVoice(): void {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import type { UiStrings } from '../i18n/uiStrings.ts';
 import type { TelemetryService } from '../engine/telemetryService.ts';
 import type { CantoneseTransliterationPipeline } from '../engine/transliterationPipeline.ts';
 import type { WebCantoneseTtsService } from '../engine/ttsService.ts';
@@ -9,7 +8,24 @@ import {
   type LocalModelStatusEvent,
   type TransliterationResult,
 } from '../engine/types.ts';
-import { IconClose, IconCopy, IconPaste, IconSpeaker, IconStop } from './PixelIcons.tsx';
+import type { UiStrings } from '../i18n/uiStrings.ts';
+import {
+  addHistoryEntry,
+  clearHistory,
+  loadHistory,
+  removeHistoryEntry,
+  type HistoryEntry,
+} from '../utils/historyStore.ts';
+import {
+  IconClose,
+  IconCopy,
+  IconDino,
+  IconHistory,
+  IconMouth,
+  IconPaste,
+  IconSpeaker,
+  IconStop,
+} from './PixelIcons.tsx';
 import { RubyTextView } from './RubyTextView.tsx';
 
 interface Props {
@@ -20,6 +36,7 @@ interface Props {
   strings: UiStrings;
   text: string;
   onTextChange: (next: string) => void;
+  onOpenDino: () => void;
   onToast: (msg: string) => void;
 }
 
@@ -31,16 +48,21 @@ export function TextInputScreen({
   strings,
   text,
   onTextChange,
+  onOpenDino,
   onToast,
 }: Props) {
-  const [colloquial, setColloquial] = useState(true);
-  const [isInferring, setIsInferring] = useState(false);
+  // Default is Written Cantonese; tapping the mouth icon activates Spoken Cantonese
+  const [colloquial, setColloquial] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
   const [activeTtsText, setActiveTtsText] = useState<string | null>(ttsService.getActiveText());
   const [ttsRate, setTtsRate] = useState<number>(ttsService.getRate());
   const [result, setResult] = useState<TransliterationResult>(() =>
-    pipeline.transliterateSync(text, true),
+    pipeline.transliterateSync(text, false),
   );
   const reqIdRef = useRef(0);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const instantSpokenRef = useRef(false);
 
   const speedOptions = [
     { label: strings.speedSlow, value: 0.72 },
@@ -55,32 +77,58 @@ export function TextInputScreen({
     });
   }, [ttsService]);
 
+  // Auto-size textarea smoothly when text is present
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    if (!text.trim()) {
+      el.style.height = '';
+      return;
+    }
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(260, Math.max(68, el.scrollHeight))}px`;
+  }, [text]);
+
   useEffect(() => {
     const reqId = ++reqIdRef.current;
     const syncRes = pipeline.transliterateSync(text, colloquial);
     setResult(syncRes);
-    setIsInferring(false);
 
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      instantSpokenRef.current = false;
+      return;
+    }
+
+    const histTimer = setTimeout(() => {
+      if (reqId === reqIdRef.current) {
+        setHistory(addHistoryEntry(text, syncRes.processedText));
+      }
+    }, 1500);
 
     if (colloquial && modelStatus.status === 'ready') {
+      const delay = instantSpokenRef.current ? 0 : 220;
+      instantSpokenRef.current = false;
       const timer = setTimeout(async () => {
         if (reqId !== reqIdRef.current) return;
-        setIsInferring(true);
         try {
           const asyncRes = await pipeline.transliterate(text, true);
           if (reqId !== reqIdRef.current) return;
-          setIsInferring(false);
           setResult(asyncRes);
+          setHistory(addHistoryEntry(text, asyncRes.processedText));
           telemetry.scheduleTextEvent(text, asyncRes.processedText, asyncRes.stage);
         } catch {
-          if (reqId === reqIdRef.current) setIsInferring(false);
+          // Silently fall back to sync result
         }
-      }, 240);
-      return () => clearTimeout(timer);
+      }, delay);
+      return () => {
+        clearTimeout(histTimer);
+        clearTimeout(timer);
+      };
     }
 
+    instantSpokenRef.current = false;
     telemetry.scheduleTextEvent(text, syncRes.processedText, syncRes.stage);
+    return () => clearTimeout(histTimer);
   }, [text, colloquial, pipeline, modelStatus.status, telemetry]);
 
   const hasInput = text.trim().length > 0;
@@ -93,11 +141,15 @@ export function TextInputScreen({
     norm(result.processedText).length > 0;
   const fullText = result.processedText.trim();
   const isSpeakingFull = activeTtsText === fullText;
+  const showHistory = !hasInput && isFocused && history.length > 0;
 
   const handlePaste = async () => {
     try {
       const pasted = (await navigator.clipboard.readText()).trim();
-      if (pasted) onTextChange(pasted);
+      if (pasted) {
+        onTextChange(pasted);
+        textareaRef.current?.focus();
+      }
     } catch {
       onToast(strings.pasteManual);
     }
@@ -114,34 +166,32 @@ export function TextInputScreen({
     }
   };
 
-  const dotClass =
-    isInferring || modelStatus.status === 'loading' || modelStatus.status === 'downloading'
-      ? 'loading'
-      : modelStatus.status === 'ready'
-        ? 'ready'
-        : modelStatus.status === 'error'
-          ? 'error'
-          : 'idle';
-
-  const progressBadge =
-    modelStatus.status === 'downloading'
-      ? ` ${Math.round((modelStatus.progress ?? 0) * 100)}%`
-      : '';
+  const toggleSpoken = () => {
+    ttsService.stop();
+    if (!colloquial) instantSpokenRef.current = true;
+    setColloquial((v) => !v);
+  };
 
   return (
-    <main className="input-screen">
-      <section className="px-card">
+    <main className={`input-screen${!hasInput ? ' input-empty' : ''}`}>
+      <section className={`px-card input-card${!hasInput ? ' input-card-hero' : ''}`}>
         <div className="input-row">
           <textarea
-            className="px-textarea"
+            ref={textareaRef}
+            className={`px-textarea${!hasInput ? ' hero-textarea' : ''}`}
             value={text}
             onChange={(e) => onTextChange(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => {
+              // Small delay lets clicks on history items register before hiding
+              setTimeout(() => setIsFocused(false), 160);
+            }}
             placeholder={strings.inputPlaceholder}
-            rows={3}
+            rows={hasInput ? 2 : 3}
             aria-label={strings.inputPlaceholder}
           />
-          <div className="input-side-actions">
-            {hasInput && (
+          {hasInput && (
+            <div className="input-side-actions">
               <button
                 type="button"
                 className="px-btn px-btn-icon"
@@ -150,56 +200,95 @@ export function TextInputScreen({
                 onClick={() => {
                   ttsService.stop();
                   onTextChange('');
+                  textareaRef.current?.focus();
                 }}
               >
                 <IconClose size={14} />
               </button>
-            )}
+              <button
+                type="button"
+                className="px-btn px-btn-icon"
+                aria-label={strings.paste}
+                title={strings.paste}
+                onClick={handlePaste}
+              >
+                <IconPaste size={14} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Inline History inside the big box when focused & empty */}
+        {showHistory && (
+          <div className="history-panel" data-testid="history-list">
+            <div className="history-header">
+              <span>{strings.history}</span>
+              <button
+                type="button"
+                className="history-clear-btn"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setHistory(clearHistory())}
+              >
+                {strings.clearHistory}
+              </button>
+            </div>
+            <div className="history-list">
+              {history.map((item) => (
+                <div key={item.text} className="history-item">
+                  <button
+                    type="button"
+                    className="history-item-main"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      onTextChange(item.text);
+                      setIsFocused(false);
+                    }}
+                  >
+                    <IconHistory size={14} className="history-icon" />
+                    <div className="history-texts">
+                      <span className="history-src">{item.text}</span>
+                      {item.preview && item.preview !== item.text && (
+                        <span className="history-preview">{item.preview}</span>
+                      )}
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    className="history-del-btn"
+                    aria-label={strings.clear}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => setHistory(removeHistoryEntry(item.text))}
+                  >
+                    <IconClose size={11} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Google Translate-style bottom bar inside empty hero box + Dino easter egg */}
+        {!hasInput && (
+          <div className="input-hero-footer">
+            <button type="button" className="px-btn" onClick={handlePaste}>
+              <IconPaste size={14} />
+              <span>{strings.paste}</span>
+            </button>
             <button
               type="button"
-              className="px-btn px-btn-icon"
-              aria-label={strings.paste}
-              title={strings.paste}
-              onClick={handlePaste}
+              className="dino-trigger"
+              aria-label={strings.dinoTitle}
+              title={strings.dinoTitle}
+              onClick={onOpenDino}
             >
-              <IconPaste size={14} />
+              <IconDino size={20} />
             </button>
           </div>
-        </div>
+        )}
       </section>
 
       {hasInput && (
         <section className={`px-card${hasPron ? ' px-card-accent' : ''}`}>
-          {/* Spoken / Written switch inside the output card */}
-          <div className="output-header-row">
-            <div className="seg-group" role="group" aria-label={`${strings.spoken} / ${strings.written}`}>
-              <button
-                type="button"
-                className={`seg-btn${colloquial ? ' active' : ''}`}
-                aria-pressed={colloquial}
-                onClick={() => {
-                  ttsService.stop();
-                  setColloquial(true);
-                }}
-              >
-                <span>{strings.spoken}</span>
-                <span className={`status-dot ${dotClass}`} aria-hidden="true" />
-                {progressBadge && <span className="status-pct">{progressBadge}</span>}
-              </button>
-              <button
-                type="button"
-                className={`seg-btn${!colloquial ? ' active' : ''}`}
-                aria-pressed={!colloquial}
-                onClick={() => {
-                  ttsService.stop();
-                  setColloquial(false);
-                }}
-              >
-                {strings.written}
-              </button>
-            </div>
-          </div>
-
           <RubyTextView
             result={result}
             mode="mandarinPinyin"
@@ -221,7 +310,7 @@ export function TextInputScreen({
                     key={opt.value}
                     type="button"
                     className={`px-btn${Math.abs(ttsRate - opt.value) < 0.05 ? ' px-btn-primary' : ''}`}
-                    style={{ fontSize: 12, padding: '6px 10px' }}
+                    style={{ fontSize: 12, padding: '6px 9px' }}
                     onClick={() => ttsService.setRate(opt.value)}
                   >
                     {opt.label}
@@ -229,6 +318,17 @@ export function TextInputScreen({
                 ))}
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  className={`px-btn${colloquial ? ' px-btn-primary' : ''}`}
+                  aria-pressed={colloquial}
+                  aria-label={strings.spoken}
+                  title={strings.spokenTip}
+                  data-testid="spoken-mouth-btn"
+                  onClick={toggleSpoken}
+                >
+                  <IconMouth size={16} />
+                </button>
                 <button
                   type="button"
                   className="px-btn px-btn-primary"

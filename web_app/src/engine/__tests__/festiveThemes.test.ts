@@ -1,19 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   detectActiveFestival,
+  FESTIVE_THEMES,
   getAvailableThemes,
   resolveActiveTheme,
 } from '../../themes/festiveThemes.ts';
 
 describe('Themes & festival-only visibility', () => {
-  it('activates Christmas theme on 2026-12-24 and exposes 4 themes', () => {
-    const date = new Date(2026, 11, 24);
+  it('activates Christmas theme on 2026-12-25 and exposes default + christmas', () => {
+    const date = new Date(2026, 11, 25);
     expect(detectActiveFestival(date)).toBe('christmas');
     expect(resolveActiveTheme('auto', date).id).toBe('christmas');
     expect(getAvailableThemes(date).map((t) => t.id)).toEqual([
-      'clean',
-      'cartoon',
-      'geek-terminal',
+      'default',
       'christmas',
     ]);
   });
@@ -33,23 +32,24 @@ describe('Themes & festival-only visibility', () => {
     expect(detectActiveFestival(new Date(2027, 0, 1))).toBe('new-year');
   });
 
-  it('hides all festival themes and defaults to clean on ordinary days', () => {
+  it('hides all festival themes and defaults to terminal on ordinary days', () => {
     const date = new Date(2026, 5, 15);
     expect(detectActiveFestival(date)).toBeNull();
-    expect(resolveActiveTheme('auto', date).id).toBe('clean');
-    expect(getAvailableThemes(date).map((t) => t.id)).toEqual([
-      'clean',
-      'cartoon',
-      'geek-terminal',
-    ]);
+    expect(resolveActiveTheme('auto', date).id).toBe('default');
+    expect(getAvailableThemes(date).map((t) => t.id)).toEqual(['default']);
     // Stored inactive festival theme falls back cleanly
-    expect(resolveActiveTheme('christmas', date).id).toBe('clean');
+    expect(resolveActiveTheme('christmas', date).id).toBe('default');
   });
 
-  it('respects permanent manual theme override even during a festival', () => {
-    const date = new Date(2026, 11, 24);
-    expect(resolveActiveTheme('clean', date).id).toBe('clean');
-    expect(resolveActiveTheme('cartoon', date).id).toBe('cartoon');
-    expect(resolveActiveTheme('geek-terminal', date).id).toBe('geek-terminal');
+  it('handles legacy theme preferences and provides dark/light palettes', () => {
+    const ordinary = new Date(2026, 5, 15);
+    const xmas = new Date(2026, 11, 25);
+    expect(resolveActiveTheme('clean', ordinary).id).toBe('default');
+    expect(resolveActiveTheme('cartoon', xmas).id).toBe('christmas');
+    expect(resolveActiveTheme('geek-terminal', xmas).id).toBe('default');
+    for (const theme of Object.values(FESTIVE_THEMES)) {
+      expect(theme.palettes.dark.bg).not.toBe(theme.palettes.light.bg);
+      expect(theme.palettes.dark.text).not.toBe(theme.palettes.light.text);
+    }
   });
 });

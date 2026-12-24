@@ -1,4 +1,4 @@
-import type { UiStrings, UiLocale } from '../i18n/uiStrings.ts';
+import type { UiLocale, UiStrings } from '../i18n/uiStrings.ts';
 import {
   getAvailableThemes,
   type FestiveTheme,
@@ -18,29 +18,6 @@ interface Props {
   onImproveModelChange: (enabled: boolean) => void;
   fxEnabled: boolean;
   onFxChange: (enabled: boolean) => void;
-}
-
-function ToggleSwitch({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (next: boolean) => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      className={`px-switch${checked ? ' on' : ''}`}
-      onClick={() => onChange(!checked)}
-    >
-      <span className="px-switch-knob" />
-    </button>
-  );
 }
 
 export function SettingsModal({
@@ -81,13 +58,13 @@ export function SettingsModal({
           </button>
         </div>
 
-        {/* Language Toggle (Default Simplified, switchable to Traditional) */}
-        <div className="setting-row">
-          <span>{strings.language}</span>
-          <div className="seg-group" role="group" aria-label={strings.language}>
+        {/* Language selection */}
+        <div>
+          <div className="setting-label">{strings.language}</div>
+          <div className="chip-grid">
             <button
               type="button"
-              className={`seg-btn${locale === 'zh-Hans' ? ' active' : ''}`}
+              className={`px-btn px-chip${locale === 'zh-Hans' ? ' px-btn-primary selected' : ''}`}
               aria-pressed={locale === 'zh-Hans'}
               onClick={() => onLocaleChange('zh-Hans')}
             >
@@ -95,7 +72,7 @@ export function SettingsModal({
             </button>
             <button
               type="button"
-              className={`seg-btn${locale === 'zh-Hant' ? ' active' : ''}`}
+              className={`px-btn px-chip${locale === 'zh-Hant' ? ' px-btn-primary selected' : ''}`}
               aria-pressed={locale === 'zh-Hant'}
               onClick={() => onLocaleChange('zh-Hant')}
             >
@@ -104,15 +81,15 @@ export function SettingsModal({
           </div>
         </div>
 
-        {/* Theme Picker: Permanent styles + active festival ONLY */}
+        {/* Theme selection: Default terminal + active festival only */}
         <div>
           <div className="setting-label">{strings.theme}</div>
-          <div className="theme-grid">
+          <div className="chip-grid">
             {availableThemes.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                className={`px-btn theme-pill${activeTheme.id === t.id ? ' px-btn-primary' : ''}`}
+                className={`px-btn px-chip${activeTheme.id === t.id ? ' px-btn-primary selected' : ''}`}
                 aria-pressed={activeTheme.id === t.id}
                 onClick={() => onSelectTheme(t.id)}
               >
@@ -123,27 +100,25 @@ export function SettingsModal({
           </div>
         </div>
 
-        {/* Single clean toggle, default ON, zero extra text */}
-        <div className="setting-row">
-          <span>{strings.improveModel}</span>
-          <ToggleSwitch
-            checked={improveModel}
-            onChange={onImproveModelChange}
-            label={strings.improveModel}
-          />
+        {/* Selectable preference buttons (no repetitive toggle switches) */}
+        <div className="chip-grid">
+          <button
+            type="button"
+            className={`px-btn px-chip${improveModel ? ' px-btn-primary selected' : ''}`}
+            aria-pressed={improveModel}
+            onClick={() => onImproveModelChange(!improveModel)}
+          >
+            {strings.improveModel}
+          </button>
+          <button
+            type="button"
+            className={`px-btn px-chip${fxEnabled ? ' px-btn-primary selected' : ''}`}
+            aria-pressed={fxEnabled}
+            onClick={() => onFxChange(!fxEnabled)}
+          >
+            {strings.fx}
+          </button>
         </div>
-
-        {/* FX toggle shown only when the active theme supports particles */}
-        {activeTheme.supportsFx && (
-          <div className="setting-row">
-            <span>{strings.fx}</span>
-            <ToggleSwitch
-              checked={fxEnabled}
-              onChange={onFxChange}
-              label={strings.fx}
-            />
-          </div>
-        )}
       </div>
     </div>
   );

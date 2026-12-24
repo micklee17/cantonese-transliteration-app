@@ -12,13 +12,17 @@ export interface UiStrings {
   langHans: string;
   langHant: string;
   theme: string;
+  lightMode: string;
+  darkMode: string;
   improveModel: string;
   fx: string;
   inputPlaceholder: string;
   clear: string;
   paste: string;
+  history: string;
+  clearHistory: string;
   spoken: string;
-  written: string;
+  spokenTip: string;
   speedSlow: string;
   speedNormal: string;
   speedFast: string;
@@ -51,10 +55,11 @@ export interface UiStrings {
   readAll: string;
   copyAll: string;
   loading: string;
+  dinoTitle: string;
+  dinoHint: string;
+  dinoRestart: string;
   themes: {
-    clean: string;
-    cartoon: string;
-    'geek-terminal': string;
+    default: string;
     christmas: string;
     'lunar-new-year': string;
     'new-year': string;
@@ -73,13 +78,17 @@ const ZH_HANS: UiStrings = {
   langHans: '简体',
   langHant: '繁體',
   theme: '主题',
+  lightMode: '浅色模式',
+  darkMode: '深色模式',
   improveModel: '改进模型',
   fx: '动效',
   inputPlaceholder: '输入中文',
   clear: '清除',
   paste: '粘贴',
+  history: '历史记录',
+  clearHistory: '清空',
   spoken: '口语',
-  written: '书面',
+  spokenTip: '切换粤语口语',
   speedSlow: '慢',
   speedNormal: '中',
   speedFast: '快',
@@ -112,10 +121,11 @@ const ZH_HANS: UiStrings = {
   readAll: '朗读全部',
   copyAll: '复制全部',
   loading: '加载中...',
+  dinoTitle: 'CANTON-DINO',
+  dinoHint: '点击或按空格跳跃',
+  dinoRestart: '再来一局',
   themes: {
-    clean: '简洁',
-    cartoon: '卡通',
-    'geek-terminal': '终端',
+    default: '默认',
     christmas: '圣诞',
     'lunar-new-year': '春节',
     'new-year': '元旦',
@@ -134,13 +144,17 @@ const ZH_HANT: UiStrings = {
   langHans: '简体',
   langHant: '繁體',
   theme: '主題',
+  lightMode: '淺色模式',
+  darkMode: '深色模式',
   improveModel: '改進模型',
   fx: '動效',
   inputPlaceholder: '輸入中文',
   clear: '清除',
   paste: '貼上',
+  history: '歷史紀錄',
+  clearHistory: '清空',
   spoken: '口語',
-  written: '書面',
+  spokenTip: '切換粵語口語',
   speedSlow: '慢',
   speedNormal: '中',
   speedFast: '快',
@@ -173,10 +187,11 @@ const ZH_HANT: UiStrings = {
   readAll: '朗讀全部',
   copyAll: '複製全部',
   loading: '載入中...',
+  dinoTitle: 'CANTON-DINO',
+  dinoHint: '點擊或按空白鍵跳躍',
+  dinoRestart: '再來一局',
   themes: {
-    clean: '簡潔',
-    cartoon: '卡通',
-    'geek-terminal': '終端',
+    default: '默認',
     christmas: '聖誕',
     'lunar-new-year': '新年',
     'new-year': '元旦',

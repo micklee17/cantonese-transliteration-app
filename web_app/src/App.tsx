@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CameraScanScreen } from './components/CameraScanScreen.tsx';
-import { IconCamera, IconGear, IconKeyboard } from './components/PixelIcons.tsx';
+import { PixelDinoGame } from './components/PixelDinoGame.tsx';
+import {
+  IconCamera,
+  IconGear,
+  IconKeyboard,
+  IconMoon,
+  IconSun,
+} from './components/PixelIcons.tsx';
 import { SettingsModal } from './components/SettingsModal.tsx';
 import { TextInputScreen } from './components/TextInputScreen.tsx';
 import { loadCantonesePipeline } from './engine/engineLoader.ts';
@@ -23,6 +30,7 @@ import {
 import {
   applyThemeCssVars,
   resolveActiveTheme,
+  type ColorScheme,
   type ThemeId,
   type ThemePreference,
 } from './themes/festiveThemes.ts';
@@ -31,6 +39,7 @@ import { PixelCanvasBackdrop } from './themes/PixelCanvasBackdrop.tsx';
 type WorkMode = 'input' | 'scan';
 
 const THEME_PREF_KEY = 'canton-dex.themePref';
+const SCHEME_KEY = 'canton-dex.colorScheme';
 const FX_KEY = 'canton-dex.fx';
 
 function readBool(key: string, fallback: boolean): boolean {
@@ -51,16 +60,23 @@ function readStr(key: string, fallback = ''): string {
   }
 }
 
+function readScheme(): ColorScheme {
+  const v = readStr(SCHEME_KEY, 'dark');
+  return v === 'light' ? 'light' : 'dark';
+}
+
 export default function App() {
   const [mode, setMode] = useState<WorkMode>('input');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dinoOpen, setDinoOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [toast, setToast] = useState<string | null>(null);
 
   const [locale, setLocale] = useState<UiLocale>(() => readStoredLocale());
   const [themePref, setThemePref] = useState<ThemePreference>(
-    () => (readStr(THEME_PREF_KEY, 'auto') as ThemePreference) || 'auto',
+    () => readStr(THEME_PREF_KEY, 'auto') || 'auto',
   );
+  const [colorScheme, setColorScheme] = useState<ColorScheme>(() => readScheme());
   const [improveModel, setImproveModel] = useState<boolean>(() => isImproveModelEnabled());
   const [fxEnabled, setFxEnabled] = useState<boolean>(() => readBool(FX_KEY, true));
 
@@ -79,8 +95,8 @@ export default function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    applyThemeCssVars(activeTheme);
-  }, [activeTheme]);
+    applyThemeCssVars(activeTheme, colorScheme);
+  }, [activeTheme, colorScheme]);
 
   useEffect(() => {
     document.title = strings.appTitle;
@@ -89,10 +105,20 @@ export default function App() {
 
   useEffect(() => modelRunner.subscribe(setModelStatus), [modelRunner]);
 
-  // Single-mode model auto-initialization (zero toggles, zero switching)
+  // Preload TTS voices & colloquial model silently by default
   useEffect(() => {
+    ttsService.warmup();
     modelRunner.start();
-  }, [modelRunner]);
+  }, [ttsService, modelRunner]);
+
+  // Silently preload OCR after colloquial model is ready so they don't compete for bandwidth
+  useEffect(() => {
+    if (modelStatus.status === 'ready') {
+      void ocrService.ensureReady().catch(() => {
+        // Silent best-effort preload
+      });
+    }
+  }, [modelStatus.status, ocrService]);
 
   useEffect(() => {
     let cancelled = false;
@@ -128,6 +154,16 @@ export default function App() {
     }
   };
 
+  const toggleScheme = () => {
+    const next: ColorScheme = colorScheme === 'dark' ? 'light' : 'dark';
+    setColorScheme(next);
+    try {
+      localStorage.setItem(SCHEME_KEY, next);
+    } catch {
+      // ignore
+    }
+  };
+
   const handleImproveModel = (next: boolean) => {
     setImproveModel(next);
     setImproveModelEnabled(next);
@@ -150,7 +186,7 @@ export default function App() {
 
   return (
     <>
-      <PixelCanvasBackdrop theme={activeTheme} enabled={fxEnabled} />
+      <PixelCanvasBackdrop theme={activeTheme} colorScheme={colorScheme} enabled={fxEnabled} />
       <div className={`app-shell${mode === 'scan' ? ' scan-mode' : ''}`}>
         {activeTheme.id === 'christmas' && (
           <div className="festive-lights" aria-hidden="true">
@@ -161,10 +197,16 @@ export default function App() {
         )}
 
         <header className="top-bar">
-          <div className="brand-badge" title={strings.themes[activeTheme.id]}>
-            <span>{activeTheme.icon}</span>
-            <span>粵</span>
-          </div>
+          <button
+            type="button"
+            className="px-btn px-btn-icon"
+            aria-label={colorScheme === 'dark' ? strings.lightMode : strings.darkMode}
+            title={colorScheme === 'dark' ? strings.lightMode : strings.darkMode}
+            data-testid="scheme-toggle-btn"
+            onClick={toggleScheme}
+          >
+            {colorScheme === 'dark' ? <IconSun size={16} /> : <IconMoon size={16} />}
+          </button>
 
           <nav className="mode-tabs" aria-label={strings.appTitle}>
             <button
@@ -212,6 +254,7 @@ export default function App() {
             strings={strings}
             text={inputText}
             onTextChange={setInputText}
+            onOpenDino={() => setDinoOpen(true)}
             onToast={setToast}
           />
         ) : (
@@ -240,6 +283,14 @@ export default function App() {
           onImproveModelChange={handleImproveModel}
           fxEnabled={fxEnabled}
           onFxChange={handleFx}
+        />
+
+        <PixelDinoGame
+          open={dinoOpen}
+          onClose={() => setDinoOpen(false)}
+          theme={activeTheme}
+          colorScheme={colorScheme}
+          strings={strings}
         />
 
         {toast && (
