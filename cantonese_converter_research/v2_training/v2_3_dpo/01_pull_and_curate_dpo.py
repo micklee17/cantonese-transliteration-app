@@ -177,11 +177,15 @@ def main() -> int:
             continue
         if len(inp) > 64:
             continue
+        stage = str(row.get("stage", ""))
+        # Never let an LLM teacher overwrite verified gold rules/cache entries
+        if stage in {"colloquialCache", "override"}:
+            continue
         key = f"{norm_text(inp)}\0{norm_text(out)}"
         if key in seen:
             continue
         seen.add(key)
-        candidates.append({"input": inp, "rejected": out, "stage": str(row.get("stage", ""))})
+        candidates.append({"input": inp, "rejected": out, "stage": stage})
 
     print(f"Deduplicated candidates: {len(candidates)}")
     if not candidates:
@@ -200,11 +204,14 @@ def main() -> int:
 
     for item in candidates:
         src_s2t = safe_s2t(item["input"])
-        chosen = safe_s2t(teacher_fn(src_s2t))
+        chosen_raw = teacher_fn(src_s2t)
+        # Protect HK Cantonese verbal marker `吓` (haa5) from safe_s2t mapping it to `嚇` (scare)
+        chosen = safe_s2t(chosen_raw.replace("吓", "下"))
         if not chosen:
             dropped["len"] += 1
             continue
-        if norm_text(chosen) == norm_text(item["rejected"]):
+        rejected_s2t = safe_s2t(item["rejected"])
+        if norm_text(chosen) == norm_text(rejected_s2t):
             dropped["same"] += 1
             continue
         ratio = len(chosen) / max(1, len(src_s2t))
@@ -222,7 +229,7 @@ def main() -> int:
             dropped["polarity"] += 1
             continue
 
-        pair = {"src": src_s2t, "chosen": chosen, "rejected": safe_s2t(item["rejected"])}
+        pair = {"src": src_s2t, "chosen": chosen, "rejected": rejected_s2t}
         bucket = int(hashlib.sha256(src_s2t.encode("utf-8")).hexdigest()[:8], 16) % 100
         if bucket < args.holdout_pct:
             holdout_pairs.append(pair)
