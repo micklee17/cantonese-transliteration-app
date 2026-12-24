@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'fonts/*.woff2', 'data/*'],
+      includeAssets: ['favicon.svg', 'coi-headers.js', 'fonts/*.woff2', 'data/*'],
       manifest: {
         name: '粵語音譯 CANTON-DEX',
         short_name: '粵語音譯',
@@ -35,6 +35,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['coi-headers.js'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,txt}'],
         runtimeCaching: [

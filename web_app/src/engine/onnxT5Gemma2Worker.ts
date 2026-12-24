@@ -129,13 +129,19 @@ function applyNoRepeatNgramMask(
 
 function computeMaxNewTokens(input: string): number {
   const len = Array.from(input).length;
-  return Math.min(64, Math.max(8, Math.ceil(len * 1.5) + 6));
+  return Math.min(48, Math.max(8, Math.ceil(len * 1.4) + 4));
 }
 
 async function initModels(msg: InitMessage): Promise<void> {
   const base = msg.repoBaseUrl.endsWith('/') ? msg.repoBaseUrl : `${msg.repoBaseUrl}/`;
+  const tLoadStart = performance.now();
 
-  ort.env.wasm.numThreads = 1;
+  const isolated = typeof self !== 'undefined' && Boolean((self as unknown as { crossOriginIsolated?: boolean }).crossOriginIsolated);
+  const hw = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
+  const threads = isolated ? Math.min(4, Math.max(2, hw)) : 1;
+
+  ort.env.wasm.simd = true;
+  ort.env.wasm.numThreads = threads;
   ort.env.wasm.proxy = false;
 
   const files = [
@@ -172,6 +178,9 @@ async function initModels(msg: InitMessage): Promise<void> {
   encSession = await ort.InferenceSession.create(buffers.encoder!, opts);
   decSession = await ort.InferenceSession.create(buffers.decoder!, opts);
 
+  console.info(
+    `[CantoneseModel] ready backend=${activeBackend} threads=${threads} isolated=${isolated} load=${Math.round(performance.now() - tLoadStart)}ms`,
+  );
   post({ type: 'status', status: 'ready', backend: activeBackend });
 }
 
@@ -298,7 +307,9 @@ self.onmessage = async (ev: MessageEvent<WorkerIn>) => {
     }
   } else if (msg.type === 'infer') {
     try {
+      const t0 = performance.now();
       const text = await runInfer(msg.input);
+      console.info(`[CantoneseModel] infer ${Math.round(performance.now() - t0)}ms input_len=${Array.from(msg.input).length}`);
       post({ type: 'result', id: msg.id, text });
     } catch (err) {
       post({
