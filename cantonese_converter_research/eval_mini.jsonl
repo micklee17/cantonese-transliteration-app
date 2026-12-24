@@ -1,0 +1,65 @@
+{"id": "pos_001", "category": "dining", "should_rewrite": true, "input": "這個多少錢", "reference": "呢個幾多錢", "acceptable_variants": ["呢個幾多錢？", "呢件幾多錢"], "notes": "這→呢、多少→幾多"}
+{"id": "pos_002", "category": "dining", "should_rewrite": true, "input": "不要辣，幫我打包", "reference": "唔要辣，幫我拎走", "acceptable_variants": ["唔要辣，幫我外賣拎走", "走辣，幫我拎走"], "notes": "不要→唔要、打包→拎走"}
+{"id": "pos_003", "category": "dining", "should_rewrite": true, "input": "服務員，買單", "reference": "唔該，埋單", "acceptable_variants": ["唔該埋單", "夥計，埋單"], "notes": "服務員→唔該/夥計、買單→埋單"}
+{"id": "pos_004", "category": "dining", "should_rewrite": true, "input": "一杯冰檸檬茶，少糖", "reference": "一杯凍檸茶，少甜", "acceptable_variants": ["一杯凍檸茶，走甜", "凍檸茶一杯，少甜"], "notes": "冰檸檬茶→凍檸茶、少糖→少甜"}
+{"id": "pos_005", "category": "dining", "should_rewrite": true, "input": "這個菜還有嗎", "reference": "呢個餸仲有冇", "acceptable_variants": ["呢味餸仲有冇", "呢個菜仲有冇呀"], "notes": "這→呢、菜→餸、還有嗎→仲有冇"}
+{"id": "pos_006", "category": "dining", "should_rewrite": true, "input": "请问这里有菜单吗", "reference": "唔該請問呢度有冇餐牌", "acceptable_variants": ["唔該呢度有冇餐牌", "請問呢度有冇餐牌呀"], "notes": "簡體轉正體口語、這裡→呢度、有…嗎→有冇、菜單→餐牌"}
+{"id": "pos_007", "category": "dining", "should_rewrite": true, "input": "我想点两个菜和一碗米饭", "reference": "我想叫兩個餸同一碗白飯", "acceptable_variants": ["我想叫兩個餸同一碗飯", "我要兩個餸同一碗靚仔"], "notes": "點菜→叫餸、和→同、米飯→白飯"}
+{"id": "pos_008", "category": "dining", "should_rewrite": true, "input": "不好意思，请给我一杯冰水", "reference": "唔好意思，唔該畀杯凍水我", "acceptable_variants": ["唔該，畀杯凍水我", "唔好意思，請畀一杯凍水"], "notes": "不好意思→唔好意思、給→畀、冰水→凍水"}
+{"id": "pos_009", "category": "dining", "should_rewrite": true, "input": "我不吃香菜和蔥，謝謝", "reference": "我唔食芫荽同蔥，唔該", "acceptable_variants": ["我走芫荽同蔥，唔該", "我唔食茜同蔥，唔該晒"], "notes": "不吃→唔食、香菜→芫荽、和→同、謝謝→唔該"}
+{"id": "pos_010", "category": "dining", "should_rewrite": true, "input": "今天的例湯是什麼", "reference": "今日嘅例湯係乜嘢", "acceptable_variants": ["今日例湯係咩", "今日嘅例湯係咩呀"], "notes": "今天→今日、的→嘅、是→係、什麼→乜嘢/咩"}
+{"id": "pos_011", "category": "dining", "should_rewrite": true, "input": "可以幫我加點熱水嗎", "reference": "可唔可以幫我加啲熱水", "acceptable_variants": ["唔該可唔可以加啲熱水", "幫我加啲熱水得唔得"], "notes": "可以…嗎→可唔可以、點→啲"}
+{"id": "pos_012", "category": "dining", "should_rewrite": true, "input": "我的飯還沒來，麻煩幫我催一下", "reference": "我碗飯仲未嚟，唔該幫我催一催", "acceptable_variants": ["我個飯仲未到，唔該幫我跟一跟", "我碗飯仲未嚟，麻煩幫手催下"], "notes": "的→嘅/量詞省略、還沒來→仲未嚟、麻煩→唔該"}
+{"id": "pos_013", "category": "dining", "should_rewrite": true, "input": "這道菜太鹹了，能換一盤嗎", "reference": "呢味餸太鹹喇，可唔可以換過碟", "acceptable_variants": ["呢個餸太鹹啦，換過碟得唔得", "呢碟餸好鹹，可唔可以換過碟"], "notes": "這道菜→呢味餸、了→喇、能…嗎→可唔可以、盤→碟"}
+{"id": "pos_014", "category": "dining", "should_rewrite": true, "input": "请给我两双筷子和一个勺子", "reference": "唔該畀兩對筷子同一個匙羹我", "acceptable_variants": ["唔該畀兩對筷子同一隻匙羹", "麻煩畀兩對筷子同一個調羹我"], "notes": "請給→唔該畀、雙→對、勺子→匙羹"}
+{"id": "pos_015", "category": "dining", "should_rewrite": true, "input": "我們兩個人，要靠窗的座位", "reference": "我哋兩個人，想坐近窗嘅位", "acceptable_variants": ["我哋兩位，要近窗嘅位", "兩位，想要窗口位"], "notes": "我們→我哋、靠窗的座位→近窗嘅位/窗口位"}
+{"id": "pos_016", "category": "transport", "should_rewrite": true, "input": "請問地鐵站在哪裡", "reference": "唔該請問地鐵站喺邊度", "acceptable_variants": ["請問地鐵站喺邊", "唔該港鐵站喺邊度"], "notes": "在哪裡→喺邊度/喺邊"}
+{"id": "pos_017", "category": "transport", "should_rewrite": true, "input": "去中環要坐哪一班車", "reference": "去中環要搭邊架車", "acceptable_variants": ["去中環要搭邊班車", "去中環坐邊架車"], "notes": "坐→搭、哪一班→邊架/邊班"}
+{"id": "pos_018", "category": "transport", "should_rewrite": true, "input": "司機，前面路口我要下車", "reference": "司機，前面路口有落", "acceptable_variants": ["唔該司機，前面路口有落", "司機，前面路口落車"], "notes": "小巴/巴士地道下車用語→有落"}
+{"id": "pos_019", "category": "transport", "should_rewrite": true, "input": "麻烦帮我开一下后备箱", "reference": "唔該幫我開一開車尾箱", "acceptable_variants": ["唔該開開車尾箱", "師傅，唔該幫我開尾箱"], "notes": "麻煩→唔該、後備箱→車尾箱"}
+{"id": "pos_020", "category": "transport", "should_rewrite": true, "input": "請問這裡去機場大概需要多久", "reference": "請問呢度去機場大概要幾耐", "acceptable_variants": ["唔該呢度去機場大概要幾耐呀", "呢度去機場要坐幾耐"], "notes": "這裡→呢度、多久→幾耐"}
+{"id": "pos_021", "category": "transport", "should_rewrite": true, "input": "我要在這個站轉乘荃灣線", "reference": "我要喺呢個站轉荃灣線", "acceptable_variants": ["我喺呢個站轉荃灣線", "我要喺呢度轉荃灣線"], "notes": "在這個站→喺呢個站、轉乘→轉"}
+{"id": "pos_022", "category": "transport", "should_rewrite": true, "input": "請問我的八達通在哪裡充值", "reference": "請問張八達通喺邊度增值", "acceptable_variants": ["唔該八達通喺邊度增值", "請問我張八達通可以喺邊度增值"], "notes": "在哪裡→喺邊度、充值→增值"}
+{"id": "pos_023", "category": "transport", "should_rewrite": true, "input": "这班车是不是去旺角的", "reference": "呢架車係咪去旺角㗎", "acceptable_variants": ["呢班車係唔係去旺角㗎", "呢架車係咪去旺角"], "notes": "這→呢、是不是→係咪、的→㗎"}
+{"id": "pos_024", "category": "transport", "should_rewrite": true, "input": "太塞車了，我在這裡下車就可以", "reference": "太塞車喇，我喺呢度落車就得", "acceptable_variants": ["好塞車呀，我喺度落就得", "太塞喇，呢度放我落車就得"], "notes": "了→喇、在這裡下車就可以→喺呢度落車就得"}
+{"id": "pos_025", "category": "transport", "should_rewrite": true, "input": "請問天星小輪碼頭怎麼走", "reference": "唔該請問天星小輪碼頭點行", "acceptable_variants": ["請問天星碼頭點去", "唔該點樣行去天星小輪碼頭"], "notes": "怎麼走→點行/點去"}
+{"id": "pos_026", "category": "transport", "should_rewrite": true, "input": "我想去香港國際機場，走紅磡隧道嗎", "reference": "我想去香港國際機場，行唔行紅隧㗎", "acceptable_variants": ["去機場，係咪行紅磡隧道", "去機場行紅隧定西隧"], "notes": "走…嗎→行唔行…㗎、紅磡隧道→紅隧"}
+{"id": "pos_027", "category": "transport", "should_rewrite": true, "input": "下一班車還有幾分鐘才到", "reference": "下班車仲有幾分鐘先到", "acceptable_variants": ["下一班車仲有幾耐先嚟", "下架車仲有幾分鐘先到呀"], "notes": "還有→仲有、才到→先到"}
+{"id": "pos_028", "category": "shopping", "should_rewrite": true, "input": "這件衣服有小一碼的嗎", "reference": "呢件衫有冇細一個碼", "acceptable_variants": ["呢件衫有冇細碼啲", "呢件有冇細一號呀"], "notes": "這件衣服→呢件衫、有…嗎→有冇、小一碼→細一個碼"}
+{"id": "pos_029", "category": "shopping", "should_rewrite": true, "input": "我可以試穿一下這雙鞋子嗎", "reference": "我可唔可以試下呢對鞋", "acceptable_variants": ["呢對鞋可唔可以試着下", "可唔可以試下呢對鞋呀"], "notes": "可以…嗎→可唔可以、試穿一下→試下、這雙鞋子→呢對鞋"}
+{"id": "pos_030", "category": "shopping", "should_rewrite": true, "input": "請問可以刷信用卡或者用支付寶嗎", "reference": "請問收唔收信用卡或者支付寶", "acceptable_variants": ["請問可唔可以碌卡或者用支付寶", "收唔收卡同支付寶呀"], "notes": "刷信用卡→碌卡/收信用卡、…嗎→唔…/可唔可以"}
+{"id": "pos_031", "category": "shopping", "should_rewrite": true, "input": "這個有其他顏色可以選嗎", "reference": "呢個有冇其他色可以揀", "acceptable_variants": ["呢款有冇第二隻色揀", "呢個有冇其他顏色揀呀"], "notes": "這個→呢個、有…嗎→有冇、顏色→色、選→揀"}
+{"id": "pos_032", "category": "shopping", "should_rewrite": true, "input": "能便宜一點嗎，我買兩個", "reference": "可唔可以平啲呀，我買兩個", "acceptable_variants": ["平啲得唔得呀，我買兩個", "可唔可以計平啲，我買兩個"], "notes": "能…嗎→可唔可以/得唔得、便宜一點→平啲"}
+{"id": "pos_033", "category": "shopping", "should_rewrite": true, "input": "这瓶洗发水现在打折吗", "reference": "呢支洗頭水而家有冇折", "acceptable_variants": ["呢枝洗頭水依家減緊價嗎", "呢支洗頭水有冇做特價"], "notes": "這瓶→呢支、洗髮水→洗頭水、現在→而家、打折嗎→有冇折"}
+{"id": "pos_034", "category": "shopping", "should_rewrite": true, "input": "你們這裡什麼時候關門", "reference": "你哋呢度幾點收工", "acceptable_variants": ["你哋呢度幾點關門", "請問你哋幾點閂門"], "notes": "你們這裡→你哋呢度、什麼時候關門→幾點關門/閂門"}
+{"id": "pos_035", "category": "shopping", "should_rewrite": true, "input": "這個東西壞了，我想退貨", "reference": "呢件嘢爛咗，我想退貨", "acceptable_variants": ["呢個嘢壞咗，我想退錢", "呢樣嘢壞咗，可唔可以退貨"], "notes": "這個東西→呢件嘢、壞了→壞咗/爛咗"}
+{"id": "pos_036", "category": "shopping", "should_rewrite": true, "input": "请问还有新的没有拆封的吗", "reference": "請問仲有冇全新未拆嘅貨", "acceptable_variants": ["請問有冇全新未開過嘅", "仲有冇新嘅未拆封呀"], "notes": "還有…嗎→仲有冇、的→嘅"}
+{"id": "pos_037", "category": "shopping", "should_rewrite": true, "input": "不需要袋子，我自己帶了環保袋", "reference": "唔使袋喇，我自己帶咗環保袋", "acceptable_variants": ["唔要膠袋喇，我自己有袋", "唔使要袋，我自備咗環保袋"], "notes": "不需要→唔使、了→喇、帶了→帶咗"}
+{"id": "pos_038", "category": "daily", "should_rewrite": true, "input": "請問洗手間在哪裡", "reference": "唔該請問廁所喺邊度", "acceptable_variants": ["請問洗手間喺邊度", "唔該廁所喺邊"], "notes": "洗手間→廁所/洗手間、在哪裡→喺邊度"}
+{"id": "pos_039", "category": "daily", "should_rewrite": true, "input": "不好意思，我聽不懂廣東話，請說慢一點", "reference": "唔好意思，我聽唔明廣東話，唔該講慢啲", "acceptable_variants": ["唔好意思，我唔識聽廣東話，可唔可以講慢啲", "唔好意思，我聽唔明，講慢啲唔該"], "notes": "不好意思→唔好意思、聽不懂→聽唔明、說慢一點→講慢啲"}
+{"id": "pos_040", "category": "daily", "should_rewrite": true, "input": "非常感謝你的幫忙", "reference": "真係唔該晒你幫手", "acceptable_variants": ["好多謝你幫手", "唔該晒你呀"], "notes": "非常感謝→真係唔該晒/好多謝、幫忙→幫手"}
+{"id": "pos_041", "category": "daily", "should_rewrite": true, "input": "現在幾點了", "reference": "而家幾點鐘", "acceptable_variants": ["而家幾點喇", "依家幾點呀"], "notes": "現在→而家、幾點了→幾點鐘/幾點喇"}
+{"id": "pos_042", "category": "daily", "should_rewrite": true, "input": "他在說什麼，我沒聽清楚", "reference": "佢講緊乜嘢，我聽唔清楚", "acceptable_variants": ["佢講緊咩呀，我聽唔清", "佢喺度講咩，我冇聽清楚"], "notes": "他→佢、在說什麼→講緊乜嘢/講緊咩、沒聽清楚→聽唔清楚"}
+{"id": "pos_043", "category": "daily", "should_rewrite": true, "input": "今天天氣很熱，我們去喝東西吧", "reference": "今日天氣好熱，我哋去飲嘢啦", "acceptable_variants": ["今日好熱呀，我哋去飲嘢囉", "今日天氣咁熱，去飲杯嘢啦"], "notes": "今天→今日、很→好、我們→我哋、喝東西→飲嘢、吧→啦"}
+{"id": "pos_044", "category": "daily", "should_rewrite": true, "input": "我正在找我的朋友，你看見他了嗎", "reference": "我搵緊我朋友，你有冇見過佢", "acceptable_variants": ["我喺度搵緊個朋友，你有冇見到佢呀", "我搵緊朋友，睇唔睇到佢"], "notes": "正在找→搵緊、看見→見到、他→佢、了嗎→有冇"}
+{"id": "pos_045", "category": "daily", "should_rewrite": true, "input": "昨晚睡得不好，今天很累", "reference": "尋晚瞓得唔好，今日好攰", "acceptable_variants": ["琴晚瞓得唔好，今日好眼瞓", "尋晚冇乜點瞓，今日好攰呀"], "notes": "昨晚→尋晚、睡→瞓、不好→唔好、今天→今日、累→攰"}
+{"id": "pos_046", "category": "daily", "should_rewrite": true, "input": "這個東西太重了，我拿不動", "reference": "呢件嘢太重喇，我拎唔起", "acceptable_variants": ["呢個嘢好重呀，我攞唔郁", "呢樣嘢太重，我拎唔到"], "notes": "這個東西→呢件嘢、拿不動→拎唔起/攞唔郁"}
+{"id": "pos_047", "category": "daily", "should_rewrite": true, "input": "麻煩借過一下，我要出去", "reference": "唔該借借，我要出去", "acceptable_variants": ["唔該借一借，我要行過", "唔好意思借借位，我要出"], "notes": "麻煩借過一下→唔該借借"}
+{"id": "pos_048", "category": "daily", "should_rewrite": true, "input": "你等一下，我馬上過來", "reference": "你等陣先，我即刻過嚟", "acceptable_variants": ["等一等，我即刻過嚟", "你等陣呀，我好快過嚟"], "notes": "等一下→等陣先、馬上→即刻、過來→過嚟"}
+{"id": "pos_049", "category": "daily", "should_rewrite": true, "input": "别生气了，大家随便聊聊天", "reference": "唔好嬲啦，大家隨便傾下偈", "acceptable_variants": ["咪嬲啦，大家吹下水啫", "唔好嬲喇，大家傾下偈"], "notes": "別→唔好、生氣→嬲、聊聊天→傾下偈"}
+{"id": "pos_050", "category": "daily", "should_rewrite": true, "input": "如果沒什麼事，我就先回家了", "reference": "如果冇乜嘢事，我就返屋企先喇", "acceptable_variants": ["冇咩事嘅話，我返屋企先啦", "如果冇乜事，我走先喇"], "notes": "沒什麼→冇乜嘢、回家→返屋企、先…了→…先喇"}
+{"id": "neg_001", "category": "negative_dish", "should_rewrite": false, "input": "乾炒牛河", "reference": "乾炒牛河", "acceptable_variants": ["乾炒牛河"], "notes": "香港經典茶餐廳菜名，禁止改寫"}
+{"id": "neg_002", "category": "negative_dish", "should_rewrite": false, "input": "凍檸茶", "reference": "凍檸茶", "acceptable_variants": ["凍檸茶"], "notes": "香港飲品專名，禁止改寫"}
+{"id": "neg_003", "category": "negative_dish", "should_rewrite": false, "input": "鮮蝦雲吞麵", "reference": "鮮蝦雲吞麵", "acceptable_variants": ["鮮蝦雲吞麵"], "notes": "菜名專有名詞，禁止改寫"}
+{"id": "neg_004", "category": "negative_dish", "should_rewrite": false, "input": "菠蘿油", "reference": "菠蘿油", "acceptable_variants": ["菠蘿油"], "notes": "港式包點專名，禁止改寫"}
+{"id": "neg_005", "category": "negative_dish", "should_rewrite": false, "input": "楊枝甘露", "reference": "楊枝甘露", "acceptable_variants": ["楊枝甘露"], "notes": "港式甜品專名，禁止改寫"}
+{"id": "neg_006", "category": "negative_dish", "should_rewrite": false, "input": "絲襪奶茶", "reference": "絲襪奶茶", "acceptable_variants": ["絲襪奶茶"], "notes": "港式飲品專名，禁止改寫"}
+{"id": "neg_007", "category": "negative_dish", "should_rewrite": false, "input": "黯然銷魂飯", "reference": "黯然銷魂飯", "acceptable_variants": ["黯然銷魂飯"], "notes": "經典叉燒煎蛋飯菜名，禁止改寫"}
+{"id": "neg_008", "category": "negative_dish", "should_rewrite": false, "input": "蝦餃皇", "reference": "蝦餃皇", "acceptable_variants": ["蝦餃皇"], "notes": "點心專名，禁止改寫"}
+{"id": "neg_009", "category": "negative_entity", "should_rewrite": false, "input": "尖沙咀", "reference": "尖沙咀", "acceptable_variants": ["尖沙咀"], "notes": "香港地名專名，禁止改寫"}
+{"id": "neg_010", "category": "negative_entity", "should_rewrite": false, "input": "銅鑼灣時代廣場", "reference": "銅鑼灣時代廣場", "acceptable_variants": ["銅鑼灣時代廣場"], "notes": "香港地標專名，禁止改寫"}
+{"id": "neg_011", "category": "negative_entity", "should_rewrite": false, "input": "港鐵旺角站", "reference": "港鐵旺角站", "acceptable_variants": ["港鐵旺角站"], "notes": "交通站點專名，禁止改寫"}
+{"id": "neg_012", "category": "negative_entity", "should_rewrite": false, "input": "八達通", "reference": "八達通", "acceptable_variants": ["八達通"], "notes": "香港交通卡專名，禁止改寫"}
+{"id": "neg_013", "category": "negative_already_cantonese", "should_rewrite": false, "input": "呢個幾多錢", "reference": "呢個幾多錢", "acceptable_variants": ["呢個幾多錢"], "notes": "已是地道粵語口語，應原樣保留"}
+{"id": "neg_014", "category": "negative_already_cantonese", "should_rewrite": false, "input": "唔該埋單", "reference": "唔該埋單", "acceptable_variants": ["唔該埋單"], "notes": "已是地道粵語口語，應原樣保留"}
+{"id": "neg_015", "category": "negative_already_cantonese", "should_rewrite": false, "input": "前面轉左有落", "reference": "前面轉左有落", "acceptable_variants": ["前面轉左有落"], "notes": "已是地道粵語口語，應原樣保留"}

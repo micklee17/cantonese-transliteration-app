@@ -1,0 +1,81 @@
+{
+  "train": {
+    "total": 38035,
+    "positive": 30428,
+    "negative": 7607,
+    "negative_pct": 20.0,
+    "inversions": 6214,
+    "src_simplified_leak": 0,
+    "tgt_simplified_leak": 0,
+    "tgt_g2p_fail": 0,
+    "by_category": {
+      "transport": 3623,
+      "backtrans_common_voice_zh_hk": 4541,
+      "daily": 2729,
+      "dining": 5461,
+      "sequential_inversion": 1510,
+      "comparative_inversion": 1506,
+      "negative_entity": 2086,
+      "backtrans_tatoeba_yue": 2099,
+      "negative_corpus_common_voice_zh_hk": 1277,
+      "tatoeba_pair": 566,
+      "shopping": 2733,
+      "negative_corpus_tatoeba_yue": 1053,
+      "backtrans_hkcancor": 3676,
+      "ba_double_object_inversion": 1217,
+      "negative_corpus_hkcancor": 1205,
+      "negative_already_cantonese": 1986,
+      "conditional_concessive_question": 767
+    }
+  },
+  "val": {
+    "total": 2000,
+    "positive": 1600,
+    "negative": 400,
+    "negative_pct": 20.0,
+    "inversions": 89,
+    "src_simplified_leak": 0,
+    "tgt_simplified_leak": 0,
+    "tgt_g2p_fail": 0,
+    "by_category": {
+      "dining": 343,
+      "shopping": 171,
+      "backtrans_common_voice_zh_hk": 283,
+      "negative_corpus_common_voice_zh_hk": 62,
+      "daily": 171,
+      "transport": 229,
+      "negative_corpus_tatoeba_yue": 56,
+      "backtrans_tatoeba_yue": 138,
+      "tatoeba_pair": 41,
+      "negative_entity": 171,
+      "backtrans_hkcancor": 224,
+      "negative_already_cantonese": 42,
+      "negative_corpus_hkcancor": 69
+    }
+  },
+  "test": {
+    "total": 1000,
+    "positive": 800,
+    "negative": 200,
+    "negative_pct": 20.0,
+    "inversions": 112,
+    "src_simplified_leak": 0,
+    "tgt_simplified_leak": 0,
+    "tgt_g2p_fail": 0,
+    "by_category": {
+      "backtrans_hkcancor": 113,
+      "dining": 171,
+      "daily": 86,
+      "negative_corpus_hkcancor": 36,
+      "shopping": 86,
+      "negative_entity": 86,
+      "transport": 114,
+      "backtrans_common_voice_zh_hk": 138,
+      "negative_corpus_tatoeba_yue": 33,
+      "tatoeba_pair": 22,
+      "backtrans_tatoeba_yue": 70,
+      "negative_already_cantonese": 21,
+      "negative_corpus_common_voice_zh_hk": 24
+    }
+  }
+}

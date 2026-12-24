@@ -1,0 +1,26 @@
+{
+  "backtrans": {
+    "rows_written": 2571,
+    "prompt_tokens": 104198,
+    "completion_tokens": 146103,
+    "errors": 2,
+    "done_batches": 129
+  },
+  "scenarios": {
+    "rows_written": 19178,
+    "prompt_tokens": 507956,
+    "completion_tokens": 925344,
+    "errors": 0,
+    "done_batches": 768
+  },
+  "negatives_synth": {
+    "rows_written": 5690,
+    "prompt_tokens": 91487,
+    "completion_tokens": 49295,
+    "errors": 0,
+    "done_batches": 228
+  },
+  "exhausted_models": [
+    "qwen3.6-plus"
+  ]
+}

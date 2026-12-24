@@ -1,0 +1,61 @@
+name: Deploy Web App to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web_app/**"
+      - "assets/data/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web_app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web_app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production bundle
+        env:
+          VITE_BASE_PATH: /cantonese-transliteration-app/
+          VITE_MODEL_REPO: https://huggingface.co/micklee17/t5gemma-2-270m-hk-cantonese/resolve/main/
+          VITE_OCR_BASE_URL: https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web_app/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+{
+  "train_scrub": {
+    "rows": 32000,
+    "det_changed": 20,
+    "src_simplified_leak": 0,
+    "tgt_simplified_leak": 0,
+    "tgt_g2p_fail": 0,
+    "residual_target_terms": {}
+  },
+  "val_scrub": {
+    "rows": 2000,
+    "det_changed": 3,
+    "src_simplified_leak": 0,
+    "tgt_simplified_leak": 0,
+    "tgt_g2p_fail": 0,
+    "residual_target_terms": {}
+  },
+  "test_s2t": {
+    "rows": 1000,
+    "src_simplified_leak": 0
+  }
+}

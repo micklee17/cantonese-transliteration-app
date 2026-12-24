@@ -1,0 +1,8 @@
+name = "cantonese-telemetry-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cantonese-telemetry-db"
+database_id = "2c7c3cf8-755d-4193-936c-e8ecea80ae48"

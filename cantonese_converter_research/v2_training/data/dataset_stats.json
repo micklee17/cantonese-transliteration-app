@@ -1,0 +1,128 @@
+{
+  "raw_candidates": 51221,
+  "total_clean_pool": 43201,
+  "deficits_before_topup": {
+    "negative_entity": 681
+  },
+  "filtering_counters": {
+    "backtrans:kept": 12355,
+    "backtrans:drop_backtrans_no_cantonese_marker": 1966,
+    "backtrans:drop_pos_unchanged": 307,
+    "backtrans:drop_mandarin_leak": 88,
+    "backtrans:drop_len_ratio": 13,
+    "backtrans:drop_meta_or_empty": 26,
+    "backtrans:drop_dedup_src": 187,
+    "backtrans:drop_pos_orth_typo": 8,
+    "backtrans:drop_src_already_cantonese": 3,
+    "backtrans:drop_paren_gloss": 1,
+    "backtrans:drop_len_bounds": 1,
+    "backtrans:drop_eval_overlap": 1,
+    "transport:kept": 4140,
+    "dining:kept": 6360,
+    "dining:drop_eval_overlap": 8,
+    "dining:drop_pos_unchanged": 49,
+    "daily:drop_eval_overlap": 25,
+    "daily:kept": 3101,
+    "transport:drop_pos_unchanged": 87,
+    "shopping:kept": 3039,
+    "shopping:drop_dedup_src": 434,
+    "daily:drop_mandarin_leak": 40,
+    "transport:drop_dedup_src": 443,
+    "daily:drop_dedup_src": 343,
+    "dining:drop_mandarin_leak": 23,
+    "dining:drop_dedup_src": 685,
+    "shopping:drop_pos_unchanged": 15,
+    "daily:drop_len_ratio": 11,
+    "daily:drop_src_already_cantonese": 42,
+    "shopping:drop_mandarin_leak": 23,
+    "shopping:drop_src_already_cantonese": 68,
+    "dining:drop_src_already_cantonese": 60,
+    "transport:drop_mandarin_leak": 30,
+    "transport:drop_src_already_cantonese": 79,
+    "transport:drop_eval_overlap": 4,
+    "daily:drop_pos_unchanged": 21,
+    "daily:drop_pos_orth_typo": 4,
+    "dining:drop_len_ratio": 1,
+    "shopping:drop_eval_overlap": 1,
+    "transport:drop_pos_orth_typo": 4,
+    "dining:drop_meta_or_empty": 1,
+    "negative_entity:kept": 2319,
+    "negative_entity:drop_dedup_src": 1439,
+    "negative_entity:drop_eval_overlap": 41,
+    "negative_already_cantonese:kept": 11887,
+    "negative_already_cantonese:drop_dedup_src": 440,
+    "negative_already_cantonese:drop_eval_overlap": 12,
+    "negative_already_cantonese:drop_corpus_orth_typo": 566,
+    "negative_already_cantonese:drop_meta_or_empty": 231,
+    "negative_already_cantonese:drop_neg_rare_typo": 140,
+    "negative_already_cantonese:drop_incomplete_clause": 49
+  },
+  "splits": {
+    "train": {
+      "total": 32000,
+      "positive": 25600,
+      "negative": 6400,
+      "negative_pct": 20.0,
+      "inversions": 1214,
+      "by_bucket": {
+        "negative_already_cantonese": 4338,
+        "backtrans": 10971,
+        "dining": 5486,
+        "transport": 3657,
+        "negative_entity": 2062,
+        "shopping": 2743,
+        "daily": 2743
+      },
+      "by_src_style": {
+        "hk_traditional": 6400,
+        "traditional_written": 12486,
+        "simplified": 13114
+      }
+    },
+    "val": {
+      "total": 2000,
+      "positive": 1600,
+      "negative": 400,
+      "negative_pct": 20.0,
+      "inversions": 89,
+      "by_bucket": {
+        "dining": 343,
+        "shopping": 171,
+        "backtrans": 686,
+        "negative_already_cantonese": 229,
+        "daily": 171,
+        "transport": 229,
+        "negative_entity": 171
+      },
+      "by_src_style": {
+        "traditional_written": 809,
+        "simplified": 791,
+        "hk_traditional": 400
+      }
+    },
+    "test": {
+      "total": 1000,
+      "positive": 800,
+      "negative": 200,
+      "negative_pct": 20.0,
+      "inversions": 112,
+      "by_bucket": {
+        "backtrans": 343,
+        "dining": 171,
+        "daily": 86,
+        "negative_already_cantonese": 114,
+        "shopping": 86,
+        "negative_entity": 86,
+        "transport": 114
+      },
+      "by_src_style": {
+        "traditional_written": 351,
+        "simplified": 449,
+        "hk_traditional": 200
+      }
+    }
+  },
+  "total_dataset_rows": 35000,
+  "g2p_unpronounceable_rate": 0.0,
+  "tgt_simplified_leak_rate": 0.0
+}

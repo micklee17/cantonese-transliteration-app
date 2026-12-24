@@ -1,0 +1,4002 @@
+[
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用「一向」代替「不嬲」可接受，語氣詞「㗎」自然，整體地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「想要」係書面語/普通話殘留，應改為「想食」或「要」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「一點啲」唔自然，應為「一啲啲」或「少少」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「再平啲啦」地道，省略後半句仍可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "量詞「顆」係書面語/普通話，應改為「粒」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「太晚」係書面語，應改為「太遲」或「太夜」；遺漏「去得」導致語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「埋門」唔係地道講法，應為「閂門」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「烤雞翅」係普通話，應改為「燒雞翼」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「喺邊度」可接受，口語中問樓層用「邊層」更精準，但整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「畀蔥油」可接受，省略「多啲」未嚴重影響語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「啱啱啱烤」明顯重複錯字，應為「啱啱焗好」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「將件脫落」唔地道，應為「除咗呢件」；「先試下」語序唔自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「嘅」可接受，比較句式地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「例如乜嘢呢」自然，與 reference 等價。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「核又小」中「小」係書面語，應改為「細」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「入面啲湯」地道，整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「帶走」係書面語，應改為「拎走」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「你啲口味重過我」地道，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「平過」用法錯誤，應為「平啲」；「誤機」為書面語，應改為「趕唔切搭飛機」等口語說法。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「舖」為「店」的地道寫法，「每日」可接受，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "完全未轉換口語，保留書面語「強烈」、「建議」、「塗抹」、「防曬霜」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「用現金支付」為書面語，應改為「畀現金」；遺漏「埋單」等核心語義。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「考慮下」可接受，但「更加少少」語法錯誤且語義不通，應為「抵啲」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「見見」為冗餘錯誤；「送上」為書面語，應改為「捧住...過嚟」等口語說法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「試衣間」為書面語，應改為「試身室」；「喺邊度」語法正確但用詞不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「擠」為書面語，應改為「逼」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「要轉車呀？」語氣詞使用不當，未能準確表達「是否需要」的疑問，應為「使唔使轉車？」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達，省略「都」亦可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「通融一下」略帶書面，但整體可接受，口語中亦會使用。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「匆忙」為書面語，應改為「急急腳」等地道說法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「經常」為書面語，應改為「成日」；「虛弱」為書面語，應改為「孱」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「點解」完全扭曲原意（「什麼時候」變成「為什麼」），核心語義錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "完全保留書面語「粵語能力非常有限」，應改為「廣東話好差」等口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「我就話嘛」為普通話口語直譯，應改為「我咪話囉」；句末「啦」語氣稍弱，但整體尚可。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達，省略「㗎」亦可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "保留原意，用詞自然，'要多啲' 係地道講法，同 ref 嘅 '多啲' 意思一樣，語氣自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "量詞錯用，辣椒醬應該用 '樽' 唔係 '支'；'旁邊' 未轉成地道粵語 '隔籬'，書面語殘留。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "'寧可以' 唔係地道粵語講法，應該用 '寧願'；'太陽高掛' 雖然意思通，但唔及 ref '出大太陽' 咁口語化，整體生硬。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'刷卡失敗' 同 '改用現金支付' 都係書面語/普通話，未轉換成地道粵語如 '碌卡唔得'、'畀現金'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'眼睛' 係書面語，口語應該用 '對眼'；'瞓覺' 可以接受，但整體未完全口語化。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全符合地道粵語口語，用詞準確自然，同 ref 一模一樣。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "語義完整，'確認' 喺呢個語境下可以接受，'期間' 亦算自然，整體係通順嘅粵語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞自然，'係咪' 係地道反問，語氣詞 '啊' 可以接受，整體流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'剛出爐' 係書面語，未轉換成地道粵語 '啱啱出爐'，其餘部分冇問題。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "語義完整，'好慘啊' 係地道粵語口語表達，語氣自然，雖然同 ref 語氣詞唔同，但一樣可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "'正喺' 用法錯誤，應該用 '喺度' 或 '緊'；'澆花' 係普通話，粵語應該用 '淋花'，非常唔地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，'想買' 喺呢度可以接受，'幾多錢呀' 係自然口語，整體流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "'生氣' 係普通話/書面語，未轉換成地道粵語 '嬲'，非常生硬。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 7,
+    "note": "語義完整，'將呢份文件處理完先' 係可接受嘅粵語表達，雖然同 ref 有差異，但意思清晰自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'吸管' 係普通話/書面語，粵語口語應該用 '飲管'；'直接飲' 可以接受，但前半部分唔合格。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'冰淇淋' 係普通話，未轉換成地道粵語 '雪糕'，其餘部分口語化程度可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "語義完整，'自己做飯' 可以接受，'平過'、'健康衛生' 都係自然粵語，整體通順。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，'喺邊度' 係自然問法，同 ref '喺邊邊' 意思一樣，語氣流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "'於家' 係錯字/亂編，正確係 '於是'；'唔成團' 語法錯誤，應該用 '成唔到團'，完全唔通順。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "'人行橫道' 係書面語/普通話，未轉換成地道粵語 '斑馬線' 或 '行人過路線'，非常生硬。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "自然，保留語義，語氣詞合理轉換。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全符合地道粵語，與參考一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「咁樣」比「咁」稍長但可接受，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「人多過平時好幾倍」語序稍書面，但可接受；「呢」保留語氣。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「嗰頭」與「呢頭」同義，地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「前方路口」略書面，但「唔該」開頭可接受；「右轉」比「轉右」稍硬。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「列車」略書面，但整體可接受；「搭去」自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「係咪咪咪呀」語義不明，未保留原句意思，亂編。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 7,
+    "note": "「打算點花」稍書面，但可接受；「花」可指花錢。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「勺」非粵語常用量詞（應用「羹」），但整體可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「係咪經過」自然，保留核心語義。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "省略「嚟」仍地道，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「去邊度開」語義偏離，應為「去邊度」；「開」多餘。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「你家鄉」稍書面，但可接受；「喺邊度」地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「將張單攞過嚟」自然，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「爬樓梯」可接受（口語亦用），「電梯」略書面但常用。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「好有趣嘅」稍書面，但可接受；語氣詞合理。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 7,
+    "note": "「佔位」可接受（口語亦用），「唔係咪」語氣稍怪但可理解。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「巴巴士」明顯錯誤，非地道詞；「繞咗」書面。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「配料」略書面，但可接受；整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「使唔使」係地道粵語，語義完整，自然流暢。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「唔理」係地道講法，整體自然，但「堅持」略帶書面，可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏 ref 中「啱唔啱」嘅核心語義，只叫睇金額，未表達檢查是否正確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "開頭漏咗「等」字，變成「咗半個鐘」，語法錯誤；「菜」未轉「餸」，唔地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「人擠唔擠」係普通話直譯，地道應為「逼唔逼」或「多人唔多人」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，口語自然，省略「多」字可接受，語氣略平。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「通關」雖略書面，但喺呢個語境可接受，整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，用詞自然，同 ref 一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「分量」係地道用字，語義完整，自然流暢。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，用詞自然，同 ref 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「好晚」係普通話直譯，地道應為「好夜」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "漏咗「包」字，且「拆咗咗」重複咗，語法錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏咗「嘅」同「逼」，語義殘缺，結構唔完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "開頭漏「噚」字，得「日啱啱」唔通順；「遇見」略書面，但尚可接受，主要扣分係漏字。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「背包」同「小偷」係普通話詞彙，地道應為「背囊」同「賊仔」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「我知道」略書面，但整體可接受，語氣詞「嘅」自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「請換壺新嘅」係普通話句式，地道應為「唔該換過壺新嘅」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「廁所」可接受，省略「係」同語氣詞仍屬自然口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「係啊」同「係囉」語氣略有不同，但同樣地道，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「係早咗啲」同「咁㗎」非常地道，語義完整，自然流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「開唔開放」的疑問語義，變成陳述句；且「唔該確認下廁所開放」不自然，應為「唔該確認吓廁所開唔開放」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「每時每刻」屬書面語，未轉為口語「時時刻刻」；「唔可以」語氣較生硬，ref用「冇可能…㗎嘛」更地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，用詞自然，僅「上面」略書面但可接受，整體屬地道粵語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「多放蔥油」可接受，「唔要汁」口語自然，雖與ref「走汁」不同但同樣地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「等我試下呢個湯味道先」自然，語氣詞「喇」合理，整體地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與ref一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「不過對我好多」語義錯誤（應為「唔單止對我好」），「對每個人都好好」書面，未轉「對個個人都好好」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「營業時間」核心訊息，變成只問「週末有冇改變」，語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「逛商場」屬普通話用詞，未轉為地道粵語「行商場」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「要點做」語義偏差，原意問調配方法，非問如何製作，應保留「調配」或「點樣調」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「小孩子」屬書面語，未轉為口語「細路仔」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「將相修得自然啲」可接受，「過度美顏」略書面但口語中亦常用，整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「最好嘅國家之一」自然，雖與ref結構不同但同樣地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「寬敞過」生硬，非地道比較句式；「腿部空間大過去」語法錯誤，應為「腳位都大啲」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「質量」屬書面語，未轉為口語「質素」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "語義完全錯誤，變成無意義比較，未保留原句任何核心意思。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「拼桌」屬普通話，未轉為地道粵語「搭枱」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「環境好吵」書面語，應為「呢度好嘈」；「大聲一啲」尚可但欠「唔該/麻煩」較生硬。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「傘」屬書面語，未轉「遮」；「會被雨淋濕」被動句式書面，應為「會畀雨淋濕」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「如果你可以」略書面，口語多省略「如果」；「易碎品」可接受但「最上面」稍書面，整體尚可但欠地道語氣詞。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞自然，保留原意，只差「緊要」變「重要」仍可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「打車」非港式用語，應為「搭的士」；「唔該」位置不自然；「開快啲」可接受但整體不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語意完整，用詞自然，只欠「唔該」語氣稍弱，仍屬可接受口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「將部手機」雖略帶書面，但整體自然流暢，完全可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「刷卡」非港式用語（應為「碌卡」），「換現金」亦欠地道（應為「畀現金」），殘留書面語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「甚麼時」非口語（應為「幾時」），「適用」亦欠自然（應為「啱用」），不地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「捨唔得」非正確粵語（應為「唔捨得」），「寶寶」亦非港式口語常用（多用「BB」）。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 3,
+    "note": "「炒菜」可接受，「油唔該落少啲」語序稍怪但意思完整，整體尚算自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「還是」仍保留選擇語意，用詞自然，可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 3,
+    "note": "「咁好唔衛生」語氣稍硬，但用詞正確，語意完整，可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「晚晚」為筆誤（應為「夜晚」），「回嚟」可接受但「寄存行李先」語序稍怪，整體欠流暢。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道口語，與參考幾乎一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「帳」非口語（應為「埋單」），「付」亦非口語（應為「畀錢」），不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 3,
+    "note": "「水果」可接受，「更加有益處」略帶書面，但整體仍算自然口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「憎厭」非正確粵語詞（應為「憎」），生造詞不自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「多錢」缺「幾」，語意不完整；「而已」非口語（應為「啫」），不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「即可以」非口語（應為「就得」或「就可以」），生硬不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「塘湧」為錯字（應為「鰂魚湧」），且「嘅人」語序雖可但整體因錯字而不合格。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣自然，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「接住係」語法錯誤，應為「跟住係」或「接住係小巴」不通順，且「係」在此處用法不自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與參考答案一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「多淒涼」為書面語/普通話用法，粵語口語應為「幾淒涼」；「啊」雖可接受但整體不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「同宜合道」為「和宜合道」之合理口語變體，整體自然，但「同」字稍顯隨意，仍可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「鍋」為書面語，應為「煲」；「仲未熟」可接受，但「再等等」為普通話，應為「等陣先」或「再等陣」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "完全未轉換為粵語，仍為普通話書面語，如「累得」「站住」「睡」均非粵語用詞。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣恰當，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「特意」為書面語，應為「特登」；「跑一趟」亦偏書面，但「送過嚟」可接受，整體不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與參考答案一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「幫我嚇」語序錯誤且意思不明，應為「幫吓我」或「幫我吓」，當前說法不自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「咩」為「乜嘢」之合理口語簡化，整體自然地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「白細胞」為書面語，但香港口語有時亦用，可接受；整體結構自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「寫下」為書面語，應為「寫低」；且遺漏「畀我」等請求語氣，不夠完整自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「輕輕地」為書面語/普通話，應為「輕輕咁」；「走咗」可接受，但整體不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「計錢」為口語簡稱，可理解為「計算費用」，雖稍簡略但可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「拎」為「攞」之合理口語變體，「一啲」自然，整體可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「如果」可接受，口語中亦常用；整體自然，但「唔方便現金」稍顯簡略，仍可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「多攞一支」語序稍異但可接受，「支」為量詞合理變體，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「養養孩子」為重複錯誤，且「孩子」為書面語，應為「仔」或「細路」，完全不符合粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，語氣詞「喇」自然，完全符合香港粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「距離」為書面語，應改為「離」；「公尺」為普通話/書面語，應改為「米」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「編造」為書面語，未轉換為地道粵語「老作」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「唔該喺...左轉」自然，雖與ref略有不同，但屬地道說法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "「冰檸茶」非地道講法，應為「凍檸茶」；「少甜」正確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「待會」為書面語/普通話，應改為「陣間」或「等陣」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「將...做細啲」自然，雖與ref結構不同，但屬可接受地道粵語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏「淨係得」核心語義，原句強調「只有幾個」，pred變成「有幾個」，意思偏差。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「灰同角街」為錯字（應為「灰窰角街」），「先到到」冗餘且不自然，應為「先去到」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「更濃郁」為書面語，應改為「仲濃啲」或「更加濃」；且遺漏「口感更佳」部分語義。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「但我都係」自然，雖與ref「不過」不同，但屬地道粵語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「倒咗」簡潔自然，符合口語，省略「佢」仍可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「唔係書記呀？」語氣詞「呀」自然，可表達疑問，屬地道說法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「係咪」結尾不完整，應為「係咪啱呀？」或「啱唔啱？」，現句欠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「後車廂」為書面語/普通話，應改為「尾箱」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全符合地道粵語，用詞準確自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「呢蛋撻」欠量詞「個」；「好脆」遺漏「酥」的語義，原句強調「酥脆」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「喊住」有歧義（可解作哭泣），應改為「嗌緊」；「遠處」可接受但「好遠嘅地方」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「因為」為書面語，應改為「為咗」；「生氣」為普通話，應改為「嬲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，語氣自然，完全符合香港粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將佢引出嚟」係書面語/普通話直譯，唔夠口語化，應改為「引佢出嚟」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將個腿」量詞搭配錯誤，應為「對腳」；「影長啲」語序唔自然，應為「影到對腳長啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，省略「嚟」亦可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「點解」係問原因，原句係問意見/說法，應為「點講」；「嗰張」用法生硬，應為「咁張」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「剩餘食物」係書面語，應改為「剩低嗰啲嘢食」或「食剩嗰啲」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「憋住氣」係普通話，應為「忍住啖氣」；「受唔到」語義偏差，應為「頂唔順」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「服務慢慢」語法錯誤，應為「上菜好慢」或「服務速度好慢」；「店」可接受但「舖」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「為咩」可接受，但「偶爾」係書面語，應改為「間唔中」；「搞嘢」可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「我畀個漏勺我」語法錯誤，主語混亂，應為「畀個漏勺我」或「可唔可以畀個漏勺我」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「寄畀份」語序錯誤，應為「寄份...畀我」；「嘅」多餘。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「顯得腿長啲」係書面語直譯，應改為「等對腳睇落長啲」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「猜測下」、「隨便講講而已」完全係書面語/普通話，應改為「估下」、「隨口講吓啫」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔該帶袋」意思完全錯誤（變成『麻煩帶袋』），應為「唔記得帶袋」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「未落過雨」語法可接受，但「兩個星期」係書面語，應改為「兩個禮拜」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「胡話八道」係生造詞，唔係地道粵語，應改為「亂噏」或「發噏風」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「成本」可接受，但「反過嚟嘅情況」及「市場處於淡季」係書面語，應改為「調返轉」及「個市係淡嘅」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「幫我」請求語氣，變成陳述句，語義唔完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「蔬菜」略書面，但可接受；「唔錯」自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「重疊放置」屬書面語，未轉換為地道口語「疊埋一齊放」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「就係」用法生硬，應為「即係」；「經常」屬書面語，應為「成日」；「一部電影」口語多講「一齣戲」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「只有」屬書面語，口語應為「淨係得」；「出席咗」用法生硬，應為「去咗」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「靠」非地道粵語粗口，應為「屌」；「我真係你氣死」語法錯誤，應為「我真係畀你吹脹」；「破壞咗氣氛啦」語氣詞可接受，但前句錯誤嚴重。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔準」用詞錯誤，應為「唔畀」表示禁止。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "省略「件」字在口語中可接受，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「好多」語義錯誤，應為「好啲」表示比較好。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加入「一」及語氣詞「呀」屬合理變化，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「膽小怕事」屬書面語，未轉換為地道口語「縮骨」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "漏譯「冇」字，變成「好似洗乾淨」，完全顛倒原意。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏譯「魚」，遺失核心訊息。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "省略「喇」及用「慢啲」代替「慢少少」屬合理變化，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「確定唔啱」完全顛倒原意（應為「確定啱着」）；「剪掉」屬書面語，應為「剪咗」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「將人拍入去」雖與參考不同，但屬可接受的地道表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏譯「啲」字，應為「啲顏色」；「太高啦」語氣詞可接受，但缺字影響自然度。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「標註」屬書面語，應為「寫明」；「免辣選項」生硬，應為「走辣」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔會表達」語義偏差，應為「唔識表達」表示不懂得表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「假裝」屬書面語，未轉換為地道口語「扮」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "省略「多」字在口語中可接受，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「火車」口語多講「車」；「係咪經過」雖可理解，但參考「會唔會經」更地道。整體書面語痕跡較重。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，'住喺' 正確，'嘉兆台' 保留原名可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'落喺' 用法唔地道，應為 '留咗喺'；'酒店房間' 偏書面，應為 '酒店房'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'辣度降低啲' 係直譯書面語，唔夠口語化，應如 ref 用 '整得冇咁辣'。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "語序同用詞都自然，'嗰啲戲' 係地道講法，語氣詞省略可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'充值' 係普通話詞彙，粵語口語應為 '增值'；'我個八達通' 應為 '我張八達通'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'唔好亂跑' 可接受，但 '先至站喺原地' 及 '正確嘅月台編號' 非常書面語，唔夠口語化。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'年輕人' 係書面語，口語應為 '後生仔'，其餘部分地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "語句通順自然，'喺...旁邊' 係可接受嘅口語表達，語氣詞省略冇問題。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞完全地道，語氣詞 '呀' 省略可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "非常地道嘅口語，'試下'、'唔合腳'、'可唔可以換呀' 都好自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "地道口語，'睇'、'嗰邊'、'係咪' 都用得準確，語氣詞省略可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'疲倦' 係書面語，口語應為 '攰'，'好疲倦' 唔夠地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "'美得無法形容' 係完全嘅書面語直譯，口語應如 ref 用 '靚到唔知點形容'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'水果' 係書面語，粵語口語應為 '生果'，其餘部分可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "'項圈' 係書面語，粵語口語應為 '頸箍'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "嚴重遺漏原句後半部分關鍵訊息（「空難啊！大哥啊。」），導致語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'香菜' 係普通話叫法，粵語口語應為 '芫荽'，其餘部分地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，'呢張'、'要定期續期' 都好自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "'塊嘢' 可接受，但 '行李箱' 偏書面，口語多講 '行李篋'；'塞唔入' 可接受，但 '塞唔落' 更地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完美嘅地道粵語口語，同 reference 完全一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏原句結尾的「嚇？」，且「蠢」雖可理解但 ref 用「戇居」更地道，整體未完整保留語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「飲乜嘢」可接受，但「開水」未轉為地道粵語「滾水」或「白開水」，書面語殘留。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「只係」，導致語義偏差（變成「這個問題的冰山一角」而非「這只是問題的冰山一角」）。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與 ref 一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「你就係」可接受，雖少了 ref 的「咪」但語義完整且自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「區」字，變成「自助醬料」，語義不完整且不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「一聲不吭」為普通話/書面語，未轉為粵語「一聲都唔出」；「嗰度」雖可但 ref 用「喺度」更貼合語境。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「咱哋」非香港粵語用詞（應為「我哋」），且「我上個廁所先」語序雖可但整體不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與 ref 一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「斑馬線前」自然，省略「面」字仍地道，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「離遠啲」可接受，但「將個建築都影入去」遺漏「成棟」及「埋」，語義稍弱且不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與 ref 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「確保冇放任何嘢」完全改變原意（原指不放香菜，變成不放任何東西），語義錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「義大利語」為書面語/普通話詞彙，未轉為粵語「意大利文」；且句末缺乏語氣詞，不夠口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「請」字殘留書面語/普通話用法，粵語口語通常省略或改用「唔該」；「接觸好啲」稍生硬，ref「貼實啲」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「只要」為書面語殘留，粵語口語應為「淨係」或省略；整體尚可理解但不夠地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「嗰陣陣」為冗餘錯誤；「將門柄擰斷咗」語法雖可，但 ref「扭斷咗個門柄」更自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「海鮮盤」可接受，整體自然，語義完整，雖與 ref 用詞略有不同但仍地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「厲害」為書面語/普通話，未轉為粵語「犀利」；「有乜咁」雖可但搭配「厲害」不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，與 ref 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「飄忽唔定」唔係地道講法，應為「飄忽不定」或「好飄忽」，且漏咗語氣詞「㗎」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「換成」係書面語/普通話，應改為「轉」或「換做」，ref用「轉」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「你唔係好食呀？」語義錯誤，原意係反問「唔係話好食咩？」；「美味」亦非口語，應為「好味」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「男生」係書面語/普通話，應改為「男仔」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「外套」可接受但「褸」更口語；「質量」係書面語，應改為「質地」或「品質」，ref用「靚過」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏咗「侍應」；「拎走」語義有偏差，打包應為「打包」或「拎走」但需配合「打包」更準確；「剩低啲」語序可接受但ref更完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「如果有話」漏咗「嘅」；「升級一下」係書面語，應為「升級」或「升一升」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「淡淡啲」用法錯誤，應為「淡淡嘅」；「喚起」係書面語，應為「勾起」；「兒時」可接受但「細個時」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「睡覺」係普通話，應改為「瞓覺」或「瞓」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「咁就咁啦」係地道口語，語義等同ref，可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「還錢畀你」可接受，雖ref有「返」更強調歸還，但冇「返」亦自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「醬油」係書面語/普通話，應改為「豉油」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「眼睛」係書面語，應為「眼」或「對眼」；「好多」語義錯誤，原意係「好澀」；「造成的」係書面語，應為「搞到」或「引起」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，語氣詞「㗎」省略仍自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「公交站」係普通話，應改為「巴士站」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，同ref。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，同ref。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「我啲咖啡」語義錯誤，應為「我杯咖啡」；「啲」表示複數或部分，唔符合原意。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，同ref。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「老朋友」係書面語，應改為「老友」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏咗「下」字，口語應為「睇下」；「更好啲」唔自然，應為「好啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用「呢個款式」稍書面，但可接受；整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「係咪正裝定試用裝」語法錯誤，應為「係正裝定試用裝」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將嗰嘢」唔自然，應為「嗰樣嘢」；「拔掉」係書面語，應為「掹走」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "與參考完全一致，地道口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「如果」同「建議」屬書面語，口語應為「趕時間嘅話，不如直接搭機場快綫啦」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加咗語氣詞「呀」，更顯自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「唔好冰」語法錯誤，應為「走冰」或「唔好加冰」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「已經」係書面語，應為「都」；漏咗「咗」字，應為「閂咗門」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「你個英文」唔自然，應為「你啲英文」；「點樣」可接受但「點呀」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「拎走」語義偏差（pack vs take away）；「剩菜」書面，應為「剩餸」；「待會」書面，應為「陣間」；「加熱」書面，應為「翻熱」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「泡茶」書面語，應為「沖茶」；「味道出唔到」語法可接受但「出唔到味」更自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「你可唔好」唔係地道粵語，應為「你千祈唔好」；「弄丟」書面，應為「整唔見」；「呢張紙」數量錯，原文係「幾張紙」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "漏咗語氣詞「喇」，口語感不足；「前胸貼後背」可接受但「前心貼後背」更地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「心裡」係書面語，應為「心入面」或「心度」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「侍應」同「夥計」都係地道叫法，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「朝晚」唔係地道粵語，應為「尋晚」或「琴晚」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「呢件禮物」可接受，整體自然流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「常常」係書面語/普通話，未轉成地道粵語口語「成日」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「談戀愛」係書面語/普通話，未轉成地道粵語口語「拍拖」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「懂得」係書面語/普通話，未轉成地道粵語口語「識」，非常生硬。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「船票」係書面語，雖然意思通，但地道講法應為「船飛」，唔夠自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「呀」恰當，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「影卡」唔係地道講法，應為「碌卡」或「拍卡」；「關咗」語法錯誤，應為「閂埋」或「就快閂」，語義表達唔清晰。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，省略「賣」字亦係地道口語常見做法，完全符合。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「叫一籠」係地道講法，自然流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「時刻表」係書面語/普通話，地道講法應為「船期表」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「係咪咪」語法錯誤，意思完全扭曲，變成反問；「脫鞋」係書面語，應為「除鞋」，完全唔合格。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「關門」係書面語，地道講法應為「閂門」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「外帶」係普通話/書面語，地道粵語應為「拎走」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「拿去燒的時候」係書面語/普通話，未轉成地道粵語口語「拎去燒嗰陣」，唔夠自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞大致自然，語氣詞「㗎」恰當，意思完整，屬可接受嘅地道講法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「計程車」係普通話，未轉成「的士」；地名「禾禾街」出錯，原句係「禾輋街」，核心訊息錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「買單」係普通話，地道粵語應為「埋單」；「尺碼」係書面語，應為「碼數」或「size」，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「平過」語法錯誤，應為「平啲」；「畢竟」係書面語，地道講法應為「始終」，唔夠自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「喇」係「啦」嘅合理變體，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語詞彙「已經」和「無法」，未轉換為地道粵語口語如「咗」和「換唔到」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「老人」略帶書面，ref用「老人家」更口語，但整體可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「報站名」略帶書面，ref用「唱名」更地道，但整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「正在」，且「個隱形眼鏡」量詞不地道，應為「副」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「點菜」略帶書面，ref用「落單」更地道，但整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "語義偏離，原句為疑問，pred用「㗎」變成反問或陳述語氣，未保留疑問意圖。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "語義偏離，漏譯「智能」，且「該死嘅」為書面直譯，未用ref的粗口「仆街」或地道說法。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞自然，語氣詞「呀」替代「囉」可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「外套」略帶書面，ref用「褸」更口語，但整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「累」，未轉換為地道粵語「攰」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「呢個」略帶強調，ref用「個」更簡潔，整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「就係」，未轉換為地道粵語口語「即係」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞自然，語序調整合理。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「計算」，未轉換為地道粵語口語「嚟計」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「登機口編號」略帶書面，ref用「登機閘口號碼」更地道，整體可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞自然，與ref完全一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞自然，語序調整合理。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「已經」和「行逛」，未轉換為地道粵語口語如「咗」和「行下」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「咁樣嘅」略帶書面，ref用「咁啊」更口語，整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "語義偏離，pred「新過新」為亂編，原句僅為「比較新」，未忠實傳達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "語義不完整，只說了「唔喺香港咗」，遺漏了後半句「去新加坡搵食」等核心內容。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「氣喘吁吁地」是書面語/普通話，未轉換為粵語口語（如「氣咳」），且「跑嚟」不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "保留核心語義，用詞自然，符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏了進行體標記「緊」，應為「落緊大雨」才完整表達「下着」的語義。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "保留核心語義，用詞自然，符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，但「快嘅通道」比「快啲嘅通道」稍欠地道，仍可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「咗機場」語法錯誤，應為「到咗機場」；「拎回押金條」是書面語，應為「攞返按金單」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「毛衫」非地道說法（應為「冷衫」），「起球」是書面語（應為「起毛粒」），且遺漏「我」字。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「鎖住」不夠地道（應為「鎖咗」），「前台」和「鑰匙」是書面語（應為「櫃檯」和「鎖匙」）。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「隻到」是書面語直譯，應為「淨係去到」；「終點站」是書面語，應為「總站」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語義完整，符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「減免費用」是書面語，應改為地道口語如「平啲」或「扣錢」等。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔係呢」語義不完整且不自然，應為「唔係仲可以點呀」之類的完整反問。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「你喺一齊」語法錯誤，遺漏「同」，應為「同你一齊」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「咁樣嘅話」係地道講法，語氣詞「啦」自然，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「斷碼」口語可接受，整體流暢，保留原意。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「少啲鹽」語法唔完整，應為「落少啲鹽」，遺漏動詞。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「唔好睇」地道過「唔靚」，完全符合口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「充滿」係書面語，應改為「成肚」或「滿心」等口語詞。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「一定係咁啦」自然，語氣詞合理，語義一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「阿弟」非香港粵語，應為「細佬」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「改道行駛」略帶書面，但整體可接受，語義清晰。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「放鬆一陣」自然，與ref「放鬆嚇」等價，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道口語，用字語氣詞正確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "全句書面語直搬，無口語轉換，如「麥當勞」「因受網民注意」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「總是以...為準則」書面語，且遺漏後半句「佢哋都骨折㗎喎」，語義不全。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「子女」「感謝」係書面語，應為「仔女」「多謝」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「碌卡要簽名呀？」自然，語氣詞合理，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，用詞準確。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「咁就太好喇」自然，語義完整，用詞口語化。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「揀最好嘅一張」可接受，口語中「嘅一張」略贅但自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「來講」係書面語，應為「嚟講」；「較高」亦偏書面，可改「高啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「換成」可接受，口語中「換做」更地道，但整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏「係咪」，變成陳述句，未能保留原問句語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「計程車」係台灣/普通話用詞，香港粵語口語應講「的士」；另外「好快就會到」偏書面，ref 用「好快就到」更自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「按只」係普通話/書面語，香港粵語口語應講「按隻」；另外「呢道」雖然有人用，但「呢碟」更貼近 ref 語境。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏主語「Tom」，核心訊息缺失；「同你嗰部好似」語序唔自然，ref「好似你嗰部」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔好傻」唔係地道講法，應為「咪傻啦」；「我呢種程度」中「呢種」偏書面，ref 用「我呢啲」更口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，用詞自然，只係「雞蛋」可簡化為「蛋」更口語，但整體可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「吐司」係普通話/台灣用詞，香港粵語應講「多士」；「要烤得脆啲」偏書面，ref「烘脆啲」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「脫線」係普通話/書面語，香港粵語口語應講「甩線」或「甩咗線」；「喇」可接受，但用詞錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏「隨意/隨處」，核心語義有缺失；ref 強調「隨處上落」，pred 只講「沿途上落」唔夠準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「洋人」偏書面，ref 用「鬼佬」更口語；「黃毓士」係錯字/亂編，應為「黃毓民」，嚴重錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「想著」係普通話殘留，應為「諗住」；「快就多快」語法錯誤，ref「有咁快得咁快」先係地道講法；「花瓶」可接受但 ref「花樽」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「車胎」可接受，但「打唔到氣」意思變咗（打唔入 vs 打唔到），ref「打唔入氣」先準確表達「充唔到氣入去」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「關門」係普通話/書面語，香港粵語口語應講「閂門」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「小一碼」係普通話/書面語，香港粵語口語應講「細一碼」；「腰」可接受，但 ref「腰圍」更完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「發票」係普通話/書面語，香港粵語口語應講「單」；「唔該將」略顯累贅，ref 直接「張單放喺」更自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「有破洞」係普通話/書面語，香港粵語口語應講「穿咗窿」或「有窿」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「付款」偏書面，ref「碌八達通」更口語；「零錢」係普通話，應為「散紙」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「準備」偏書面，ref「整」更口語；「加量」係普通話/書面語，香港茶餐廳講「加底」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，用詞自然，「我都等半個鐘喇」語氣合理，只係「都」字可省略更簡潔，但整體地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，用詞自然，語氣詞「啊」可接受，ref 用「㗎」更強調，但 pred 仍屬地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「末班車」係普通話/書面語，香港粵語應講「尾班車」；「買飛」可接受，但遺漏 ref 中「幾點」令語義稍模糊。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「呢碟碟」明顯重複錯誤，應為「呢碟」或「呢道菜」；「味道唔錯」可接受，但整體因重複詞而不通順。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「唔該返爐加熱」語法通順，意思清晰，雖與 ref 用詞略有不同，但仍屬地道表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「遲到咗」完全符合粵語口語，省略主語「我」亦自然，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「便當」為台灣/普通話用詞，香港粵語應說「飯盒」；「勺子」應為「匙羹」。用詞不地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「先得得」明顯重複錯誤，應為「先得」；其餘部分「嘅時候」「開大啲」可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔該」用錯，應為「對唔住」或「唔好意思」表達歉意；「踩到你腳」缺少量詞「隻」，不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "與 reference 完全一致，是地道且自然的粵語口語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語氣詞「呀」「㗎」使用恰當，語義完整，是自然的粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「以便」是書面語，應改為「方便」；「都唔神秘」語感生硬，應如 ref 說「一啲都唔神秘」或「唔神秘咋」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "只翻譯了第一句，遺漏了後續兩句對話，核心語義不完整；且「媽媽」應改為「阿媽」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「幹身」為普通話/書面語用字，粵語應為「乾身」；其餘部分通順。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「拎走」是「打包帶走」的地道粵語口語說法，語義準確，表達自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「如果喺呢度落車，行到目的地遠唔遠呀？」用詞、句式、語氣詞均非常地道自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「你乜嘢啊？」語義不清，未能準確傳達「你什麼意思啊？」的含義，有歧義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「調小」是普通話說法，粵語應為「較細」或「收細」；其餘部分可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「向」是書面語/普通話用法，粵語口語應為「同」；「道歉」亦偏書面，口語多說「講對唔住」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「完善過舊站好多」是地道的粵語比較句式，語義完整，表達自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「每個人做嘅嘢都差唔多」語法正確，意思清晰，雖與 ref 用詞不同，但同樣地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「等我落車」意思變為「等待我下車」，與原意「讓我下車」不符，應為「畀我落車」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「喂」為普通話用字，粵語應為「餵」；其餘部分通順。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「表」未轉為粵語口語「錶」，且整體用詞偏書面。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "語法混亂（「被佢講講感到到」），未能保留原意，極不自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "自然地道，用詞準確，與參考幾乎一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「喺路上咗㗎」語法錯誤，未能表達原意，不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「只靠住」殘留書面語「只」，應為「淨係靠」或「單靠」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「迷路」為書面語，應改為地道口語「蕩失路」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "可接受，省略語氣詞「啦」仍屬自然口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「關上門」為書面語，應改為「閂埋道門」；且缺少後半句回應。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「都係」誤用，應為「定」；「唔記得」後缺「咗」語氣不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「就講一次嘛」殘留書面語「就」及普通話語氣詞「嘛」，應改為「講一次啫」等。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，與參考一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "自然，用「試下」及「但係」地道，保留「分量」可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏「打包」關鍵動作，語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「人哋講」語法錯誤，且「日語」應改為「日文」；「好難學」遺漏。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「胖」為書面語，應改為「肥」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "地道自然，加入「唔該」更顯禮貌口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「乾淨唔淨」不完整，應為「乾唔乾淨」；「脫鞋」為書面語，應改為「除鞋」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「被丟入回收站」完全書面語，應改為「畀人掉入回收桶」等。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「教學化學」冗餘且不自然，應為「教化學」；整體語氣詞搭配生硬。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "自然，省略「緊」仍可接受，口語常用。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏「畀」字，原句係「告訴我」→「話畀我知」，pred 寫「話我知道」唔地道，似書面語直譯。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「包唔包得」語法錯誤，應為「包唔包」或「包晒」，且「得」字多餘，唔符合地道講法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「好多」語義偏差，原句強調「料很足」，ref 用「好多料」更準確，pred 只講「好多」可能被理解為份量多而非配料足。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「牆」未轉地道粵語「壁」，香港口語慣用「爛泥扶唔上壁」，pred 保留書面語「牆」唔自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「受唔到」唔地道，應為「頂唔順」，pred 用詞似普通話直譯，唔符合香港口語習慣。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「心情都唔錯㗎」完全地道，保留原意，語氣詞自然，可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「行廊」屬生造詞，地道講法係「走廊」，pred 多咗「行」字破壞自然度。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「實事求係」寫錯，應為「實事求是」，pred 誤改「是」做「係」但保留「地」未轉「咁」，半鹹淡唔地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語，用詞準確，語氣自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "省略「嘅」喺口語中可接受，語義完整，自然地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔就好喇」語法錯誤，應為「咪好囉」，pred 寫法唔符合粵語反問句式，似書面語直譯。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「更爛」「煮焦咗」唔地道，應為「腍啲」「煮燶咗」，pred 保留書面語詞彙，唔自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「想望」屬錯字，應為「希望」或「想」，且「全額」未轉地道「全數」，pred 唔通順。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「嘅」可接受，口語自然，語義完整，略遜 ref 但地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「上個廁所」「戴上圍巾」未轉地道粵語，應為「去個廁所」「戴埋頸巾」，pred 保留書面語詞彙。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留「因為」可接受，口語中仍會使用，整體自然，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「年底」未轉地道「年尾」，香港口語極少用「年底」，pred 唔夠自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「坐」可接受，口語中「有冇位」已可表達有冇座位，自然地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「一」可接受，口語中「買咗磅茶」自然，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留「大概」可接受，口語中仍會使用，整體自然，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "開頭漏咗「請問」，語氣唔夠禮貌；「高樓層安靜啲房」語序唔自然，應為「高層又靜啲嘅房」；結尾「好唔好呀」變咗「好唔好呀」但前面結構唔完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「喺度」仍屬可接受口語，語義完整自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語氣詞由「㗎」轉「呀」仍地道，完全可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「失路」唔係地道粵語，應為「蕩失路」，漏咗「蕩」字，語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「務務必」係錯字，應為「千祈」；「封緊蓋子」書面語殘留，應為「閂實個蓋」；「湯汁」雖可理解但「湯水」更口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加咗語氣詞「呀」更顯自然，完全可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「十一時」係書面語/普通話，口語應為「十一點」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「換成其他的蔬菜」係書面語，應改為「換第二啲菜」或「換過第樣菜」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "漏咗量詞「個」，應為「有個老人」或「老人家」；「老人」單用略顯書面。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「我想要」略帶書面，但口語中可接受；整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「錄用」係書面語，口語應為「請」；加「呀」可接受但核心詞彙未轉換。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「快過搭巴士好多」語義等價，口語自然，可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「講乜嘢」係地道口語，雖與 ref 不同但完全可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「坐幾多站」口語可接受，加「呀」更自然；「站」字可接受，因「幾個站」亦常用。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "嚴重偏離原意：將「CP度過一個學期」亂改成「喺度過一個月」，且「咁又一個學期過去咗」語序唔自然，應為「就咁又過咗一個學期」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「肯定會被解僱」完全係書面語，口語應為「實畀人炒」或「實炒魷」；「我公司嘅人」雖可但「我公司啲人」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「另外」係書面語，口語應改為「仲有」或「另外有」可接受但唔夠地道，且ref用「仲有」更自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「地上」未轉口語「地下」，「容易」未轉「易」，「滑到到傷」有錯字，應為「滑倒受傷」或「跣親」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「游泳」係書面語，口語應為「游水」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「洗衣」可接受，但「洗衫」更地道，整體語法正確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「嬰兒尿布」係書面語，應改為「BB尿片」，「區域」可接受但「邊區」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「排隊」未轉「排長龍」或「排隊排好長」，「味道值得」欠地道，應加「嘅」或改為「值得嘅」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「有空」係書面語，應改為「得閒」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「搵啲啲」語意不明，應為「搵佢哋」；「最大公約數」可接受但「最大公因數」更常見；「較小嗰個個」多咗個「個」字。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「而且」可接受但「同埋」更口語；「經常」可接受但「成日」更地道；「比較好」略書面，可改「好啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「烤焦啲」可接受，但「烘焦啲」更地道；整體語法自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「正喺」用法錯誤，應為「喺」或「喺度」；ref用「喺」更簡潔。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「打」未明確指「搭的士」，口語需補足「打的」或「搭的士」；「如果無必要」可接受但「如非必要」更簡潔。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全地道，語氣自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「坐反咗」可接受，「換過去」略異於ref「換返」但意思合理。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加「㗎」語氣更自然，完全地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「等」可接受，但ref「等雨停咗先」更完整；整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「可以突出」可接受，ref「好突出」更口語，但意思無誤。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加「唔該」更禮貌，完全地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「胖」係書面語，應改為「肥」；「繼續」可接受但ref「係咁」更口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「晚間」係書面語，應改為「夜晚」；「少少」意思錯誤，應為「疏啲」或「少啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔好」用法錯誤（應為「唔要」），「去掉」為普通話/書面語，未轉換為粵語「走」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「喇」為合理變體，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「闆」省略不自然（應為「老闆」），「飯加量」為普通話/書面語，未轉換為地道粵語「飯加底」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「睇」為地道粵語，語義完整，語氣詞省略可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「拎走」語序不自然（應為「打包拎走」），「帶走」為普通話/書面語，未轉換為粵語「畀我」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「調小」為普通話/書面語，未轉換為地道粵語「較細」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「施工」為書面語（應為「搞緊工程」），「旁邊」為普通話/書面語（應為「隔籬」），「條路」省略不自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「畀錢」為地道粵語，語義完整，雖與 ref 不同但可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「打鞦韆」為普通話/書面語，地道粵語應為「打韆鞦」，詞序錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「阻塞通道」為書面語，未轉換為地道粵語口語「阻住條路」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「過咗個月」語義錯誤（原句為「個把星期」），且遺漏「逛」的動作，核心語義缺失。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「睇唔出嚟」為地道粵語口語，語氣詞自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「出示」為書面語（應為「攞出嚟」），「八達通卡」冗餘（粵語口語多說「八達通」）。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「呀」為合理變體，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「減少少塑膠袋」語法不自然（應為「少用啲膠袋」），「塑膠袋」為書面語（應為「膠袋」）。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔該」用法錯誤（應為「唔應該」），「撒謊」為普通話/書面語，未轉換為粵語「講大話」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「香菜」未轉換為粵語「芫荽」，「菜」未轉換為「餸」，「出現」為書面語，整體非地道粵語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞自然，語義完整，省略「少少」可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「想」為普通話/書面語（應為「諗住」），「泡溫泉」為普通話/書面語（應為「浸溫泉」），且遺漏後半句「天幕沙灘嗎？」，核心語義缺失。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔該」用錯，應為道歉語「對唔住」；「佔用」係書面語，應改為「阻」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞地道，保留原意，只係「時蔬」較書面，但口語可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "漏咗「需唔需要」嘅疑問語氣，直接變咗陳述「仲要」；「登機牌」未轉為地道「登機證」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「如果」係地道口語習慣，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「使唔使」係地道講法，保留原問句結構。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「當時」係書面語，未轉為「嗰陣時」；句尾「嘛」未轉為地道「吖嘛」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞地道，加咗「嘅」同「係」更顯自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留「我想」亦可，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「將窗簾拉上」係書面語句式，應改為「拉埋窗簾」；句尾欠語氣詞「啦」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「老人」可接受，但「老人家」更地道；整體語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「到處」係書面語，未轉為地道「周圍」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "完全係直譯書面語，未轉換地道粵語俗語「雞食放光蟲，心知肚明」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「太堵」係普通話，應改為「太塞車」或「塞車塞爆」；「換條路」應改為「轉第二條路」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "嚴重漏譯，失去「被龍」嘅意思，變成「佢食咗（龍？）」，語義完全錯誤。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「報銷」可接受，整體自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語序調整後仍屬地道，保留原意。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「根木頭」係書面語量詞，應為「一碌木」；「站喺呢度」應為「企喺度」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「開」係普通話，駕駛應改為「揸」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語「像」未轉為「好似」；括號內「唔知所雲」錯字（應為「唔知所云」），且整體未完全口語化。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞大致地道，但「包起嚟」稍欠「包靚佢」那種精緻感，仍屬可接受口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「米飯」為書面語/普通話詞，粵語口語應為「飯」，未完全轉換。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義保留，口語自然，只欠「就快」的「就」字，但整體仍地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「虧」為書面語/普通話，粵語口語應為「蝕」；「上」亦非最地道說法（應用「度」）。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「看東西」未轉為「睇嘢」，「好多」語義錯誤（原意為「很不同」），嚴重偏離原意。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「都就」冗餘且不自然，「九十多蚊錢」書面語殘留（應為「九十幾蚊」），「而已」未轉口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，口語自然，只欠句末語氣詞「呀」，仍屬可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔好」完全錯誤，原意為道歉，應為「對唔住」或「唔好意思」；「遲到咗」缺主語，語義殘缺。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「被人」未轉為「畀人」；「講咩」可接受但「話乜嘢」更地道；「公公」非香港常用稱呼（應用「阿公/外公」）；「慢」語義偏差（原指動作慢，但「遲」更準確）。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「冇折」口語省略過度，欠「折扣」；「大」未完整表達「事大」的嚴重性，欠「先大件事」之類強調。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「帶住」可接受但「拖住」更傳神；「行李箱」為書面語，應為「喼」；「比較方便」書面語殘留。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「後車廂」為書面語/普通話，香港粵語應為「尾箱」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，「存喺前台」口語可接受，雖「寄存」更完整，但自然度仍高。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「浪費」為書面語/普通話，粵語口語應為「嘥」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「唔小心」可接受，「坐過頭」口語自然，雖「坐過咗龍」更地道，但仍屬可接受口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞自然，語氣詞恰當。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「姑姑」為普通話/書面語稱謂，未轉換為地道粵語「姑媽」，不符合口語習慣。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「幾分鐘」在粵語口語中完全可接受，與「幾多分鐘」等價，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「落班」為普通話/書面語詞彙，地道粵語應為「放工」，此處未轉換。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「接下來」為書面語，應改為「之後」或「跟住」；「指教」雖可理解但較生硬，ref用「教路」更地道。整體未完全口語化。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「年輕人」在粵語口語中可接受，雖「後生仔」更地道，但語義完整且無書面語殘留。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「我嘅」為書面語/普通話結構，地道粵語應為「我個」；「啊」為普通話語氣詞，應為「呀」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「快遞員」在口語中可接受，雖「速遞員」更常見，但整體語義完整且地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「回答」為書面語/普通話詞彙，未轉換為地道粵語口語「答」，與ref不符。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「係咪」為疑問詞「是不是」，與原文肯定回答「是的」語義不符，屬嚴重錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「靠近」為書面語，應改為「埋」或「近啲」；「企得靠近啲」結構生硬，不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔該」為「謝謝/勞駕」，與原文「抱歉」語義不符；「穿起來」為普通話，應為「着起嚟」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「係咪」為疑問詞，與原文「確定是」的肯定語氣不符；「唔係」語義模糊，未準確傳達「不對」的意思。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「呢內容」缺少量詞「啲」，應為「呢啲內容」；「寫低」雖可，但整體遺漏「這內容」的完整表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「附」為書面語，未轉換為口語「畀」或「跟」，不符合地道表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，語氣詞「喇」自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「來份」為普通話/書面語，應為「嚟份」；「三明治」為普通話音譯，應為「三文治」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞自然，保留原意，'更鮮艷啲' 可接受，'選擇' 亦常見。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語序調整合理，'先至講' 比 ref 更完整，地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，'係喺大埔' 口語常見，略嫌累贅但可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語/普通話詞彙 '挺貴的'，應為 '幾貴' 或 '好貴'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏一個 '係啊'，且 '越來越少' 為書面語，應為 '越嚟越少'。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞自然，'工資' 可接受，'啦' 語氣詞合理。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語序調整合理，'乜嘢都可以食' 地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語詞彙 '生氣'，應為 '嬲'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "殘留簡體/普通話詞彙 '幹撈'，應為 '乾撈'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語 '小聲一點' 及 '打擾'，應為 '細聲啲'、'滋擾' 或 '騷擾'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語詞彙 '也許'，應為 '可能'。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 3,
+    "note": "保留原意，'唔對外開放借用' 略顯書面但可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞地道，'唔該' 比 ref 的 '麻煩' 更自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，'唱片' 可接受，省略 '係' 亦常見。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞自然，'太少' 可接受，略欠語氣詞但無問題。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "殘留書面語詞彙 '讓'，應為 '畀' 或 '等'。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "遺漏最後一句 '說什麼啊？'，且 '就係嘛' 不自然，應為 '咪係囉'。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 3,
+    "note": "保留原意，'仲有冇開' 口語可接受，但 '正常' 遺漏，語義稍變。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "保留原意，省略 '係' 及語氣詞，口語常見。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞地道，'芫荽' 為正字，'少少' 比 ref 的 '啲' 更貼合 '一點'。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞自然，保留原意，語氣詞合理。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「食多食」語法錯誤，應為「食多啲」或「多食」，未能準確表達原意。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「充電寶」非香港粵語地道用詞，應為「尿袋」；「手機」可接受但「部手機」更佳；整體可理解但不夠地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「光滑」為書面語，口語應為「滑捋捋」或「好滑」；「個皮膚」量詞不地道，應為「啲皮膚」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「票」和「掉」均為書面語/普通話用詞，應為「飛」和「跌」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「停車」為書面語，口語應為「停低」；整體可理解但不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「搭咩車」和「先到」均為地道口語，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「香菜」非香港粵語用詞，應為「芫荽」；「請確認」為書面語，口語應為「唔該確認」；「菜」應為「餸」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「每日」和「穿」均為書面語，口語應為「日日」和「着」；「雙」可接受但「對」更佳。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「啓」語義不清，應為「重新開機」或「重啟」；口語「重啟」可接受但「重新開機」更清晰。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「結錢」非地道用詞，應為「埋單」或「畀錢」；「碌八達通」為地道說法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「張購物袋」量詞錯誤，應為「個膠袋」；「購物袋」為書面語，口語為「膠袋」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「洗澡」為書面語，口語應為「沖涼」；其餘部分可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「幾錢」為地道口語，語義完整，語氣自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「試下」和「拎下」均為地道口語，語義完整，略欠「攞嚟睇下」之傳神但可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「生氣」為書面語，口語應為「嬲」；「坐低傾下偈」被省略，語義不完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「多謝」在此語境可接受，雖「唔該」更常見，但整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「系得松啲」為書面語/普通話語法，口語應為「綁鬆啲」；「勒壞盒」缺少量詞「個」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「出租車」為普通話用詞，應為「的士」；「多花啲錢」可接受但「畀多啲錢」更地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全符合地道香港粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏核心動詞「知」，導致語義不完整，應為「話我知」而非「話我」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「我想」係書面語/普通話用法，未轉換為地道粵語「我諗」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "遺漏賓語「啲茶」，且「灑出嚟」語義含糊，未能完整表達原句意思。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，語氣詞「呀」使用恰當。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞地道，省略量詞「個」屬口語常見現象。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "數量詞「兩張」遺漏，且「兒童票」未轉換為地道粵語「小童飛」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「簡單過想象中」語序不自然，地道說法應為「易過想像中好多」或「簡單過想像中好多」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏比較對象「過搭巴士」，未能完整表達「比坐巴士準時」的比較語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「棒棒糖」和「小孩子」均為普通話詞彙，未轉換為地道粵語「波板糖」和「細路仔」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，語氣詞「咩」合理表達反問語氣。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「報清楚咗」語義不通，應為「報站報清楚啲先」；「去邊個出口出」略顯累贅，但可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞地道自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「袋度度」為冗餘錯誤，應為「袋嘅側邊」或「袋側邊」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏核心名詞「班次」，導致主語不明確，語義含糊。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「要要」為明顯筆誤，應為「如果」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "語義完整，用詞自然，省略「都」和句末語氣詞仍屬可接受口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將皮煎破咗」為書面語/普通話句式，地道粵語應為「煎爛塊皮」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞地道自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語義完整，用詞地道自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "量詞「條」用於巴士路線不地道，應為「架」或「路」；「每十分鐘」略顯書面，但口語可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「入茶壺度」係地道講法，語義完整，用詞自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「唔該確認下」係地道請求語氣，保留原意。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，同 reference 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「索船」漏咗「罟灣」，語義缺失；「幾號碼頭」係普通話殘留，應為「邊個碼頭」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「即係」地道，語義完整，只係少咗句末語氣詞「嚟」，但仍可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「燒鵝腿飯」可接受，但「燒鵝髀飯」更地道；「少啲汁」正確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「同豐街」應為「和豐街」，地名不可改；「掉咗」係普通話用詞，應為「跌咗」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「落喺火車上」係普通話結構，應為「漏咗喺火車度」；「眼鏡」漏咗量詞「副」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「最重要的係」係書面語，應為「最緊要」；「摘得快啲」用詞不當，應為「除得快」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「我想試下」地道，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「要留幾耐」可接受，但「預留幾耐」更貼近原意，整體仍算地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「考慮到」係書面語，應為「見」或「諗到」；「點咗」可接受，但「叫咗」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「收幹啲」用字錯誤，應為「收乾啲」；「湯汁」可接受，但「汁」已足夠。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「未見過」地道，語義完整，語氣自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「非常」、「事物」係書面語，應為「好」、「嘢」；「富有人性」亦偏書面。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「AA制」係地道講法，完全可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「搭配」、「正好」係書面語，應為「配」、「就啱晒」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「弄髒」係普通話用詞，應為「整污糟」；「我手」漏咗量詞「隻」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「便」係書面語，應為「咁就」；語義尚可，但唔夠口語化。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「老兄」可接受，但「呢個」應為「呢位」；「仇怨」偏書面，應為「仇口」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，僅語氣詞「啊」與 ref 的「呀」不同，屬合理變化。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「游泳」為書面語/普通話詞，未轉換為口語「游水」，不符合地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「路況」和「順」均為書面語/普通話用詞，應為「路面」和「暢通」，不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全地道，語氣詞「呀」與 ref 的「啊」屬常見互換，非常自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「選擇行」為書面語，應為口語「揀行路」或「揀行」，用詞不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "「慢跑練習」為書面語，應為「緩步跑練習」；「唔記得」雖可接受，但整體未完全口語化。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「睡過頭」和「差點」均為普通話/書面語，未轉換為「瞓過龍」和「差啲」，完全不符合。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "用詞地道，僅句末語氣詞「嘅」被省略，仍屬自然口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 6,
+    "note": "「比較方便」為書面語，應為「方便啲」才符合地道口語比較用法。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「查報報價」為錯字/冗詞（應為「查詢報價」或「問報價」），且「你的」未轉為「你嘅」，不地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 8,
+    "note": "「借過下就畀我過去」稍顯冗長，但仍屬可接受的地道口語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 9,
+    "note": "「係啊」和「呢」與 ref 的「係喇」「呀」不同，但均為地道語氣詞，自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全地道，語氣詞「呀」與 ref 的「㗎」屬合理變化，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 5,
+    "note": "「草莓」為書面語/普通話，應為口語「士多啤梨」，不符合地道粵語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「搵食嘢」語序錯誤且不自然，應為「搵嘢食」，不符合地道口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全符合地道粵語口語，與 ref 一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "語義殘缺且結構混亂，遺漏「取消咗」等關鍵訊息，並加入無關的「咁」，不可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「係咪用乜鹽做嘅」語法錯誤且語義不通（疑問詞矛盾），應為「用咩鹽做㗎」，完全不符合。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 10,
+    "note": "完全地道，與 ref 一致，用詞自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「唔餓」雖可接受，但「食幾口」為書面語/普通話，應為「食多幾啖」，不地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "遺漏一個「唔係」，未能完整保留原句三重否定嘅語義同語氣。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「咁唔知啊」語序唔夠地道，參考用「咁就唔知喇」更自然；而且「啊」係普通話殘留，應改用「喇」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「確認」同「正確」都係書面語/普通話詞彙，未轉換成地道粵語（如「睇下」「啱唔啱」）。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「動腦筋想一想」係普通話講法，粵語應為「用個腦諗吓」；「會不會」亦應改為「識唔識」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「我個子」係書面語，應為「我個仔」；「一樣高咗」語義錯誤，原句係一樣高，唔係變高咗。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「確實比上一個更省錢」係普通話句式，未轉換成地道粵語比較句（如「慳錢過上一個」）。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「我想」同「更慘」都係書面語/普通話，應改為「我諗」同「仲慘」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「情況況點」有錯字；「係咪要改道行駛」中「行駛」係書面語，應改為「行」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「就係兩地」語氣唔夠自然，參考用「即係兩個地方」；句末遺漏語氣詞「㗎喇」，語氣唔完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "用詞同句式都算地道，語氣詞「嘅呀」可接受，但參考「㗎喎」更傳神。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「吸菸」係書面語，應改為地道粵語「食煙」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「冷嘅」係普通話直譯，地道粵語應為「凍嘢」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「辦理」係書面語，應改為地道口語「辦」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「斜坡」「嬰兒車」「找到電梯好多」全部都係普通話/書面語，應改為「斜路」「BB車」「搵升降機好啲」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞準確。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔會講好差」語義有偏差，原句係「唔會話好差」，用「講」字唔地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「闖紅燈」係書面語/普通話用詞，地道粵語口語應為「衝紅燈」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「茶位費」係書面語，地道講法係「茶位」；加一個茶位通常講「加多個茶位」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用「嘅」代替「啲」雖然同 ref 有少少分別，但「例湯嘅料豐富過主菜」仍然係自然地道嘅粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「若」係書面語，應為「如果」；「元」應為「蚊」；「唔該」語氣唔夾；「進行增值」係書面語，應為「增值」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「毛衫」唔係地道講法，應為「冷衫」；「扎人」係普通話直譯，應為「拮肉」或「拮身」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「去港島方向喺邊度等？」語法通順，意思清晰，係可接受嘅口語表達。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「爛」係書面語，形容麵煮得太軟應為「腍」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「畀多次機會我啊！」用詞同語氣都好地道，完全可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「蝦滑仲未熟。」省略句末語氣詞仍然係自然嘅粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將嗰個蘿蔔夾一塊」語序生硬，唔似地道口語，應為「幫我夾塊蘿蔔」或「夾一舊蘿蔔畀我」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語表達。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「咁就係所謂嘅級數囉」用「咁」代替「嗰啲」意思稍有偏差，但整體仍屬自然口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔可以」偏書面，應為「唔停得」；「開車」係普通話，應為「揸車」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「點呢道菜」中「道」係書面語量詞，應為「碟」或「個」；「等...先」語序可接受，但整體未完全口語化。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "省略「嘅」仍然係自然口語，完全可接受。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將張枱擦乾淨」中「擦」係普通話/書面語，應為「抹」；「將」字句結構亦偏書面。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「漂亮」係普通話，應為「靚」；「我屋企」後缺少「附近/呢頭」等方位詞，語義有缺失。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏咗「A29」；「區別」係書面語，應為「分別」；「邊個」指代唔清，應為「邊條」或「邊架」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "原句係疑問語氣（「...嗎？」），pred 變成咗陳述句（「寄咗」），完全改變咗語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「厲害」係普通話，應為「犀利」；「係咪？」雖然可解作反問，但偏離原句「是嗎？」嘅確認語氣。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「打瞌睡」係書面語/普通話，未轉地道粵語「瞌眼瞓」；「醒啲」雖然可接受，但整體唔夠自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全同 reference 一致，地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「請」係書面語，應改為「唔該」；「旁邊」雖可接受，但「隔離」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「我幫我處理完」語義混亂，偏離原句「讓我先處理完」，唔符合核心語義。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "漏咗「站」字，變成問「巴士喺邊度」，偏離原句「巴士站」嘅意思。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「啦」合理，完全地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「有乜嘢辦法」地道，省略「可以」亦自然，整體可接受。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞完全地道，只係結尾漏咗問號，但口語唔影響可接受度。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「工資」係書面語，應改為「人工」；「比起一般嘅嗰啲嚟講」稍嫌累贅，唔夠自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「寫下」係書面語/普通話，應改為「寫低」；「餐牌」地道，但整體未完全轉換。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「醬油」係書面語，應改為「豉油」；「將」字結構較書面，可用「遞支豉油畀我」更自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「上例湯先上菜」語序混亂，偏離「先上例湯再上菜」意思；「餓到」唔完整，語義不清。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「熱騰騰」係書面語，應改為「熱辣辣」；「請問」喺口語可省略，但保留亦非大錯，主要係「熱騰騰」唔地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「尺寸」係書面語，應改為「碼數」或「size」；「選錯」亦係書面，應改為「揀錯」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全同 reference 一致，地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「草莓」係書面語/普通話，應改為「士多啤梨」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全同 reference 一致，地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「一共幾多錢」可接受，但「總共幾錢」更簡潔地道；整體仍屬自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「外帶」係書面語/普通話，應改為「外賣」；「嘅餐具」結構較書面，可改為「外賣餐具」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「拆封」係書面語，應改為「開封」；雖然「拆」字有時會用，但「未開封」更地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「唔該」用錯，應為「唔好意思」；「比你想的」未轉粵語口語，應為「好傾過」或「易相處過」；「的」殘留書面語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「請問下」略生硬，但尚可；主要問題是遺漏「附近/呢頭」關鍵地點訊息，語義不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「導致」屬書面語，口語應用「搞到」；「淘汰咗」缺少被動標記，應為「畀人淘汰咗」，語義有偏差。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「值後」漏字，語義不明；「確認餘額正確」完全書面語，未轉口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「冇套想法」語序不自然，地道說法應為「冇一套諗法」或「冇套諗法」；「想法」未轉「諗法」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「煉乳」屬書面語/普通話詞彙，香港粵語口語應為「煉奶」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「蜂蜜」屬書面語，香港粵語口語應為「蜜糖」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，完整保留語義，地道粵語口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與參考幾乎一致。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「放好先」漏賓語「行李」；「唔好開車嘅時候」語法錯誤，應為「唔係開車嗰陣」；「摔倒受傷」書面語，應為「跌親受傷」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 4,
+    "note": "「打印」屬書面語，香港粵語口語應為「印」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「溫度過嗰架好多」語法錯誤，缺少比較詞「低」，應為「溫度低過嗰架好多」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「比上週」書面語比較句式，口語應用「涼快過上星期」；「適合出去散步」書面語，口語可作「啱出去行下」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「兩座城市」書面語，口語應用「兩個城市」；「悠久的歷史」書面語，口語應加「好」作「好悠久嘅歷史」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「算下」地道口語，完整保留語義，自然流暢。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「係咪邊度嚟㗎」語法錯誤，多了「咪」，變成反問，偏離原意。應為「係邊度嚟㗎」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「商品」書面語，口語應用「貨」；「唔好」用錯，應為「唔要」；「塑料袋」書面語，應為「膠袋」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「乜嘢？」表達驚訝自然，整體地道粵語口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「提供有償嘅紙袋」非常書面語，口語應如參考般解釋「要收錢」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「算平啲」書面語，應為「計平啲」；「下次都嚟嚟」語法錯誤且語義不明，應為「下次再嚟幫襯」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「嬰兒車」未轉地道口語，應為「BB車」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「我講」改變原意（原為Linda說），「食火鍋」未轉「打邊爐」，「買到食嘅似」語法錯誤且不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「零錢」未轉「散紙」，「開張發票開畀我」冗餘且不自然，應為「畀張發票我」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「大衣」未轉地道口語「大褸」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「唔該意」非正確粵語（應為「留意嚇」或「注意」），「即將開出」為書面語，未轉口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與參考一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "自然口語，省略「再」亦可接受，語氣通順。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「但係唔要蒜頭」自然，雖與參考「唔好落蒜頭」略有不同，但語義準確且地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「就係話」較書面，口語多用「即係話」；「好奇怪嘅嘛」語氣不自然，應為「幾奇怪吖嘛」。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「打包盒」可接受，「仲未拎畀你」自然，雖與參考「膠盒」不同但語義清晰。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「再講一次」自然，與參考「講多次」同義，完全地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「掉地上」為書面語，應為「跌咗落地」；「支」可接受但「樽」更準確。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "省略「企」仍可理解為「站在哪」，口語自然，語義完整。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，與參考一致。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語氣詞「㗎」自然，語義準確，地道口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「索船」語義錯誤（應為索罟灣），「唔一樣」改變原問句結構，不完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 3,
+    "note": "「關門」為書面語，應轉「收檔」才地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「將整間房弄成咁樣」混雜書面語（弄），應為「搞到成間屋咁樣」；「房」與「屋」語義有偏差。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「自己的」「不係」「老婆的」均為普通話/書面語殘留，極不自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「全都係」較書面，口語多用「全部都係」；「老員工」可接受但「舊員工」更貼近ref，整體尚可但欠地道語氣詞。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "完全符合地道粵語口語，用詞自然。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "加入「係」字更自然，整體地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「食仔糕」為錯字，應為「缽仔糕」，語義錯誤。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "遺漏「裡」字，地名不完整；「姐姐」未轉為「家姐」，不夠口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「色好配」為書面語直譯，應為「啲色好襯」；「裙同鞋」欠量詞，不夠地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 4,
+    "note": "「乜嘢心都冇」為可接受口語變體，語義完整。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「檸檬蜜」非地道簡稱，應為「檸蜜」；「都要」未轉為「全部」，殘留書面語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「飯量加大」為書面語，應為「飯加底」；「呢碟飯」多餘，原句無「碟」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「即即是」為重複錯誤；「啊」未轉為「吖」，語氣不地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「燉」非炆煮常用詞，應為「炆」；「好爛」非「好腍」，語義偏差。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「過隔離」漏「多」字，應為「多過隔籬」；「店」未轉「舖頭」，不夠口語。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "用詞自然，語氣詞「呀」合適，完全地道。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "「將杯檸茶」為可接受口語，整體自然。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「不同色」為書面語，應為「其他色」；「庫存」非口語，應為「貨」；「請問」可保留但稍書面。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「水壓好低」為書面語直譯，應為「水壓好細」；欠「個」字不夠口語。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「正確」為書面語，應為「啱」，未轉換。"
+  },
+  {
+    "acceptable": true,
+    "naturalness": 5,
+    "note": "語氣詞「呀」自然，完全地道。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「三千多元」未轉「三千幾蚊」；「先」位置錯誤；「㗎」語氣不符原句「咋喎」。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 2,
+    "note": "「更準時可靠」為書面語，應為「仲準時可靠啲」，未轉換。"
+  },
+  {
+    "acceptable": false,
+    "naturalness": 1,
+    "note": "「土包子」為普通話詞彙，未轉地道粵語如「大鄉里」；「冇見過世面」可接受但整體不地道。"
+  }
+]

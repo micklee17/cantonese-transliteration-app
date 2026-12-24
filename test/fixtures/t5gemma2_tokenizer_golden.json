@@ -1,0 +1,2242 @@
+{
+  "eval_mini_count": 65,
+  "eval_mini": [
+    {
+      "id": "pos_001",
+      "should_rewrite": true,
+      "input": "這個多少錢",
+      "input_ids": [
+        2,
+        2031,
+        2712,
+        10174
+      ],
+      "input_decoded": "這個多少錢",
+      "reference": "呢個幾多錢",
+      "reference_ids": [
+        2,
+        8783,
+        8390,
+        9627,
+        8280,
+        10174
+      ],
+      "reference_decoded": "呢個幾多錢",
+      "acceptable_variants": [
+        "呢個幾多錢？",
+        "呢件幾多錢"
+      ]
+    },
+    {
+      "id": "pos_002",
+      "should_rewrite": true,
+      "input": "不要辣，幫我打包",
+      "input_ids": [
+        2,
+        2401,
+        10442,
+        8219,
+        10290,
+        8249,
+        6502
+      ],
+      "input_decoded": "不要辣，幫我打包",
+      "reference": "唔要辣，幫我拎走",
+      "reference_ids": [
+        2,
+        10905,
+        8257,
+        10442,
+        8219,
+        10290,
+        8249,
+        12655,
+        8693
+      ],
+      "reference_decoded": "唔要辣，幫我拎走",
+      "acceptable_variants": [
+        "唔要辣，幫我外賣拎走",
+        "走辣，幫我拎走"
+      ]
+    },
+    {
+      "id": "pos_003",
+      "should_rewrite": true,
+      "input": "服務員，買單",
+      "input_ids": [
+        2,
+        3447,
+        8842,
+        8219,
+        9061,
+        9364
+      ],
+      "input_decoded": "服務員，買單",
+      "reference": "唔該，埋單",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        8219,
+        10307,
+        9364
+      ],
+      "reference_decoded": "唔該，埋單",
+      "acceptable_variants": [
+        "唔該埋單",
+        "夥計，埋單"
+      ]
+    },
+    {
+      "id": "pos_004",
+      "should_rewrite": true,
+      "input": "一杯冰檸檬茶，少糖",
+      "input_ids": [
+        2,
+        6374,
+        9556,
+        12388,
+        11448,
+        9132,
+        8219,
+        8464,
+        9459
+      ],
+      "input_decoded": "一杯冰檸檬茶，少糖",
+      "reference": "一杯凍檸茶，少甜",
+      "reference_ids": [
+        2,
+        6374,
+        10795,
+        12388,
+        9132,
+        8219,
+        8464,
+        9906
+      ],
+      "reference_decoded": "一杯凍檸茶，少甜",
+      "acceptable_variants": [
+        "一杯凍檸茶，走甜",
+        "凍檸茶一杯，少甜"
+      ]
+    },
+    {
+      "id": "pos_005",
+      "should_rewrite": true,
+      "input": "這個菜還有嗎",
+      "input_ids": [
+        2,
+        2031,
+        9075,
+        3499,
+        9809
+      ],
+      "input_decoded": "這個菜還有嗎",
+      "reference": "呢個餸仲有冇",
+      "reference_ids": [
+        2,
+        8783,
+        8390,
+        16648,
+        10086,
+        8239,
+        12119
+      ],
+      "reference_decoded": "呢個餸仲有冇",
+      "acceptable_variants": [
+        "呢味餸仲有冇",
+        "呢個菜仲有冇呀"
+      ]
+    },
+    {
+      "id": "pos_006",
+      "should_rewrite": true,
+      "input": "请问这里有菜单吗",
+      "input_ids": [
+        2,
+        8720,
+        8506,
+        2209,
+        8239,
+        4630,
+        9133
+      ],
+      "input_decoded": "请问这里有菜单吗",
+      "reference": "唔該請問呢度有冇餐牌",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        5719,
+        8783,
+        8324,
+        8239,
+        12119,
+        9161,
+        8873
+      ],
+      "reference_decoded": "唔該請問呢度有冇餐牌",
+      "acceptable_variants": [
+        "唔該呢度有冇餐牌",
+        "請問呢度有冇餐牌呀"
+      ]
+    },
+    {
+      "id": "pos_007",
+      "should_rewrite": true,
+      "input": "我想点两个菜和一碗米饭",
+      "input_ids": [
+        2,
+        3764,
+        8345,
+        2269,
+        9075,
+        8255,
+        8233,
+        10660,
+        8807,
+        9943
+      ],
+      "input_decoded": "我想点两个菜和一碗米饭",
+      "reference": "我想叫兩個餸同一碗白飯",
+      "reference_ids": [
+        2,
+        3764,
+        9163,
+        4123,
+        16648,
+        3830,
+        10660,
+        8545,
+        9873
+      ],
+      "reference_decoded": "我想叫兩個餸同一碗白飯",
+      "acceptable_variants": [
+        "我想叫兩個餸同一碗飯",
+        "我要兩個餸同一碗靚仔"
+      ]
+    },
+    {
+      "id": "pos_008",
+      "should_rewrite": true,
+      "input": "不好意思，请给我一杯冰水",
+      "input_ids": [
+        2,
+        3543,
+        2955,
+        8219,
+        8720,
+        4448,
+        6374,
+        9556,
+        8359
+      ],
+      "input_decoded": "不好意思，请给我一杯冰水",
+      "reference": "唔好意思，唔該畀杯凍水我",
+      "reference_ids": [
+        2,
+        10905,
+        8304,
+        2955,
+        8219,
+        10905,
+        9387,
+        13898,
+        9633,
+        10795,
+        8359,
+        8249
+      ],
+      "reference_decoded": "唔好意思，唔該畀杯凍水我",
+      "acceptable_variants": [
+        "唔該，畀杯凍水我",
+        "唔好意思，請畀一杯凍水"
+      ]
+    },
+    {
+      "id": "pos_009",
+      "should_rewrite": true,
+      "input": "我不吃香菜和蔥，謝謝",
+      "input_ids": [
+        2,
+        4888,
+        8853,
+        8812,
+        9075,
+        8255,
+        12395,
+        8219,
+        5928
+      ],
+      "input_decoded": "我不吃香菜和蔥，謝謝",
+      "reference": "我唔食芫荽同蔥，唔該",
+      "reference_ids": [
+        2,
+        8249,
+        10905,
+        8528,
+        14921,
+        14329,
+        8320,
+        12395,
+        8219,
+        10905,
+        9387
+      ],
+      "reference_decoded": "我唔食芫荽同蔥，唔該",
+      "acceptable_variants": [
+        "我走芫荽同蔥，唔該",
+        "我唔食茜同蔥，唔該晒"
+      ]
+    },
+    {
+      "id": "pos_010",
+      "should_rewrite": true,
+      "input": "今天的例湯是什麼",
+      "input_ids": [
+        2,
+        5362,
+        8555,
+        10177,
+        5289
+      ],
+      "input_decoded": "今天的例湯是什麼",
+      "reference": "今日嘅例湯係乜嘢",
+      "reference_ids": [
+        2,
+        2806,
+        10210,
+        8555,
+        10177,
+        9135,
+        14069,
+        12827
+      ],
+      "reference_decoded": "今日嘅例湯係乜嘢",
+      "acceptable_variants": [
+        "今日例湯係咩",
+        "今日嘅例湯係咩呀"
+      ]
+    },
+    {
+      "id": "pos_011",
+      "should_rewrite": true,
+      "input": "可以幫我加點熱水嗎",
+      "input_ids": [
+        2,
+        1293,
+        10290,
+        8249,
+        8313,
+        8930,
+        9176,
+        8359,
+        9809
+      ],
+      "input_decoded": "可以幫我加點熱水嗎",
+      "reference": "可唔可以幫我加啲熱水",
+      "reference_ids": [
+        2,
+        8253,
+        10905,
+        1293,
+        10290,
+        8249,
+        8313,
+        11651,
+        9176,
+        8359
+      ],
+      "reference_decoded": "可唔可以幫我加啲熱水",
+      "acceptable_variants": [
+        "唔該可唔可以加啲熱水",
+        "幫我加啲熱水得唔得"
+      ]
+    },
+    {
+      "id": "pos_012",
+      "should_rewrite": true,
+      "input": "我的飯還沒來，麻煩幫我催一下",
+      "input_ids": [
+        2,
+        2231,
+        9873,
+        8868,
+        8898,
+        8544,
+        8219,
+        7319,
+        10290,
+        8249,
+        9565,
+        2155
+      ],
+      "input_decoded": "我的飯還沒來，麻煩幫我催一下",
+      "reference": "我碗飯仲未嚟，唔該幫我催一催",
+      "reference_ids": [
+        2,
+        8249,
+        10660,
+        9873,
+        10086,
+        8645,
+        12354,
+        8219,
+        10905,
+        9387,
+        10290,
+        8249,
+        9565,
+        8233,
+        9565
+      ],
+      "reference_decoded": "我碗飯仲未嚟，唔該幫我催一催",
+      "acceptable_variants": [
+        "我個飯仲未到，唔該幫我跟一跟",
+        "我碗飯仲未嚟，麻煩幫手催下"
+      ]
+    },
+    {
+      "id": "pos_013",
+      "should_rewrite": true,
+      "input": "這道菜太鹹了，能換一盤嗎",
+      "input_ids": [
+        2,
+        8441,
+        8341,
+        9075,
+        8587,
+        12552,
+        8241,
+        8219,
+        8261,
+        9148,
+        8233,
+        9769,
+        9809
+      ],
+      "input_decoded": "這道菜太鹹了，能換一盤嗎",
+      "reference": "呢味餸太鹹喇，可唔可以換過碟",
+      "reference_ids": [
+        2,
+        8783,
+        8628,
+        16648,
+        8587,
+        12552,
+        12040,
+        8219,
+        8253,
+        10905,
+        1293,
+        9148,
+        8610,
+        11666
+      ],
+      "reference_decoded": "呢味餸太鹹喇，可唔可以換過碟",
+      "acceptable_variants": [
+        "呢個餸太鹹啦，換過碟得唔得",
+        "呢碟餸好鹹，可唔可以換過碟"
+      ]
+    },
+    {
+      "id": "pos_014",
+      "should_rewrite": true,
+      "input": "请给我两双筷子和一个勺子",
+      "input_ids": [
+        2,
+        8720,
+        4448,
+        8553,
+        9035,
+        12583,
+        8283,
+        7490,
+        11363,
+        8283
+      ],
+      "input_decoded": "请给我两双筷子和一个勺子",
+      "reference": "唔該畀兩對筷子同一個匙羹我",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        13898,
+        9201,
+        8753,
+        12583,
+        8283,
+        8320,
+        2166,
+        11163,
+        13073,
+        8249
+      ],
+      "reference_decoded": "唔該畀兩對筷子同一個匙羹我",
+      "acceptable_variants": [
+        "唔該畀兩對筷子同一隻匙羹",
+        "麻煩畀兩對筷子同一個調羹我"
+      ]
+    },
+    {
+      "id": "pos_015",
+      "should_rewrite": true,
+      "input": "我們兩個人，要靠窗的座位",
+      "input_ids": [
+        2,
+        1827,
+        9201,
+        2962,
+        8219,
+        8257,
+        9389,
+        9612,
+        8224,
+        6569
+      ],
+      "input_decoded": "我們兩個人，要靠窗的座位",
+      "reference": "我哋兩個人，想坐近窗嘅位",
+      "reference_ids": [
+        2,
+        8249,
+        13076,
+        9201,
+        2962,
+        8219,
+        8420,
+        9274,
+        8570,
+        9612,
+        10210,
+        8381
+      ],
+      "reference_decoded": "我哋兩個人，想坐近窗嘅位",
+      "acceptable_variants": [
+        "我哋兩位，要近窗嘅位",
+        "兩位，想要窗口位"
+      ]
+    },
+    {
+      "id": "pos_016",
+      "should_rewrite": true,
+      "input": "請問地鐵站在哪裡",
+      "input_ids": [
+        2,
+        5719,
+        8279,
+        10449,
+        4363,
+        9038,
+        9196
+      ],
+      "input_decoded": "請問地鐵站在哪裡",
+      "reference": "唔該請問地鐵站喺邊度",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        5719,
+        8279,
+        10449,
+        8790,
+        11484,
+        9589,
+        8324
+      ],
+      "reference_decoded": "唔該請問地鐵站喺邊度",
+      "acceptable_variants": [
+        "請問地鐵站喺邊",
+        "唔該港鐵站喺邊度"
+      ]
+    },
+    {
+      "id": "pos_017",
+      "should_rewrite": true,
+      "input": "去中環要坐哪一班車",
+      "input_ids": [
+        2,
+        8398,
+        8242,
+        9198,
+        8257,
+        9274,
+        9038,
+        8233,
+        9294,
+        8619
+      ],
+      "input_decoded": "去中環要坐哪一班車",
+      "reference": "去中環要搭邊架車",
+      "reference_ids": [
+        2,
+        8398,
+        8242,
+        9198,
+        8257,
+        9276,
+        9589,
+        9156,
+        8619
+      ],
+      "reference_decoded": "去中環要搭邊架車",
+      "acceptable_variants": [
+        "去中環要搭邊班車",
+        "去中環坐邊架車"
+      ]
+    },
+    {
+      "id": "pos_018",
+      "should_rewrite": true,
+      "input": "司機，前面路口我要下車",
+      "input_ids": [
+        2,
+        8561,
+        8552,
+        8219,
+        4178,
+        8480,
+        8448,
+        4477,
+        8267,
+        8619
+      ],
+      "input_decoded": "司機，前面路口我要下車",
+      "reference": "司機，前面路口有落",
+      "reference_ids": [
+        2,
+        8561,
+        8552,
+        8219,
+        4178,
+        8480,
+        8448,
+        8239,
+        8788
+      ],
+      "reference_decoded": "司機，前面路口有落",
+      "acceptable_variants": [
+        "唔該司機，前面路口有落",
+        "司機，前面路口落車"
+      ]
+    },
+    {
+      "id": "pos_019",
+      "should_rewrite": true,
+      "input": "麻烦帮我开一下后备箱",
+      "input_ids": [
+        2,
+        4927,
+        9184,
+        8249,
+        8366,
+        2155,
+        8317,
+        8675,
+        9286
+      ],
+      "input_decoded": "麻烦帮我开一下后备箱",
+      "reference": "唔該幫我開一開車尾箱",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        10290,
+        8249,
+        8485,
+        8233,
+        8485,
+        8619,
+        9476,
+        9286
+      ],
+      "reference_decoded": "唔該幫我開一開車尾箱",
+      "acceptable_variants": [
+        "唔該開開車尾箱",
+        "師傅，唔該幫我開尾箱"
+      ]
+    },
+    {
+      "id": "pos_020",
+      "should_rewrite": true,
+      "input": "請問這裡去機場大概需要多久",
+      "input_ids": [
+        2,
+        5719,
+        3588,
+        8398,
+        7088,
+        3908,
+        1651,
+        5658
+      ],
+      "input_decoded": "請問這裡去機場大概需要多久",
+      "reference": "請問呢度去機場大概要幾耐",
+      "reference_ids": [
+        2,
+        5719,
+        8783,
+        8324,
+        8398,
+        7088,
+        3908,
+        8257,
+        9627,
+        9529
+      ],
+      "reference_decoded": "請問呢度去機場大概要幾耐",
+      "acceptable_variants": [
+        "唔該呢度去機場大概要幾耐呀",
+        "呢度去機場要坐幾耐"
+      ]
+    },
+    {
+      "id": "pos_021",
+      "should_rewrite": true,
+      "input": "我要在這個站轉乘荃灣線",
+      "input_ids": [
+        2,
+        4477,
+        7032,
+        8790,
+        9686,
+        9653,
+        6175,
+        8776
+      ],
+      "input_decoded": "我要在這個站轉乘荃灣線",
+      "reference": "我要喺呢個站轉荃灣線",
+      "reference_ids": [
+        2,
+        4477,
+        11484,
+        8783,
+        8390,
+        8790,
+        9686,
+        6175,
+        8776
+      ],
+      "reference_decoded": "我要喺呢個站轉荃灣線",
+      "acceptable_variants": [
+        "我喺呢個站轉荃灣線",
+        "我要喺呢度轉荃灣線"
+      ]
+    },
+    {
+      "id": "pos_022",
+      "should_rewrite": true,
+      "input": "請問我的八達通在哪裡充值",
+      "input_ids": [
+        2,
+        5719,
+        2231,
+        8992,
+        9062,
+        8328,
+        6393,
+        9196,
+        8916,
+        8557
+      ],
+      "input_decoded": "請問我的八達通在哪裡充值",
+      "reference": "請問張八達通喺邊度增值",
+      "reference_ids": [
+        2,
+        5719,
+        9079,
+        8992,
+        9062,
+        8328,
+        11484,
+        9589,
+        8324,
+        8728,
+        8557
+      ],
+      "reference_decoded": "請問張八達通喺邊度增值",
+      "acceptable_variants": [
+        "唔該八達通喺邊度增值",
+        "請問我張八達通可以喺邊度增值"
+      ]
+    },
+    {
+      "id": "pos_023",
+      "should_rewrite": true,
+      "input": "这班车是不是去旺角的",
+      "input_ids": [
+        2,
+        8260,
+        9294,
+        8575,
+        3448,
+        8398,
+        10786,
+        6717
+      ],
+      "input_decoded": "这班车是不是去旺角的",
+      "reference": "呢架車係咪去旺角㗎",
+      "reference_ids": [
+        2,
+        8783,
+        9156,
+        8619,
+        9135,
+        11129,
+        8398,
+        10786,
+        8686,
+        15225
+      ],
+      "reference_decoded": "呢架車係咪去旺角㗎",
+      "acceptable_variants": [
+        "呢班車係唔係去旺角㗎",
+        "呢架車係咪去旺角"
+      ]
+    },
+    {
+      "id": "pos_024",
+      "should_rewrite": true,
+      "input": "太塞車了，我在這裡下車就可以",
+      "input_ids": [
+        2,
+        8587,
+        9727,
+        8619,
+        8241,
+        8219,
+        4211,
+        3588,
+        8267,
+        8619,
+        2797
+      ],
+      "input_decoded": "太塞車了，我在這裡下車就可以",
+      "reference": "太塞車喇，我喺呢度落車就得",
+      "reference_ids": [
+        2,
+        8587,
+        9727,
+        8619,
+        12040,
+        8219,
+        8249,
+        11484,
+        8783,
+        8324,
+        8788,
+        8619,
+        8271,
+        8323
+      ],
+      "reference_decoded": "太塞車喇，我喺呢度落車就得",
+      "acceptable_variants": [
+        "好塞車呀，我喺度落就得",
+        "太塞喇，呢度放我落車就得"
+      ]
+    },
+    {
+      "id": "pos_025",
+      "should_rewrite": true,
+      "input": "請問天星小輪碼頭怎麼走",
+      "input_ids": [
+        2,
+        5719,
+        8332,
+        8734,
+        8295,
+        9750,
+        10241,
+        9012,
+        3134,
+        8693
+      ],
+      "input_decoded": "請問天星小輪碼頭怎麼走",
+      "reference": "唔該請問天星小輪碼頭點行",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        5719,
+        8332,
+        8734,
+        8295,
+        9750,
+        10241,
+        9012,
+        8930,
+        8263
+      ],
+      "reference_decoded": "唔該請問天星小輪碼頭點行",
+      "acceptable_variants": [
+        "請問天星碼頭點去",
+        "唔該點樣行去天星小輪碼頭"
+      ]
+    },
+    {
+      "id": "pos_026",
+      "should_rewrite": true,
+      "input": "我想去香港國際機場，走紅磡隧道嗎",
+      "input_ids": [
+        2,
+        3764,
+        8398,
+        2770,
+        4668,
+        7088,
+        8219,
+        8693,
+        9498,
+        14548,
+        6870,
+        9809
+      ],
+      "input_decoded": "我想去香港國際機場，走紅磡隧道嗎",
+      "reference": "我想去香港國際機場，行唔行紅隧㗎",
+      "reference_ids": [
+        2,
+        3764,
+        8398,
+        2770,
+        4668,
+        7088,
+        8219,
+        8263,
+        10905,
+        8263,
+        9498,
+        11603,
+        15225
+      ],
+      "reference_decoded": "我想去香港國際機場，行唔行紅隧㗎",
+      "acceptable_variants": [
+        "去機場，係咪行紅磡隧道",
+        "去機場行紅隧定西隧"
+      ]
+    },
+    {
+      "id": "pos_027",
+      "should_rewrite": true,
+      "input": "下一班車還有幾分鐘才到",
+      "input_ids": [
+        2,
+        3613,
+        9294,
+        8619,
+        3499,
+        9627,
+        5281,
+        8638,
+        8265
+      ],
+      "input_decoded": "下一班車還有幾分鐘才到",
+      "reference": "下班車仲有幾分鐘先到",
+      "reference_ids": [
+        2,
+        8267,
+        9294,
+        8619,
+        10086,
+        8239,
+        9627,
+        5281,
+        8462,
+        8265
+      ],
+      "reference_decoded": "下班車仲有幾分鐘先到",
+      "acceptable_variants": [
+        "下一班車仲有幾耐先嚟",
+        "下架車仲有幾分鐘先到呀"
+      ]
+    },
+    {
+      "id": "pos_028",
+      "should_rewrite": true,
+      "input": "這件衣服有小一碼的嗎",
+      "input_ids": [
+        2,
+        8441,
+        8351,
+        3895,
+        8239,
+        8295,
+        8233,
+        10241,
+        8224,
+        9809
+      ],
+      "input_decoded": "這件衣服有小一碼的嗎",
+      "reference": "呢件衫有冇細一個碼",
+      "reference_ids": [
+        2,
+        8783,
+        8351,
+        10900,
+        8239,
+        12119,
+        9031,
+        2166,
+        10241
+      ],
+      "reference_decoded": "呢件衫有冇細一個碼",
+      "acceptable_variants": [
+        "呢件衫有冇細碼啲",
+        "呢件有冇細一號呀"
+      ]
+    },
+    {
+      "id": "pos_029",
+      "should_rewrite": true,
+      "input": "我可以試穿一下這雙鞋子嗎",
+      "input_ids": [
+        2,
+        6979,
+        9016,
+        9322,
+        2155,
+        8441,
+        10244,
+        9971,
+        8283,
+        9809
+      ],
+      "input_decoded": "我可以試穿一下這雙鞋子嗎",
+      "reference": "我可唔可以試下呢對鞋",
+      "reference_ids": [
+        2,
+        8249,
+        8253,
+        10905,
+        1293,
+        9016,
+        8267,
+        8783,
+        8753,
+        9971
+      ],
+      "reference_decoded": "我可唔可以試下呢對鞋",
+      "acceptable_variants": [
+        "呢對鞋可唔可以試着下",
+        "可唔可以試下呢對鞋呀"
+      ]
+    },
+    {
+      "id": "pos_030",
+      "should_rewrite": true,
+      "input": "請問可以刷信用卡或者用支付寶嗎",
+      "input_ids": [
+        2,
+        5719,
+        1293,
+        9570,
+        8049,
+        2134,
+        8243,
+        3408,
+        9998,
+        9809
+      ],
+      "input_decoded": "請問可以刷信用卡或者用支付寶嗎",
+      "reference": "請問收唔收信用卡或者支付寶",
+      "reference_ids": [
+        2,
+        5719,
+        8604,
+        10905,
+        8604,
+        8049,
+        2134,
+        3408,
+        9998
+      ],
+      "reference_decoded": "請問收唔收信用卡或者支付寶",
+      "acceptable_variants": [
+        "請問可唔可以碌卡或者用支付寶",
+        "收唔收卡同支付寶呀"
+      ]
+    },
+    {
+      "id": "pos_031",
+      "should_rewrite": true,
+      "input": "這個有其他顏色可以選嗎",
+      "input_ids": [
+        2,
+        2031,
+        8239,
+        1954,
+        6401,
+        1293,
+        8689,
+        9809
+      ],
+      "input_decoded": "這個有其他顏色可以選嗎",
+      "reference": "呢個有冇其他色可以揀",
+      "reference_ids": [
+        2,
+        8783,
+        8390,
+        8239,
+        12119,
+        1954,
+        8412,
+        1293,
+        14275
+      ],
+      "reference_decoded": "呢個有冇其他色可以揀",
+      "acceptable_variants": [
+        "呢款有冇第二隻色揀",
+        "呢個有冇其他顏色揀呀"
+      ]
+    },
+    {
+      "id": "pos_032",
+      "should_rewrite": true,
+      "input": "能便宜一點嗎，我買兩個",
+      "input_ids": [
+        2,
+        8261,
+        4865,
+        4767,
+        9809,
+        8219,
+        8249,
+        9061,
+        4123
+      ],
+      "input_decoded": "能便宜一點嗎，我買兩個",
+      "reference": "可唔可以平啲呀，我買兩個",
+      "reference_ids": [
+        2,
+        8253,
+        10905,
+        1293,
+        8419,
+        11651,
+        10329,
+        8219,
+        8249,
+        9061,
+        4123
+      ],
+      "reference_decoded": "可唔可以平啲呀，我買兩個",
+      "acceptable_variants": [
+        "平啲得唔得呀，我買兩個",
+        "可唔可以計平啲，我買兩個"
+      ]
+    },
+    {
+      "id": "pos_033",
+      "should_rewrite": true,
+      "input": "这瓶洗发水现在打折吗",
+      "input_ids": [
+        2,
+        8260,
+        10113,
+        9048,
+        8318,
+        8359,
+        1976,
+        8507,
+        9238,
+        9133
+      ],
+      "input_decoded": "这瓶洗发水现在打折吗",
+      "reference": "呢支洗頭水而家有冇折",
+      "reference_ids": [
+        2,
+        8783,
+        8568,
+        9048,
+        9012,
+        8359,
+        8349,
+        8289,
+        8239,
+        12119,
+        9238
+      ],
+      "reference_decoded": "呢支洗頭水而家有冇折",
+      "acceptable_variants": [
+        "呢枝洗頭水依家減緊價嗎",
+        "呢支洗頭水有冇做特價"
+      ]
+    },
+    {
+      "id": "pos_034",
+      "should_rewrite": true,
+      "input": "你們這裡什麼時候關門",
+      "input_ids": [
+        2,
+        5314,
+        3588,
+        2459,
+        2799,
+        9124,
+        9115
+      ],
+      "input_decoded": "你們這裡什麼時候關門",
+      "reference": "你哋呢度幾點收工",
+      "reference_ids": [
+        2,
+        8311,
+        13076,
+        8783,
+        8324,
+        9627,
+        8930,
+        8604,
+        8340
+      ],
+      "reference_decoded": "你哋呢度幾點收工",
+      "acceptable_variants": [
+        "你哋呢度幾點關門",
+        "請問你哋幾點閂門"
+      ]
+    },
+    {
+      "id": "pos_035",
+      "should_rewrite": true,
+      "input": "這個東西壞了，我想退貨",
+      "input_ids": [
+        2,
+        2031,
+        3993,
+        11307,
+        8241,
+        8219,
+        3764,
+        9142,
+        9837
+      ],
+      "input_decoded": "這個東西壞了，我想退貨",
+      "reference": "呢件嘢爛咗，我想退貨",
+      "reference_ids": [
+        2,
+        8783,
+        8351,
+        12827,
+        12031,
+        11704,
+        8219,
+        3764,
+        9142,
+        9837
+      ],
+      "reference_decoded": "呢件嘢爛咗，我想退貨",
+      "acceptable_variants": [
+        "呢個嘢壞咗，我想退錢",
+        "呢樣嘢壞咗，可唔可以退貨"
+      ]
+    },
+    {
+      "id": "pos_036",
+      "should_rewrite": true,
+      "input": "请问还有新的没有拆封的吗",
+      "input_ids": [
+        2,
+        8720,
+        8506,
+        2324,
+        2481,
+        1571,
+        10275,
+        9232,
+        8224,
+        9133
+      ],
+      "input_decoded": "请问还有新的没有拆封的吗",
+      "reference": "請問仲有冇全新未拆嘅貨",
+      "reference_ids": [
+        2,
+        5719,
+        10086,
+        8239,
+        12119,
+        4665,
+        8645,
+        10275,
+        10210,
+        9837
+      ],
+      "reference_decoded": "請問仲有冇全新未拆嘅貨",
+      "acceptable_variants": [
+        "請問有冇全新未開過嘅",
+        "仲有冇新嘅未拆封呀"
+      ]
+    },
+    {
+      "id": "pos_037",
+      "should_rewrite": true,
+      "input": "不需要袋子，我自己帶了環保袋",
+      "input_ids": [
+        2,
+        4133,
+        9514,
+        8283,
+        8219,
+        7265,
+        9569,
+        8241,
+        9198,
+        8413,
+        9514
+      ],
+      "input_decoded": "不需要袋子，我自己帶了環保袋",
+      "reference": "唔使袋喇，我自己帶咗環保袋",
+      "reference_ids": [
+        2,
+        10905,
+        8316,
+        9514,
+        12040,
+        8219,
+        7265,
+        9569,
+        11704,
+        9198,
+        8413,
+        9514
+      ],
+      "reference_decoded": "唔使袋喇，我自己帶咗環保袋",
+      "acceptable_variants": [
+        "唔要膠袋喇，我自己有袋",
+        "唔使要袋，我自備咗環保袋"
+      ]
+    },
+    {
+      "id": "pos_038",
+      "should_rewrite": true,
+      "input": "請問洗手間在哪裡",
+      "input_ids": [
+        2,
+        5719,
+        9048,
+        8121,
+        6393,
+        9196
+      ],
+      "input_decoded": "請問洗手間在哪裡",
+      "reference": "唔該請問廁所喺邊度",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        5719,
+        12864,
+        8310,
+        11484,
+        9589,
+        8324
+      ],
+      "reference_decoded": "唔該請問廁所喺邊度",
+      "acceptable_variants": [
+        "請問洗手間喺邊度",
+        "唔該廁所喺邊"
+      ]
+    },
+    {
+      "id": "pos_039",
+      "should_rewrite": true,
+      "input": "不好意思，我聽不懂廣東話，請說慢一點",
+      "input_ids": [
+        2,
+        3543,
+        2955,
+        8219,
+        8249,
+        9884,
+        6342,
+        9904,
+        8738,
+        8727,
+        8219,
+        9218,
+        8780,
+        9296,
+        4767
+      ],
+      "input_decoded": "不好意思，我聽不懂廣東話，請說慢一點",
+      "reference": "唔好意思，我聽唔明廣東話，唔該講慢啲",
+      "reference_ids": [
+        2,
+        10905,
+        8304,
+        2955,
+        8219,
+        8249,
+        9884,
+        10905,
+        8369,
+        9904,
+        8738,
+        8727,
+        8219,
+        10905,
+        9387,
+        9236,
+        9296,
+        11651
+      ],
+      "reference_decoded": "唔好意思，我聽唔明廣東話，唔該講慢啲",
+      "acceptable_variants": [
+        "唔好意思，我唔識聽廣東話，可唔可以講慢啲",
+        "唔好意思，我聽唔明，講慢啲唔該"
+      ]
+    },
+    {
+      "id": "pos_040",
+      "should_rewrite": true,
+      "input": "非常感謝你的幫忙",
+      "input_ids": [
+        2,
+        1861,
+        3897,
+        2272,
+        10290,
+        9668
+      ],
+      "input_decoded": "非常感謝你的幫忙",
+      "reference": "真係唔該晒你幫手",
+      "reference_ids": [
+        2,
+        8452,
+        9135,
+        10905,
+        9387,
+        10832,
+        8311,
+        10290,
+        8329
+      ],
+      "reference_decoded": "真係唔該晒你幫手",
+      "acceptable_variants": [
+        "好多謝你幫手",
+        "唔該晒你呀"
+      ]
+    },
+    {
+      "id": "pos_041",
+      "should_rewrite": true,
+      "input": "現在幾點了",
+      "input_ids": [
+        2,
+        2354,
+        9627,
+        8930,
+        8241
+      ],
+      "input_decoded": "現在幾點了",
+      "reference": "而家幾點鐘",
+      "reference_ids": [
+        2,
+        8349,
+        8289,
+        9627,
+        8930,
+        10585
+      ],
+      "reference_decoded": "而家幾點鐘",
+      "acceptable_variants": [
+        "而家幾點喇",
+        "依家幾點呀"
+      ]
+    },
+    {
+      "id": "pos_042",
+      "should_rewrite": true,
+      "input": "他在說什麼，我沒聽清楚",
+      "input_ids": [
+        2,
+        4289,
+        8780,
+        2459,
+        8219,
+        8249,
+        8898,
+        9884,
+        3375
+      ],
+      "input_decoded": "他在說什麼，我沒聽清楚",
+      "reference": "佢講緊乜嘢，我聽唔清楚",
+      "reference_ids": [
+        2,
+        11562,
+        9236,
+        10208,
+        14069,
+        12827,
+        8219,
+        8249,
+        9884,
+        10905,
+        3375
+      ],
+      "reference_decoded": "佢講緊乜嘢，我聽唔清楚",
+      "acceptable_variants": [
+        "佢講緊咩呀，我聽唔清",
+        "佢喺度講咩，我冇聽清楚"
+      ]
+    },
+    {
+      "id": "pos_043",
+      "should_rewrite": true,
+      "input": "今天天氣很熱，我們去喝東西吧",
+      "input_ids": [
+        2,
+        2296,
+        7855,
+        8386,
+        9176,
+        8219,
+        1827,
+        8398,
+        9783,
+        3993,
+        8904
+      ],
+      "input_decoded": "今天天氣很熱，我們去喝東西吧",
+      "reference": "今日天氣好熱，我哋去飲嘢啦",
+      "reference_ids": [
+        2,
+        2806,
+        7855,
+        8304,
+        9176,
+        8219,
+        8249,
+        13076,
+        8398,
+        9598,
+        12827,
+        9907
+      ],
+      "reference_decoded": "今日天氣好熱，我哋去飲嘢啦",
+      "acceptable_variants": [
+        "今日好熱呀，我哋去飲嘢囉",
+        "今日天氣咁熱，去飲杯嘢啦"
+      ]
+    },
+    {
+      "id": "pos_044",
+      "should_rewrite": true,
+      "input": "我正在找我的朋友，你看見他了嗎",
+      "input_ids": [
+        2,
+        8249,
+        2782,
+        8798,
+        2231,
+        2369,
+        8219,
+        5238,
+        8509,
+        8278,
+        7850
+      ],
+      "input_decoded": "我正在找我的朋友，你看見他了嗎",
+      "reference": "我搵緊我朋友，你有冇見過佢",
+      "reference_ids": [
+        2,
+        8249,
+        13164,
+        10208,
+        8249,
+        2369,
+        8219,
+        5593,
+        12119,
+        8509,
+        8610,
+        11562
+      ],
+      "reference_decoded": "我搵緊我朋友，你有冇見過佢",
+      "acceptable_variants": [
+        "我喺度搵緊個朋友，你有冇見到佢呀",
+        "我搵緊朋友，睇唔睇到佢"
+      ]
+    },
+    {
+      "id": "pos_045",
+      "should_rewrite": true,
+      "input": "昨晚睡得不好，今天很累",
+      "input_ids": [
+        2,
+        9614,
+        9245,
+        9675,
+        8323,
+        3543,
+        8219,
+        2296,
+        8386,
+        9770
+      ],
+      "input_decoded": "昨晚睡得不好，今天很累",
+      "reference": "尋晚瞓得唔好，今日好攰",
+      "reference_ids": [
+        2,
+        10764,
+        9245,
+        16719,
+        8323,
+        10905,
+        8304,
+        8219,
+        2806,
+        8304,
+        468,
+        386,
+        414
+      ],
+      "reference_decoded": "尋晚瞓得唔好，今日好攰",
+      "acceptable_variants": [
+        "琴晚瞓得唔好，今日好眼瞓",
+        "尋晚冇乜點瞓，今日好攰呀"
+      ]
+    },
+    {
+      "id": "pos_046",
+      "should_rewrite": true,
+      "input": "這個東西太重了，我拿不動",
+      "input_ids": [
+        2,
+        2031,
+        3993,
+        8587,
+        8365,
+        8241,
+        8219,
+        8249,
+        9129,
+        6395
+      ],
+      "input_decoded": "這個東西太重了，我拿不動",
+      "reference": "呢件嘢太重喇，我拎唔起",
+      "reference_ids": [
+        2,
+        8783,
+        8351,
+        12827,
+        8587,
+        8365,
+        12040,
+        8219,
+        8249,
+        12655,
+        10905,
+        8407
+      ],
+      "reference_decoded": "呢件嘢太重喇，我拎唔起",
+      "acceptable_variants": [
+        "呢個嘢好重呀，我攞唔郁",
+        "呢樣嘢太重，我拎唔到"
+      ]
+    },
+    {
+      "id": "pos_047",
+      "should_rewrite": true,
+      "input": "麻煩借過一下，我要出去",
+      "input_ids": [
+        2,
+        7319,
+        9509,
+        8610,
+        2155,
+        8219,
+        4477,
+        3931
+      ],
+      "input_decoded": "麻煩借過一下，我要出去",
+      "reference": "唔該借借，我要出去",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        9509,
+        9509,
+        8219,
+        4477,
+        3931
+      ],
+      "reference_decoded": "唔該借借，我要出去",
+      "acceptable_variants": [
+        "唔該借一借，我要行過",
+        "唔好意思借借位，我要出"
+      ]
+    },
+    {
+      "id": "pos_048",
+      "should_rewrite": true,
+      "input": "你等一下，我馬上過來",
+      "input_ids": [
+        2,
+        8311,
+        8348,
+        2155,
+        8219,
+        8249,
+        7709,
+        8610,
+        8544
+      ],
+      "input_decoded": "你等一下，我馬上過來",
+      "reference": "你等陣先，我即刻過嚟",
+      "reference_ids": [
+        2,
+        8311,
+        8348,
+        10603,
+        8462,
+        8219,
+        8249,
+        8679,
+        9084,
+        8610,
+        12354
+      ],
+      "reference_decoded": "你等陣先，我即刻過嚟",
+      "acceptable_variants": [
+        "等一等，我即刻過嚟",
+        "你等陣呀，我好快過嚟"
+      ]
+    },
+    {
+      "id": "pos_049",
+      "should_rewrite": true,
+      "input": "别生气了，大家随便聊聊天",
+      "input_ids": [
+        2,
+        8623,
+        7306,
+        8241,
+        8219,
+        1876,
+        6081,
+        10050,
+        5330
+      ],
+      "input_decoded": "别生气了，大家随便聊聊天",
+      "reference": "唔好嬲啦，大家隨便傾下偈",
+      "reference_ids": [
+        2,
+        10905,
+        8304,
+        16281,
+        9907,
+        8219,
+        1876,
+        10102,
+        8633,
+        10574,
+        8267,
+        14714
+      ],
+      "reference_decoded": "唔好嬲啦，大家隨便傾下偈",
+      "acceptable_variants": [
+        "咪嬲啦，大家吹下水啫",
+        "唔好嬲喇，大家傾下偈"
+      ]
+    },
+    {
+      "id": "pos_050",
+      "should_rewrite": true,
+      "input": "如果沒什麼事，我就先回家了",
+      "input_ids": [
+        2,
+        1608,
+        8898,
+        2459,
+        8308,
+        8219,
+        3466,
+        8462,
+        4786,
+        8241
+      ],
+      "input_decoded": "如果沒什麼事，我就先回家了",
+      "reference": "如果冇乜嘢事，我就返屋企先喇",
+      "reference_ids": [
+        2,
+        1608,
+        12119,
+        14069,
+        12827,
+        8308,
+        8219,
+        3466,
+        8906,
+        8888,
+        8723,
+        8462,
+        12040
+      ],
+      "reference_decoded": "如果冇乜嘢事，我就返屋企先喇",
+      "acceptable_variants": [
+        "冇咩事嘅話，我返屋企先啦",
+        "如果冇乜事，我走先喇"
+      ]
+    },
+    {
+      "id": "neg_001",
+      "should_rewrite": false,
+      "input": "乾炒牛河",
+      "input_ids": [
+        2,
+        9702,
+        10332,
+        9182,
+        9041
+      ],
+      "input_decoded": "乾炒牛河",
+      "reference": "乾炒牛河",
+      "reference_ids": [
+        2,
+        9702,
+        10332,
+        9182,
+        9041
+      ],
+      "reference_decoded": "乾炒牛河",
+      "acceptable_variants": [
+        "乾炒牛河"
+      ]
+    },
+    {
+      "id": "neg_002",
+      "should_rewrite": false,
+      "input": "凍檸茶",
+      "input_ids": [
+        2,
+        10795,
+        12388,
+        9132
+      ],
+      "input_decoded": "凍檸茶",
+      "reference": "凍檸茶",
+      "reference_ids": [
+        2,
+        10795,
+        12388,
+        9132
+      ],
+      "reference_decoded": "凍檸茶",
+      "acceptable_variants": [
+        "凍檸茶"
+      ]
+    },
+    {
+      "id": "neg_003",
+      "should_rewrite": false,
+      "input": "鮮蝦雲吞麵",
+      "input_ids": [
+        2,
+        9992,
+        11346,
+        10124,
+        10860,
+        10953
+      ],
+      "input_decoded": "鮮蝦雲吞麵",
+      "reference": "鮮蝦雲吞麵",
+      "reference_ids": [
+        2,
+        9992,
+        11346,
+        10124,
+        10860,
+        10953
+      ],
+      "reference_decoded": "鮮蝦雲吞麵",
+      "acceptable_variants": [
+        "鮮蝦雲吞麵"
+      ]
+    },
+    {
+      "id": "neg_004",
+      "should_rewrite": false,
+      "input": "菠蘿油",
+      "input_ids": [
+        2,
+        12380,
+        12283,
+        8912
+      ],
+      "input_decoded": "菠蘿油",
+      "reference": "菠蘿油",
+      "reference_ids": [
+        2,
+        12380,
+        12283,
+        8912
+      ],
+      "reference_decoded": "菠蘿油",
+      "acceptable_variants": [
+        "菠蘿油"
+      ]
+    },
+    {
+      "id": "neg_005",
+      "should_rewrite": false,
+      "input": "楊枝甘露",
+      "input_ids": [
+        2,
+        11108,
+        10295,
+        9880,
+        9269
+      ],
+      "input_decoded": "楊枝甘露",
+      "reference": "楊枝甘露",
+      "reference_ids": [
+        2,
+        11108,
+        10295,
+        9880,
+        9269
+      ],
+      "reference_decoded": "楊枝甘露",
+      "acceptable_variants": [
+        "楊枝甘露"
+      ]
+    },
+    {
+      "id": "neg_006",
+      "should_rewrite": false,
+      "input": "絲襪奶茶",
+      "input_ids": [
+        2,
+        10509,
+        14271,
+        9734,
+        9132
+      ],
+      "input_decoded": "絲襪奶茶",
+      "reference": "絲襪奶茶",
+      "reference_ids": [
+        2,
+        10509,
+        14271,
+        9734,
+        9132
+      ],
+      "reference_decoded": "絲襪奶茶",
+      "acceptable_variants": [
+        "絲襪奶茶"
+      ]
+    },
+    {
+      "id": "neg_007",
+      "should_rewrite": false,
+      "input": "黯然銷魂飯",
+      "input_ids": [
+        2,
+        12926,
+        8352,
+        10686,
+        10027,
+        9873
+      ],
+      "input_decoded": "黯然銷魂飯",
+      "reference": "黯然銷魂飯",
+      "reference_ids": [
+        2,
+        12926,
+        8352,
+        10686,
+        10027,
+        9873
+      ],
+      "reference_decoded": "黯然銷魂飯",
+      "acceptable_variants": [
+        "黯然銷魂飯"
+      ]
+    },
+    {
+      "id": "neg_008",
+      "should_rewrite": false,
+      "input": "蝦餃皇",
+      "input_ids": [
+        2,
+        11346,
+        12121,
+        9324
+      ],
+      "input_decoded": "蝦餃皇",
+      "reference": "蝦餃皇",
+      "reference_ids": [
+        2,
+        11346,
+        12121,
+        9324
+      ],
+      "reference_decoded": "蝦餃皇",
+      "acceptable_variants": [
+        "蝦餃皇"
+      ]
+    },
+    {
+      "id": "neg_009",
+      "should_rewrite": false,
+      "input": "尖沙咀",
+      "input_ids": [
+        2,
+        10229,
+        9317,
+        12437
+      ],
+      "input_decoded": "尖沙咀",
+      "reference": "尖沙咀",
+      "reference_ids": [
+        2,
+        10229,
+        9317,
+        12437
+      ],
+      "reference_decoded": "尖沙咀",
+      "acceptable_variants": [
+        "尖沙咀"
+      ]
+    },
+    {
+      "id": "neg_010",
+      "should_rewrite": false,
+      "input": "銅鑼灣時代廣場",
+      "input_ids": [
+        2,
+        11096,
+        13868,
+        9537,
+        2987,
+        7733
+      ],
+      "input_decoded": "銅鑼灣時代廣場",
+      "reference": "銅鑼灣時代廣場",
+      "reference_ids": [
+        2,
+        11096,
+        13868,
+        9537,
+        2987,
+        7733
+      ],
+      "reference_decoded": "銅鑼灣時代廣場",
+      "acceptable_variants": [
+        "銅鑼灣時代廣場"
+      ]
+    },
+    {
+      "id": "neg_011",
+      "should_rewrite": false,
+      "input": "港鐵旺角站",
+      "input_ids": [
+        2,
+        9050,
+        10449,
+        10786,
+        8686,
+        8790
+      ],
+      "input_decoded": "港鐵旺角站",
+      "reference": "港鐵旺角站",
+      "reference_ids": [
+        2,
+        9050,
+        10449,
+        10786,
+        8686,
+        8790
+      ],
+      "reference_decoded": "港鐵旺角站",
+      "acceptable_variants": [
+        "港鐵旺角站"
+      ]
+    },
+    {
+      "id": "neg_012",
+      "should_rewrite": false,
+      "input": "八達通",
+      "input_ids": [
+        2,
+        8992,
+        9062,
+        8328
+      ],
+      "input_decoded": "八達通",
+      "reference": "八達通",
+      "reference_ids": [
+        2,
+        8992,
+        9062,
+        8328
+      ],
+      "reference_decoded": "八達通",
+      "acceptable_variants": [
+        "八達通"
+      ]
+    },
+    {
+      "id": "neg_013",
+      "should_rewrite": false,
+      "input": "呢個幾多錢",
+      "input_ids": [
+        2,
+        8783,
+        8390,
+        9627,
+        8280,
+        10174
+      ],
+      "input_decoded": "呢個幾多錢",
+      "reference": "呢個幾多錢",
+      "reference_ids": [
+        2,
+        8783,
+        8390,
+        9627,
+        8280,
+        10174
+      ],
+      "reference_decoded": "呢個幾多錢",
+      "acceptable_variants": [
+        "呢個幾多錢"
+      ]
+    },
+    {
+      "id": "neg_014",
+      "should_rewrite": false,
+      "input": "唔該埋單",
+      "input_ids": [
+        2,
+        10905,
+        9387,
+        10307,
+        9364
+      ],
+      "input_decoded": "唔該埋單",
+      "reference": "唔該埋單",
+      "reference_ids": [
+        2,
+        10905,
+        9387,
+        10307,
+        9364
+      ],
+      "reference_decoded": "唔該埋單",
+      "acceptable_variants": [
+        "唔該埋單"
+      ]
+    },
+    {
+      "id": "neg_015",
+      "should_rewrite": false,
+      "input": "前面轉左有落",
+      "input_ids": [
+        2,
+        4178,
+        9686,
+        8983,
+        8239,
+        8788
+      ],
+      "input_decoded": "前面轉左有落",
+      "reference": "前面轉左有落",
+      "reference_ids": [
+        2,
+        4178,
+        9686,
+        8983,
+        8239,
+        8788
+      ],
+      "reference_decoded": "前面轉左有落",
+      "acceptable_variants": [
+        "前面轉左有落"
+      ]
+    }
+  ],
+  "edge_cases": [
+    {
+      "text": "A1 鮮蝦雲吞麵 HK$52",
+      "ids": [
+        2,
+        8165,
+        8159,
+        8132,
+        9992,
+        11346,
+        10124,
+        10860,
+        10953,
+        605,
+        8210,
+        8183,
+        8193,
+        8167
+      ],
+      "decoded_skip_special": "A1 鮮蝦雲吞麵 HK$52",
+      "decoded_keep_special": "<bos>A1 鮮蝦雲吞麵 HK$52"
+    },
+    {
+      "text": "𨋢壞咗啦！",
+      "ids": [
+        2,
+        478,
+        406,
+        377,
+        400,
+        11307,
+        11704,
+        9907,
+        8290
+      ],
+      "decoded_skip_special": "𨋢壞咗啦！",
+      "decoded_keep_special": "<bos>𨋢壞咗啦！"
+    },
+    {
+      "text": "  double  space  test ",
+      "ids": [
+        2,
+        138,
+        8142,
+        520,
+        769,
+        138,
+        735,
+        673,
+        138,
+        8134,
+        506,
+        8134,
+        8132
+      ],
+      "decoded_skip_special": "  double  space  test ",
+      "decoded_keep_special": "<bos>  double  space  test "
+    },
+    {
+      "text": "Hello, world!\n第二行",
+      "ids": [
+        2,
+        969,
+        8141,
+        688,
+        8153,
+        514,
+        504,
+        622,
+        8218,
+        107,
+        2188,
+        8263
+      ],
+      "decoded_skip_special": "Hello, world!\n第二行",
+      "decoded_keep_special": "<bos>Hello, world!\n第二行"
+    },
+    {
+      "text": "",
+      "ids": [
+        2
+      ],
+      "decoded_skip_special": "",
+      "decoded_keep_special": "<bos>"
+    }
+  ]
+}

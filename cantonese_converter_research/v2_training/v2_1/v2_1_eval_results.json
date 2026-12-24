@@ -1,0 +1,795 @@
+{
+  "chosen_quant_variant": "onnx_int8_dynamic",
+  "quant_ablation_eval_mini": {
+    "onnx_int8_dynamic": {
+      "disk_mb": 105.42,
+      "pos_judge_acceptable_pct": 66.0,
+      "pos_exact_variant_pct": 22.0,
+      "neg_preservation_pct": 100.0,
+      "cpu4t_p50_ms": 22.17
+    },
+    "onnx_fp16embed_int8": {
+      "disk_mb": 130.36,
+      "pos_judge_acceptable_pct": 62.0,
+      "pos_exact_variant_pct": 22.0,
+      "neg_preservation_pct": 100.0,
+      "cpu4t_p50_ms": 20.81
+    }
+  },
+  "v20_baseline_bart_6e3d_int8": {
+    "disk_mb": 105.42,
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 20.0,
+      "pos_chrf2": 65.54,
+      "pos_judge_acceptable_pct": 80.0,
+      "pos_judge_mean_nat": 7.8,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 10.88,
+      "pos_chrf2": 60.19,
+      "pos_judge_acceptable_pct": 54.75,
+      "pos_judge_mean_nat": 6.487,
+      "neg_preservation_pct": 94.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 83.33,
+        "negative_entity": 98.84,
+        "negative_corpus_tatoeba_yue": 90.91,
+        "negative_already_cantonese": 90.48,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 31,
+      "simplified_leak_pct": 3.1,
+      "simplified_leak_examples": [
+        {
+          "id": "test_00019",
+          "pred": "糯米糍完全冇酸味。簡直係又甜、核又細、果肉又多。",
+          "chars": [
+            "糍"
+          ]
+        },
+        {
+          "id": "test_00034",
+          "pred": "周末嘅人流好多，車廂好擠。",
+          "chars": [
+            "周"
+          ]
+        },
+        {
+          "id": "test_00059",
+          "pred": "貝蒂正喺度浇花。",
+          "chars": [
+            "浇"
+          ]
+        },
+        {
+          "id": "test_00098",
+          "pred": "佢占位，我請飲茶？唔係呀？",
+          "chars": [
+            "占"
+          ]
+        },
+        {
+          "id": "test_00121",
+          "pred": "唔該將隨身背包背緊啲，小心小偷。",
+          "chars": [
+            "背"
+          ]
+        },
+        {
+          "id": "test_00179",
+          "pred": "你睇佢一個人幾凄涼啊",
+          "chars": [
+            "凄"
+          ]
+        },
+        {
+          "id": "test_00191",
+          "pred": "紫锥花可以喺短時間內增加白細胞數量。",
+          "chars": [
+            "锥"
+          ]
+        },
+        {
+          "id": "test_00294",
+          "pred": "飲咩？一壶普洱，一壶開水",
+          "chars": [
+            "壶"
+          ]
+        },
+        {
+          "id": "test_00391",
+          "pred": "雖然城巴平，不過如果趕時間都建議搭快線，毕竟準時最重要。",
+          "chars": [
+            "毕"
+          ]
+        },
+        {
+          "id": "test_00447",
+          "pred": "站直啲，驼背影影唔好睇。",
+          "chars": [
+            "驼"
+          ]
+        }
+      ],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_buckets": {
+      "pos_short_le12": {
+        "count": 336,
+        "exact_pct": 15.77,
+        "chrf2": 58.04,
+        "true_simp_pct": 2.38,
+        "judge_acceptable_pct": 63.99
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "exact_pct": 6.58,
+        "chrf2": 62.86,
+        "true_simp_pct": 5.02,
+        "judge_acceptable_pct": 43.89
+      },
+      "pos_scenarios": {
+        "count": 0,
+        "exact_pct": 0.0,
+        "chrf2": 0.0,
+        "true_simp_pct": 0.0,
+        "judge_acceptable_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 321,
+        "exact_pct": 13.08,
+        "chrf2": 62.27,
+        "true_simp_pct": 3.43,
+        "judge_acceptable_pct": 52.96
+      },
+      "pos_inversion": {
+        "count": 112,
+        "exact_pct": 0.89,
+        "chrf2": 56.23,
+        "true_simp_pct": 7.14,
+        "judge_acceptable_pct": 31.25
+      }
+    },
+    "latency_cpu_4t": {
+      "ttft_p50_ms": 6.82,
+      "ttft_mean_ms": 6.81,
+      "ttft_p95_ms": 8.41,
+      "total_p50_ms": 24.38,
+      "total_mean_ms": 23.46,
+      "total_p95_ms": 33.62
+    },
+    "latency_cpu_1t": {
+      "ttft_p50_ms": 10.97,
+      "ttft_mean_ms": 10.88,
+      "ttft_p95_ms": 13.73,
+      "total_p50_ms": 34.04,
+      "total_mean_ms": 34.14,
+      "total_p95_ms": 47.47
+    }
+  },
+  "v21_bare_bart_6e3d": {
+    "disk_mb": 105.42,
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 22.0,
+      "pos_chrf2": 66.85,
+      "pos_judge_acceptable_pct": 66.0,
+      "pos_judge_mean_nat": 4.4,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 11.62,
+      "pos_chrf2": 61.02,
+      "pos_judge_acceptable_pct": 51.12,
+      "pos_judge_mean_nat": 3.536,
+      "neg_preservation_pct": 94.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 83.33,
+        "negative_entity": 98.84,
+        "negative_corpus_tatoeba_yue": 90.91,
+        "negative_already_cantonese": 90.48,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_buckets": {
+      "pos_all": {
+        "count": 800,
+        "judge_acceptable_pct": 51.12,
+        "exact_pct": 11.62,
+        "simp_leak_pct": 0.0
+      },
+      "pos_short_le12": {
+        "count": 336,
+        "judge_acceptable_pct": 57.44,
+        "exact_pct": 17.56,
+        "simp_leak_pct": 0.0
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "judge_acceptable_pct": 43.89,
+        "exact_pct": 7.21,
+        "simp_leak_pct": 0.0
+      },
+      "pos_scenarios": {
+        "count": 457,
+        "judge_acceptable_pct": 53.17,
+        "exact_pct": 10.28,
+        "simp_leak_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 343,
+        "judge_acceptable_pct": 48.4,
+        "exact_pct": 13.41,
+        "simp_leak_pct": 0.0
+      },
+      "pos_inversion": {
+        "count": 112,
+        "judge_acceptable_pct": 41.96,
+        "exact_pct": 2.68,
+        "simp_leak_pct": 0.0
+      }
+    },
+    "eval_mini_fail_count": 17,
+    "eval_mini_fails": [
+      {
+        "id": "pos_002",
+        "in": "不要辣，幫我打包",
+        "pred": "唔好辣，幫我拎走",
+        "ref": "唔要辣，幫我拎走"
+      },
+      {
+        "id": "pos_003",
+        "in": "服務員，買單",
+        "pred": "侍應，買單",
+        "ref": "唔該，埋單"
+      },
+      {
+        "id": "pos_004",
+        "in": "一杯冰檸檬茶，少糖",
+        "pred": "杯冰檸茶，少糖",
+        "ref": "一杯凍檸茶，少甜"
+      },
+      {
+        "id": "pos_005",
+        "in": "這個菜還有嗎",
+        "pred": "呢個菜仲有冇呀",
+        "ref": "呢個餸仲有冇"
+      },
+      {
+        "id": "pos_006",
+        "in": "请问这里有菜单吗",
+        "pred": "請問呢度有冇菜單呀",
+        "ref": "唔該請問呢度有冇餐牌"
+      },
+      {
+        "id": "pos_007",
+        "in": "我想点两个菜和一碗米饭",
+        "pred": "我想叫兩個菜同一碗米飯",
+        "ref": "我想叫兩個餸同一碗白飯"
+      },
+      {
+        "id": "pos_008",
+        "in": "不好意思，请给我一杯冰水",
+        "pred": "唔好意思，畀杯冰水我。",
+        "ref": "唔好意思，唔該畀杯凍水我"
+      },
+      {
+        "id": "pos_012",
+        "in": "我的飯還沒來，麻煩幫我催一下",
+        "pred": "我啲飯仲未嚟，唔該幫我催嚇嚇",
+        "ref": "我碗飯仲未嚟，唔該幫我催一催"
+      },
+      {
+        "id": "pos_014",
+        "in": "请给我两双筷子和一个勺子",
+        "pred": "唔該畀兩對筷子同一個勺子我",
+        "ref": "唔該畀兩對筷子同一個匙羹我"
+      },
+      {
+        "id": "pos_015",
+        "in": "我們兩個人，要靠窗的座位",
+        "pred": "我哋兩個人，要靠窗嘅位",
+        "ref": "我哋兩個人，想坐近窗嘅位"
+      },
+      {
+        "id": "pos_019",
+        "in": "麻烦帮我开一下后备箱",
+        "pred": "唔該幫我開下後備箱",
+        "ref": "唔該幫我開一開車尾箱"
+      },
+      {
+        "id": "pos_022",
+        "in": "請問我的八達通在哪裡充值",
+        "pred": "請問我張八達通喺邊度充值",
+        "ref": "請問張八達通喺邊度增值"
+      },
+      {
+        "id": "pos_034",
+        "in": "你們這裡什麼時候關門",
+        "pred": "你哋呢度幾時開門",
+        "ref": "你哋呢度幾點收工"
+      },
+      {
+        "id": "pos_036",
+        "in": "请问还有新的没有拆封的吗",
+        "pred": "請問仲有冇新嘅冇拆封㗎？",
+        "ref": "請問仲有冇全新未拆嘅貨"
+      },
+      {
+        "id": "pos_045",
+        "in": "昨晚睡得不好，今天很累",
+        "pred": "朝晚瞓得唔好，今日好累",
+        "ref": "尋晚瞓得唔好，今日好攰"
+      },
+      {
+        "id": "pos_046",
+        "in": "這個東西太重了，我拿不動",
+        "pred": "呢個嘢太重喇，我拎唔到",
+        "ref": "呢件嘢太重喇，我拎唔起"
+      },
+      {
+        "id": "pos_049",
+        "in": "别生气了，大家随便聊聊天",
+        "pred": "唔好生氣喇，大家隨便傾下偈。",
+        "ref": "唔好嬲啦，大家隨便傾下偈"
+      }
+    ]
+  },
+  "v21_full_hybrid": {
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 30.0,
+      "pos_chrf2": 76.66,
+      "pos_judge_acceptable_pct": 82.0,
+      "pos_judge_mean_nat": 6.56,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "eval_mini_stages": {
+      "colloquialCache": 6,
+      "localModel": 50,
+      "whitelist": 9
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 12.0,
+      "pos_chrf2": 61.1,
+      "pos_judge_acceptable_pct": 52.25,
+      "pos_judge_mean_nat": 3.851,
+      "neg_preservation_pct": 98.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 97.22,
+        "negative_entity": 98.84,
+        "negative_corpus_tatoeba_yue": 96.97,
+        "negative_already_cantonese": 95.24,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_stages": {
+      "localModel": 886,
+      "colloquialCache": 1,
+      "pureCantonese": 104,
+      "whitelist": 9
+    },
+    "test_buckets": {
+      "pos_all": {
+        "count": 800,
+        "judge_acceptable_pct": 52.25,
+        "exact_pct": 12.0,
+        "simp_leak_pct": 0.0
+      },
+      "pos_short_le12": {
+        "count": 336,
+        "judge_acceptable_pct": 58.33,
+        "exact_pct": 16.96,
+        "simp_leak_pct": 0.0
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "judge_acceptable_pct": 45.45,
+        "exact_pct": 8.46,
+        "simp_leak_pct": 0.0
+      },
+      "pos_scenarios": {
+        "count": 457,
+        "judge_acceptable_pct": 55.36,
+        "exact_pct": 10.72,
+        "simp_leak_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 343,
+        "judge_acceptable_pct": 48.1,
+        "exact_pct": 13.7,
+        "simp_leak_pct": 0.0
+      },
+      "pos_inversion": {
+        "count": 112,
+        "judge_acceptable_pct": 43.75,
+        "exact_pct": 4.46,
+        "simp_leak_pct": 0.0
+      }
+    },
+    "eval_mini_fail_count": 9,
+    "eval_mini_fails": [
+      {
+        "id": "pos_005",
+        "in": "這個菜還有嗎",
+        "pred": "呢個菜仲有冇呀",
+        "ref": "呢個餸仲有冇",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_007",
+        "in": "我想点两个菜和一碗米饭",
+        "pred": "我想叫兩個菜同一碗白飯",
+        "ref": "我想叫兩個餸同一碗白飯",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_008",
+        "in": "不好意思，请给我一杯冰水",
+        "pred": "唔好意思，畀杯冰水我。",
+        "ref": "唔好意思，唔該畀杯凍水我",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_012",
+        "in": "我的飯還沒來，麻煩幫我催一下",
+        "pred": "我啲飯仲未嚟，唔該幫我催嚇嚇",
+        "ref": "我碗飯仲未嚟，唔該幫我催一催",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_015",
+        "in": "我們兩個人，要靠窗的座位",
+        "pred": "我哋兩個人，要靠窗嘅位",
+        "ref": "我哋兩個人，想坐近窗嘅位",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_034",
+        "in": "你們這裡什麼時候關門",
+        "pred": "你哋呢度幾時開門",
+        "ref": "你哋呢度幾點收工",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_036",
+        "in": "请问还有新的没有拆封的吗",
+        "pred": "請問仲有冇新嘅冇拆封㗎？",
+        "ref": "請問仲有冇全新未拆嘅貨",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_045",
+        "in": "昨晚睡得不好，今天很累",
+        "pred": "朝晚瞓得唔好，今日好累",
+        "ref": "尋晚瞓得唔好，今日好攰",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_046",
+        "in": "這個東西太重了，我拿不動",
+        "pred": "呢個嘢太重喇，我拎唔到",
+        "ref": "呢件嘢太重喇，我拎唔起",
+        "stage": "localModel"
+      }
+    ]
+  },
+  "latency": {
+    "l2_cpu_4t_eval_mini": {
+      "ttft_p50_ms": 5.32,
+      "ttft_mean_ms": 5.27,
+      "ttft_p95_ms": 6.73,
+      "total_p50_ms": 18.15,
+      "total_mean_ms": 17.4,
+      "total_p95_ms": 24.87
+    },
+    "l2_cpu_1t_eval_mini": {
+      "ttft_p50_ms": 9.57,
+      "ttft_mean_ms": 9.27,
+      "ttft_p95_ms": 11.74,
+      "total_p50_ms": 30.15,
+      "total_mean_ms": 27.89,
+      "total_p95_ms": 43.5
+    },
+    "hybrid_cpu_4t_eval_mini": {
+      "ttft_p50_ms": 5.2,
+      "ttft_mean_ms": 4.35,
+      "ttft_p95_ms": 7.01,
+      "total_p50_ms": 18.85,
+      "total_mean_ms": 15.46,
+      "total_p95_ms": 28.56
+    },
+    "hybrid_cpu_4t_test200": {
+      "ttft_p50_ms": 5.93,
+      "ttft_mean_ms": 5.68,
+      "ttft_p95_ms": 8.75,
+      "total_p50_ms": 23.13,
+      "total_mean_ms": 21.15,
+      "total_p95_ms": 35.9
+    },
+    "l0_l1_hit_p50_ms": 0.053,
+    "l2_only_mean_ms": 17.4
+  },
+  "inversion_18_comparison": [
+    {
+      "id": "test_00017",
+      "src": "这家的冻奶茶比那家的好喝多了。",
+      "ref": "呢間嘅凍奶茶好飲過嗰間好多㗎。",
+      "v20_bart_6e3d_pred": "呢間凍奶茶好飲多。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "呢間凍奶茶好飲過嗰間嗰間好多。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "呢間凍奶茶好飲過嗰間嗰間好多。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00023",
+      "src": "你的口味比我重，我吃不了这么咸。",
+      "ref": "你食得重口味過我，我食唔到咁鹹。",
+      "v20_bart_6e3d_pred": "你嘅口味重過我，我食唔到咁鹹。",
+      "v20_bart_6e3d_ok": true,
+      "v21_bare_pred": "你味味重過我，我食唔到咁鹹。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "你味味重過我，我食唔到咁鹹。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00024",
+      "src": "虽然巴士便宜，但是怕路上塞车误机。",
+      "ref": "雖然巴士平啲，但係驚路上塞車趕唔切搭飛機。",
+      "v20_bart_6e3d_pred": "雖然巴士平，但係怕路上塞車誤機。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "雖然巴士平，但係怕路上塞車誤機。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "雖然巴士平，但係怕路上塞車誤機。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00027",
+      "src": "用现金支付比刷卡更快完成结账。",
+      "ref": "畀現金快過碌卡，埋單都快啲搞掂。",
+      "v20_bart_6e3d_pred": "用現金支付快過碌卡。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "用現金支付快過碌卡好多。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "用現金支付快過碌卡好多。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00034",
+      "src": "周末的人流比工作日多很多，车厢很挤。",
+      "ref": "週末人流多過平日好多，車廂好逼。",
+      "v20_bart_6e3d_pred": "周末嘅人流好多，車廂好擠。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "週末人流多過工作日好多，車廂好擠。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "週末人流多過工作日好多，車廂好擠。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00048",
+      "src": "请递给我那瓶辣椒酱，就在你旁边。",
+      "ref": "唔該遞嗰樽辣椒醬畀我，就喺你隔籬。",
+      "v20_bart_6e3d_pred": "唔該遞嗰支辣椒醬我，就喺你旁度。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "唔該遞支辣椒醬我，就喺你旁邊。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "唔該遞支辣椒醬我，就喺你旁邊。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00066",
+      "src": "自己做饭比叫外卖便宜，而且更健康卫生。",
+      "ref": "自己煮飯平過叫外賣，而且更加健康衞生。",
+      "v20_bart_6e3d_pred": "自己做飯平過叫外賣，健康衛生。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "自己做飯平過叫外賣，健康衛生。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "自己做飯平過叫外賣，健康衛生。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00080",
+      "src": "排队买早餐的人比平时多了好几倍呢。",
+      "ref": "排隊買早餐嘅人多咗平時幾倍喎。",
+      "v20_bart_6e3d_pred": "排隊買早餐嘅人多咗好幾倍喇。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "排隊買早餐多過平時幾倍喎。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "排隊買早餐多過平時幾倍喎。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00087",
+      "src": "请给我一碗细河，加底，再加两勺腩汁。",
+      "ref": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "v20_bart_6e3d_pred": "唔該畀碗細河我，加底，再加兩勺腩汁。",
+      "v20_bart_6e3d_ok": true,
+      "v21_bare_pred": "唔該畀碗細河我，加底，再加兩勺腩汁。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "v21_hybrid_ok": true,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00104",
+      "src": "不管天气好坏，只要航班正常，我就坚持坐巴士去机场。",
+      "ref": "無論天氣好壞，只要航班正常，我都堅持搭巴士去機場。",
+      "v20_bart_6e3d_pred": "唔管天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "唔理天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "v21_bare_ok": true,
+      "v21_hybrid_pred": "唔理天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "v21_hybrid_ok": true,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00121",
+      "src": "请把随身背包背紧一点，小心小偷。",
+      "ref": "唔該將個隨身背囊孭緊啲，小心賊仔。",
+      "v20_bart_6e3d_pred": "唔該將隨身背包背緊啲，小心小偷。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "唔該將個隨身背囊背緊啲，小心小偷。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "唔該將個隨身背囊背緊啲，小心賊仔。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00130",
+      "src": "你先看清楚指示牌上的终点站是哪一站。",
+      "ref": "你睇清楚指示牌個總站係邊度先。",
+      "v20_bart_6e3d_pred": "你睇清楚指示牌上面終點站係邊個站。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "你睇清楚指示牌上面終點站係邊個站先。",
+      "v21_bare_ok": true,
+      "v21_hybrid_pred": "你睇清楚指示牌上面終點站係邊個站先。",
+      "v21_hybrid_ok": true,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00132",
+      "src": "让我先尝尝这个汤的味道，太咸我就不要了。",
+      "ref": "畀我先試下呢個湯嘅味，太鹹我就唔要㗎喇。",
+      "v20_bart_6e3d_pred": "畀我試下呢個湯味道，太鹹我就唔要喇。",
+      "v20_bart_6e3d_ok": true,
+      "v21_bare_pred": "等我試下呢個湯味先，太鹹我就唔要喇。",
+      "v21_bare_ok": true,
+      "v21_hybrid_pred": "等我試下呢個湯味先，太鹹我就唔要喇。",
+      "v21_hybrid_ok": true,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00138",
+      "src": "吃完早餐后，我们再去逛商场吧。",
+      "ref": "食完早餐之後，我哋再去行商場啦。",
+      "v20_bart_6e3d_pred": "食完早餐之後，我哋再去逛商場啦。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "食完早餐之後，我哋再去逛商場啦。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "食完早餐之後，我哋再去行商場啦。",
+      "v21_hybrid_ok": true,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00143",
+      "src": "麻烦把照片修得自然一点，不要过度美颜。",
+      "ref": "唔該執相執得自然啲，唔好美顏得太誇張。",
+      "v20_bart_6e3d_pred": "唔該將相片修得自然啲，唔好過度美顏。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "唔該將張相修得自然啲，唔好過度美顏。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "唔該將張相修得自然啲，唔好過度美顏。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00145",
+      "src": "坐头等舱比经济舱宽敞，腿部空间更大。",
+      "ref": "坐頭等艙闊落過經濟艙，腳位都大啲。",
+      "v20_bart_6e3d_pred": "坐頭等艙寬敞過經濟艙，腿部空間大。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "坐頭等艙寬過經濟艙，腿部空間大過經濟艙。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "坐頭等艙寬過經濟艙，腿部空間大過經濟艙。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00148",
+      "src": "清淡的调味比浓重的香料更能突出食材原味。",
+      "ref": "清淡嘅調味比濃重嘅香料更能突出食材嘅原味。",
+      "v20_bart_6e3d_pred": "清淡嘅調味比濃重嘅香料更能突出食材原味。",
+      "v20_bart_6e3d_ok": true,
+      "v21_bare_pred": "清淡嘅調味過濃重嘅香料好多，突出啲食材原味。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "清淡嘅調味過濃重嘅香料好多，突出啲食材原味。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    },
+    {
+      "id": "test_00149",
+      "src": "如果你不介意，我们可以拼桌坐这里。",
+      "ref": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "v20_bart_6e3d_pred": "如果你唔介意，我哋可以拼桌坐呢度。",
+      "v20_bart_6e3d_ok": false,
+      "v21_bare_pred": "如果你唔介意，我哋可以拼枱坐呢度。",
+      "v21_bare_ok": false,
+      "v21_hybrid_pred": "如果你唔介意，我哋可以拼枱坐呢度。",
+      "v21_hybrid_ok": false,
+      "hybrid_stage": "localModel"
+    }
+  ]
+}

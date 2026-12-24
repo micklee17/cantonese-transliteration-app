@@ -1,0 +1,1151 @@
+{
+  "bart_arch": "4e2d",
+  "bart_quant_dir": "onnx_int8_dynamic",
+  "metrics": {
+    "gemma_q4km": {
+      "disk_mb": 241.39,
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 20.0,
+        "pos_chrf2": 63.8,
+        "pos_judge_acceptable_pct": 70.0,
+        "pos_judge_mean_nat": 6.18,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 8.38,
+        "pos_chrf2": 55.24,
+        "pos_judge_acceptable_pct": 50.0,
+        "pos_judge_mean_nat": 5.516,
+        "neg_preservation_pct": 96.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 100.0,
+          "negative_entity": 96.51,
+          "negative_corpus_tatoeba_yue": 90.91,
+          "negative_already_cantonese": 95.24,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 13,
+        "simplified_leak_pct": 1.3,
+        "simplified_leak_examples": [
+          {
+            "id": "test_00019",
+            "pred": "糯米糍完全冇酸味。簡直係又甜、核又細、果肉又多。",
+            "chars": [
+              "糍"
+            ]
+          },
+          {
+            "id": "test_00121",
+            "pred": "唔該將啲隨身背包背緊啲，小心啲偷仔。",
+            "chars": [
+              "背"
+            ]
+          },
+          {
+            "id": "test_00179",
+            "pred": "你睇到佢一個人多凄涼啊",
+            "chars": [
+              "凄"
+            ]
+          },
+          {
+            "id": "test_00251",
+            "pred": "呢度唔准影相。",
+            "chars": [
+              "准"
+            ]
+          },
+          {
+            "id": "test_00260",
+            "pred": "試下完決定唔啱，再剪掉吊牌包装。",
+            "chars": [
+              "装"
+            ]
+          },
+          {
+            "id": "test_00314",
+            "pred": "有咩咁厉害呀？",
+            "chars": [
+              "厉"
+            ]
+          },
+          {
+            "id": "test_00316",
+            "pred": "呢個实用文體裁好飄忽唔定。",
+            "chars": [
+              "实"
+            ]
+          },
+          {
+            "id": "test_00391",
+            "pred": "雖然城巴平，不過如果趕時間都建議搭快線，因為准時最重要。",
+            "chars": [
+              "准"
+            ]
+          },
+          {
+            "id": "test_00496",
+            "pred": "炒河粉嗰陣火開大啲，要有镬氣先得。",
+            "chars": [
+              "镬"
+            ]
+          },
+          {
+            "id": "test_00501",
+            "pred": "方便維修或運送嘢，唔使神秘",
+            "chars": [
+              "秘"
+            ]
+          }
+        ],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_bf16_ref": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 22.0,
+        "pos_chrf2": 67.57,
+        "pos_judge_acceptable_pct": 74.0,
+        "pos_judge_mean_nat": 7.84,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "latency_gpu": {
+        "ttft_p50_ms": 23.6,
+        "ttft_mean_ms": 23.74,
+        "ttft_p95_ms": 27.2,
+        "total_p50_ms": 76.0,
+        "total_mean_ms": 76.7,
+        "total_p95_ms": 98.9
+      },
+      "latency_cpu_4t": {
+        "ttft_p50_ms": 475.82,
+        "ttft_mean_ms": 459.02,
+        "ttft_p95_ms": 508.09,
+        "total_p50_ms": 833.32,
+        "total_mean_ms": 824.15,
+        "total_p95_ms": 1008.09
+      }
+    },
+    "bart_4e2d_int8": {
+      "disk_mb": 82.57,
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 14.0,
+        "pos_chrf2": 60.83,
+        "pos_judge_acceptable_pct": 58.0,
+        "pos_judge_mean_nat": 5.56,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 7.5,
+        "pos_chrf2": 56.79,
+        "pos_judge_acceptable_pct": 46.38,
+        "pos_judge_mean_nat": 5.968,
+        "neg_preservation_pct": 91.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 77.78,
+          "negative_entity": 95.35,
+          "negative_corpus_tatoeba_yue": 93.94,
+          "negative_already_cantonese": 85.71,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 38,
+        "simplified_leak_pct": 3.8,
+        "simplified_leak_examples": [
+          {
+            "id": "test_00019",
+            "pred": "糯米糍完全冇酸味。簡直係又甜、核又細、果肉又多。",
+            "chars": [
+              "糍"
+            ]
+          },
+          {
+            "id": "test_00034",
+            "pred": "周末嘅人流好多，車廂好挤。",
+            "chars": [
+              "周",
+              "挤"
+            ]
+          },
+          {
+            "id": "test_00059",
+            "pred": "貝蒂正喺浇花。",
+            "chars": [
+              "浇"
+            ]
+          },
+          {
+            "id": "test_00098",
+            "pred": "佢占位，我請飲茶呀？",
+            "chars": [
+              "占"
+            ]
+          },
+          {
+            "id": "test_00110",
+            "pred": "羅湖橋嗰邊人挤唔挤？",
+            "chars": [
+              "挤"
+            ]
+          },
+          {
+            "id": "test_00121",
+            "pred": "唔該將隨身背包背緊啲，小心小偷。",
+            "chars": [
+              "背"
+            ]
+          },
+          {
+            "id": "test_00179",
+            "pred": "你睇佢一個人幾凄涼啊",
+            "chars": [
+              "凄"
+            ]
+          },
+          {
+            "id": "test_00191",
+            "pred": "紫锥花可以喺短時間內增加白細胞嘅數量。",
+            "chars": [
+              "锥"
+            ]
+          },
+          {
+            "id": "test_00294",
+            "pred": "飲乜嘢？一壶普洱，一壺開水",
+            "chars": [
+              "壶"
+            ]
+          },
+          {
+            "id": "test_00333",
+            "pred": "廁所有冇掛钩可以掛手袋？",
+            "chars": [
+              "钩"
+            ]
+          }
+        ],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_fp32_ref": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 16.0,
+        "pos_chrf2": 62.23,
+        "pos_judge_acceptable_pct": 70.0,
+        "pos_judge_mean_nat": 7.16,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "latency_cpu_4t": {
+        "ttft_p50_ms": 5.03,
+        "ttft_mean_ms": 4.91,
+        "ttft_p95_ms": 6.19,
+        "total_p50_ms": 17.64,
+        "total_mean_ms": 18.19,
+        "total_p95_ms": 26.56
+      },
+      "latency_cpu_1t": {
+        "ttft_p50_ms": 8.13,
+        "ttft_mean_ms": 7.99,
+        "ttft_p95_ms": 9.96,
+        "total_p50_ms": 27.25,
+        "total_mean_ms": 26.66,
+        "total_p95_ms": 38.35
+      }
+    }
+  },
+  "inversion_case_studies": [
+    {
+      "id": "test_00017",
+      "category": "dining",
+      "src": "这家的冻奶茶比那家的好喝多了。",
+      "ref": "呢間嘅凍奶茶好飲過嗰間好多㗎。",
+      "gemma_pred": "呢間凍奶茶好飲多過嗰間。",
+      "gemma_ok": true,
+      "bart_pred": "呢間凍奶茶好過嗰間嘅好飲多。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00023",
+      "category": "dining",
+      "src": "你的口味比我重，我吃不了这么咸。",
+      "ref": "你食得重口味過我，我食唔到咁鹹。",
+      "gemma_pred": "你嘅味同我重過我，我食唔到咁鹹。",
+      "gemma_ok": false,
+      "bart_pred": "你啲味比我重，我食唔到咁鹹。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00024",
+      "category": "transport",
+      "src": "虽然巴士便宜，但是怕路上塞车误机。",
+      "ref": "雖然巴士平啲，但係驚路上塞車趕唔切搭飛機。",
+      "gemma_pred": "雖然巴士平，但係怕路塞車唔錯。",
+      "gemma_ok": false,
+      "bart_pred": "雖然巴士平平，但係怕路上塞車誤機。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00027",
+      "category": "dining",
+      "src": "用现金支付比刷卡更快完成结账。",
+      "ref": "畀現金快過碌卡，埋單都快啲搞掂。",
+      "gemma_pred": "用現金支付快過刷卡。",
+      "gemma_ok": false,
+      "bart_pred": "用現金支付比碌卡快完成埋單。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00034",
+      "category": "transport",
+      "src": "周末的人流比工作日多很多，车厢很挤。",
+      "ref": "週末人流多過平日好多，車廂好逼。",
+      "gemma_pred": "週末嘅人流多過工作日好多，車廂好緊。",
+      "gemma_ok": false,
+      "bart_pred": "周末嘅人流好多，車廂好挤。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00048",
+      "category": "dining",
+      "src": "请递给我那瓶辣椒酱，就在你旁边。",
+      "ref": "唔該遞嗰樽辣椒醬畀我，就喺你隔籬。",
+      "gemma_pred": "唔該遞嗰支辣椒醬畀我，喺度位。",
+      "gemma_ok": false,
+      "bart_pred": "唔該遞畀嗰支辣椒醬我，就喺你旁邊。",
+      "bart_ok": true
+    },
+    {
+      "id": "test_00066",
+      "category": "daily",
+      "src": "自己做饭比叫外卖便宜，而且更健康卫生。",
+      "ref": "自己煮飯平過叫外賣，而且更加健康衞生。",
+      "gemma_pred": "自己煲飯平過叫外賣，而且健康啲。",
+      "gemma_ok": false,
+      "bart_pred": "自己做飯平平，而且更健康衛生。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00080",
+      "category": "dining",
+      "src": "排队买早餐的人比平时多了好几倍呢。",
+      "ref": "排隊買早餐嘅人多咗平時幾倍喎。",
+      "gemma_pred": "排隊買早餐嘅人多咗幾多倍呢。",
+      "gemma_ok": false,
+      "bart_pred": "排隊買早餐嗰陣，平時多幾倍呀。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00087",
+      "category": "dining",
+      "src": "请给我一碗细河，加底，再加两勺腩汁。",
+      "ref": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "gemma_pred": "唔該畀碗細河，加底，再加兩匙腩汁。",
+      "gemma_ok": true,
+      "bart_pred": "唔該畀碗細河，加底，再加兩勺腩汁。",
+      "bart_ok": true
+    },
+    {
+      "id": "test_00104",
+      "category": "transport",
+      "src": "不管天气好坏，只要航班正常，我就坚持坐巴士去机场。",
+      "ref": "無論天氣好壞，只要航班正常，我都堅持搭巴士去機場。",
+      "gemma_pred": "唔好好，只要航班正常，我就堅持搭巴士去機場。",
+      "gemma_ok": false,
+      "bart_pred": "唔管天氣好壞，淨係要航班正常，我就堅持搭巴士去機場。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00121",
+      "category": "transport",
+      "src": "请把随身背包背紧一点，小心小偷。",
+      "ref": "唔該將個隨身背囊孭緊啲，小心賊仔。",
+      "gemma_pred": "唔該將啲隨身背包背緊啲，小心啲偷仔。",
+      "gemma_ok": false,
+      "bart_pred": "唔該將隨身背包背緊啲，小心小偷。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00130",
+      "category": "transport",
+      "src": "你先看清楚指示牌上的终点站是哪一站。",
+      "ref": "你睇清楚指示牌個總站係邊度先。",
+      "gemma_pred": "你睇清楚指示牌嗰邊係邊個站。",
+      "gemma_ok": false,
+      "bart_pred": "你睇清楚指示牌上面終點站係邊一站。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00132",
+      "category": "dining",
+      "src": "让我先尝尝这个汤的味道，太咸我就不要了。",
+      "ref": "畀我先試下呢個湯嘅味，太鹹我就唔要㗎喇。",
+      "gemma_pred": "等我試下呢碗湯，太鹹我就唔要啦。",
+      "gemma_ok": true,
+      "bart_pred": "等我先嘗嘗呢個湯味，太鹹我就唔好喇。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00138",
+      "category": "dining",
+      "src": "吃完早餐后，我们再去逛商场吧。",
+      "ref": "食完早餐之後，我哋再去行商場啦。",
+      "gemma_pred": "食完早餐之後，我哋再去商場啦。",
+      "gemma_ok": true,
+      "bart_pred": "食完早餐先，我哋再去逛商場啦。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00143",
+      "category": "daily",
+      "src": "麻烦把照片修得自然一点，不要过度美颜。",
+      "ref": "唔該執相執得自然啲，唔好美顏得太誇張。",
+      "gemma_pred": "唔該將張相修得自然啲，唔好過度美顏。",
+      "gemma_ok": true,
+      "bart_pred": "唔該將相係照片修得自然啲，唔好過度美顏。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00145",
+      "category": "daily",
+      "src": "坐头等舱比经济舱宽敞，腿部空间更大。",
+      "ref": "坐頭等艙闊落過經濟艙，腳位都大啲。",
+      "gemma_pred": "坐頭等艙開得開，腿部空間大。",
+      "gemma_ok": false,
+      "bart_pred": "搭頭等艙比經濟艙，腿部空間大。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00148",
+      "category": "dining",
+      "src": "清淡的调味比浓重的香料更能突出食材原味。",
+      "ref": "清淡嘅調味比濃重嘅香料更能突出食材嘅原味。",
+      "gemma_pred": "清淡調味過濃重嘅香料，更能突出食材原味。",
+      "gemma_ok": false,
+      "bart_pred": "清淡啲調味好濃重嘅香料更能突出食材原味。",
+      "bart_ok": false
+    },
+    {
+      "id": "test_00149",
+      "category": "dining",
+      "src": "如果你不介意，我们可以拼桌坐这里。",
+      "ref": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "gemma_pred": "如果你唔介意，我哋可唔可以傾枱喺度？",
+      "gemma_ok": false,
+      "bart_pred": "如果你唔介意，我哋可以拼枱坐呢度。",
+      "bart_ok": true
+    }
+  ],
+  "eval_mini_details": [
+    {
+      "id": "pos_001",
+      "should_rewrite": true,
+      "input": "這個多少錢",
+      "reference": "呢個幾多錢",
+      "gemma_q4km": "呢個幾多錢",
+      "gemma_ok": true,
+      "bart_int8": "呢個幾錢",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_002",
+      "should_rewrite": true,
+      "input": "不要辣，幫我打包",
+      "reference": "唔要辣，幫我拎走",
+      "gemma_q4km": "唔好辣，幫我打包",
+      "gemma_ok": true,
+      "bart_int8": "唔好辣，幫我打包",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_003",
+      "should_rewrite": true,
+      "input": "服務員，買單",
+      "reference": "唔該，埋單",
+      "gemma_q4km": "伙記，買單",
+      "gemma_ok": false,
+      "bart_int8": "服務員，買單",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_004",
+      "should_rewrite": true,
+      "input": "一杯冰檸檬茶，少糖",
+      "reference": "一杯凍檸茶，少甜",
+      "gemma_q4km": "杯冰檸檬茶，少甜",
+      "gemma_ok": true,
+      "bart_int8": "杯冰檸檬茶，少糖",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_005",
+      "should_rewrite": true,
+      "input": "這個菜還有嗎",
+      "reference": "呢個餸仲有冇",
+      "gemma_q4km": "呢碟餸仲有冇？",
+      "gemma_ok": true,
+      "bart_int8": "呢個菜仲有冇呀",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_006",
+      "should_rewrite": true,
+      "input": "请问这里有菜单吗",
+      "reference": "唔該請問呢度有冇餐牌",
+      "gemma_q4km": "請問呢度有冇餐牌？",
+      "gemma_ok": true,
+      "bart_int8": "請問呢度有冇菜單呀",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_007",
+      "should_rewrite": true,
+      "input": "我想点两个菜和一碗米饭",
+      "reference": "我想叫兩個餸同一碗白飯",
+      "gemma_q4km": "我想叫兩個餸同一碗飯。",
+      "gemma_ok": true,
+      "bart_int8": "我想叫兩個菜同一碗米飯",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_008",
+      "should_rewrite": true,
+      "input": "不好意思，请给我一杯冰水",
+      "reference": "唔好意思，唔該畀杯凍水我",
+      "gemma_q4km": "唔好意思，唔該畀杯冰水我。",
+      "gemma_ok": true,
+      "bart_int8": "唔好意思，唔該畀杯冰水",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_009",
+      "should_rewrite": true,
+      "input": "我不吃香菜和蔥，謝謝",
+      "reference": "我唔食芫荽同蔥，唔該",
+      "gemma_q4km": "我唔食芫荽同蔥，唔該。",
+      "gemma_ok": true,
+      "bart_int8": "我唔食芫荽同蔥，多謝",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_010",
+      "should_rewrite": true,
+      "input": "今天的例湯是什麼",
+      "reference": "今日嘅例湯係乜嘢",
+      "gemma_q4km": "今日嘅例湯係咪係湯？",
+      "gemma_ok": false,
+      "bart_int8": "今日嘅例湯係乜嘢",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_011",
+      "should_rewrite": true,
+      "input": "可以幫我加點熱水嗎",
+      "reference": "可唔可以幫我加啲熱水",
+      "gemma_q4km": "可唔可以幫我加啲熱水呀？",
+      "gemma_ok": true,
+      "bart_int8": "可唔可以幫我加啲熱水呀？",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_012",
+      "should_rewrite": true,
+      "input": "我的飯還沒來，麻煩幫我催一下",
+      "reference": "我碗飯仲未嚟，唔該幫我催一催",
+      "gemma_q4km": "我飯仲未嚟，麻煩幫我催下。",
+      "gemma_ok": true,
+      "bart_int8": "我啲飯仲未嚟，唔該幫我催下",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_013",
+      "should_rewrite": true,
+      "input": "這道菜太鹹了，能換一盤嗎",
+      "reference": "呢味餸太鹹喇，可唔可以換過碟",
+      "gemma_q4km": "呢碟餸太鹹，可唔可以換碟呀？",
+      "gemma_ok": true,
+      "bart_int8": "呢碟菜太鹹喇，可唔可以換碟呀",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_014",
+      "should_rewrite": true,
+      "input": "请给我两双筷子和一个勺子",
+      "reference": "唔該畀兩對筷子同一個匙羹我",
+      "gemma_q4km": "唔該畀兩對筷子同一個匙羹我。",
+      "gemma_ok": true,
+      "bart_int8": "唔該畀兩對筷子同一個勺子",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_015",
+      "should_rewrite": true,
+      "input": "我們兩個人，要靠窗的座位",
+      "reference": "我哋兩個人，想坐近窗嘅位",
+      "gemma_q4km": "我哋兩個人，要靠窗嘅座位",
+      "gemma_ok": false,
+      "bart_int8": "我哋兩個人，要靠窗嘅座位",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_016",
+      "should_rewrite": true,
+      "input": "請問地鐵站在哪裡",
+      "reference": "唔該請問地鐵站喺邊度",
+      "gemma_q4km": "請問地鐵喺邊度？",
+      "gemma_ok": true,
+      "bart_int8": "請問地鐵站喺邊度",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_017",
+      "should_rewrite": true,
+      "input": "去中環要坐哪一班車",
+      "reference": "去中環要搭邊架車",
+      "gemma_q4km": "去中環要搭邊班車",
+      "gemma_ok": true,
+      "bart_int8": "去中環要搭邊一班車",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_018",
+      "should_rewrite": true,
+      "input": "司機，前面路口我要下車",
+      "reference": "司機，前面路口有落",
+      "gemma_q4km": "司機，前面路口我要落車",
+      "gemma_ok": true,
+      "bart_int8": "司機，前面路口我要落車",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_019",
+      "should_rewrite": true,
+      "input": "麻烦帮我开一下后备箱",
+      "reference": "唔該幫我開一開車尾箱",
+      "gemma_q4km": "麻煩幫我開下後備箱。",
+      "gemma_ok": false,
+      "bart_int8": "唔該幫我開下後備箱",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_020",
+      "should_rewrite": true,
+      "input": "請問這裡去機場大概需要多久",
+      "reference": "請問呢度去機場大概要幾耐",
+      "gemma_q4km": "請問呢度去機場大概要幾耐",
+      "gemma_ok": true,
+      "bart_int8": "請問呢度去機場大概要幾耐",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_021",
+      "should_rewrite": true,
+      "input": "我要在這個站轉乘荃灣線",
+      "reference": "我要喺呢個站轉荃灣線",
+      "gemma_q4km": "我要喺呢個站轉荃灣線。",
+      "gemma_ok": true,
+      "bart_int8": "我要喺呢個站轉乘荃灣線",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_022",
+      "should_rewrite": true,
+      "input": "請問我的八達通在哪裡充值",
+      "reference": "請問張八達通喺邊度增值",
+      "gemma_q4km": "請問我張八達通喺邊度充值？",
+      "gemma_ok": false,
+      "bart_int8": "請問我八達通喺邊度充值",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_023",
+      "should_rewrite": true,
+      "input": "这班车是不是去旺角的",
+      "reference": "呢架車係咪去旺角㗎",
+      "gemma_q4km": "呢班車係咪去旺角㗎？",
+      "gemma_ok": true,
+      "bart_int8": "呢班車係咪去旺角嘅",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_024",
+      "should_rewrite": true,
+      "input": "太塞車了，我在這裡下車就可以",
+      "reference": "太塞車喇，我喺呢度落車就得",
+      "gemma_q4km": "太塞車喇，我喺度落車就得。",
+      "gemma_ok": false,
+      "bart_int8": "太塞車喇，我喺度落車就得",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_025",
+      "should_rewrite": true,
+      "input": "請問天星小輪碼頭怎麼走",
+      "reference": "唔該請問天星小輪碼頭點行",
+      "gemma_q4km": "請問天星小輪碼頭點行呀？",
+      "gemma_ok": true,
+      "bart_int8": "請問天星小輪碼頭點行",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_026",
+      "should_rewrite": true,
+      "input": "我想去香港國際機場，走紅磡隧道嗎",
+      "reference": "我想去香港國際機場，行唔行紅隧㗎",
+      "gemma_q4km": "我想去香港國際機場，行紅隧呀？",
+      "gemma_ok": false,
+      "bart_int8": "我想去香港國際機場，行紅磡隧道？",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_027",
+      "should_rewrite": true,
+      "input": "下一班車還有幾分鐘才到",
+      "reference": "下班車仲有幾分鐘先到",
+      "gemma_q4km": "下一班車仲有幾分鐘先到。",
+      "gemma_ok": true,
+      "bart_int8": "下一班車仲有幾分鐘先到",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_028",
+      "should_rewrite": true,
+      "input": "這件衣服有小一碼的嗎",
+      "reference": "呢件衫有冇細一個碼",
+      "gemma_q4km": "呢件衫有冇小一碼㗎？",
+      "gemma_ok": false,
+      "bart_int8": "呢件衫有冇小一碼㗎",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_029",
+      "should_rewrite": true,
+      "input": "我可以試穿一下這雙鞋子嗎",
+      "reference": "我可唔可以試下呢對鞋",
+      "gemma_q4km": "我可唔可以試下呢對鞋呀？",
+      "gemma_ok": true,
+      "bart_int8": "我可唔可以試下呢對鞋呀？",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_030",
+      "should_rewrite": true,
+      "input": "請問可以刷信用卡或者用支付寶嗎",
+      "reference": "請問收唔收信用卡或者支付寶",
+      "gemma_q4km": "請問可以刷信用卡或者用支付寶？",
+      "gemma_ok": false,
+      "bart_int8": "請問可唔可以碌信用卡或者用支付寶？",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_031",
+      "should_rewrite": true,
+      "input": "這個有其他顏色可以選嗎",
+      "reference": "呢個有冇其他色可以揀",
+      "gemma_q4km": "呢個有冇其他顏色可以選呀？",
+      "gemma_ok": false,
+      "bart_int8": "呢個有其他顏色可唔可以揀呀",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_032",
+      "should_rewrite": true,
+      "input": "能便宜一點嗎，我買兩個",
+      "reference": "可唔可以平啲呀，我買兩個",
+      "gemma_q4km": "可唔可以平啲呀？我買兩個",
+      "gemma_ok": true,
+      "bart_int8": "可唔可以平啲呀，我買兩個",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_033",
+      "should_rewrite": true,
+      "input": "这瓶洗发水现在打折吗",
+      "reference": "呢支洗頭水而家有冇折",
+      "gemma_q4km": "呢隻洗頭水而家打折呀？",
+      "gemma_ok": false,
+      "bart_int8": "呢瓶洗髮水而家打折㗎？",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_034",
+      "should_rewrite": true,
+      "input": "你們這裡什麼時候關門",
+      "reference": "你哋呢度幾點收工",
+      "gemma_q4km": "你哋呢度幾時閂門呀？",
+      "gemma_ok": true,
+      "bart_int8": "你哋呢度乜嘢時候關門",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_035",
+      "should_rewrite": true,
+      "input": "這個東西壞了，我想退貨",
+      "reference": "呢件嘢爛咗，我想退貨",
+      "gemma_q4km": "呢個嘢壞咗，我想退貨",
+      "gemma_ok": true,
+      "bart_int8": "呢個嘢壞咗，我想退貨",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_036",
+      "should_rewrite": true,
+      "input": "请问还有新的没有拆封的吗",
+      "reference": "請問仲有冇全新未拆嘅貨",
+      "gemma_q4km": "有冇新嘅冇拆封嘅呀？",
+      "gemma_ok": false,
+      "bart_int8": "請問仲有冇新嘅冇拆封嘅？",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_037",
+      "should_rewrite": true,
+      "input": "不需要袋子，我自己帶了環保袋",
+      "reference": "唔使袋喇，我自己帶咗環保袋",
+      "gemma_q4km": "唔使袋，我自己帶咗環保袋",
+      "gemma_ok": true,
+      "bart_int8": "唔使袋，我自己帶咗環保袋",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_038",
+      "should_rewrite": true,
+      "input": "請問洗手間在哪裡",
+      "reference": "唔該請問廁所喺邊度",
+      "gemma_q4km": "請問洗手間喺邊度",
+      "gemma_ok": true,
+      "bart_int8": "請問洗手間喺邊度",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_039",
+      "should_rewrite": true,
+      "input": "不好意思，我聽不懂廣東話，請說慢一點",
+      "reference": "唔好意思，我聽唔明廣東話，唔該講慢啲",
+      "gemma_q4km": "唔好意思，我聽唔明廣東話，唔該講慢啲。",
+      "gemma_ok": true,
+      "bart_int8": "唔好意思，我聽唔識廣東話，唔該講慢啲",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_040",
+      "should_rewrite": true,
+      "input": "非常感謝你的幫忙",
+      "reference": "真係唔該晒你幫手",
+      "gemma_q4km": "非常感謝你幫手",
+      "gemma_ok": false,
+      "bart_int8": "非常感謝你幫手",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_041",
+      "should_rewrite": true,
+      "input": "現在幾點了",
+      "reference": "而家幾點鐘",
+      "gemma_q4km": "而家幾點呀？",
+      "gemma_ok": true,
+      "bart_int8": "而家幾點喇",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_042",
+      "should_rewrite": true,
+      "input": "他在說什麼，我沒聽清楚",
+      "reference": "佢講緊乜嘢，我聽唔清楚",
+      "gemma_q4km": "佢講乜嘢，我冇聽清楚",
+      "gemma_ok": true,
+      "bart_int8": "佢喺講乜嘢，我冇聽清楚",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_043",
+      "should_rewrite": true,
+      "input": "今天天氣很熱，我們去喝東西吧",
+      "reference": "今日天氣好熱，我哋去飲嘢啦",
+      "gemma_q4km": "今日天氣好熱，我哋去飲嘢啦。",
+      "gemma_ok": true,
+      "bart_int8": "今日天氣好熱，我哋去飲嘢啦",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_044",
+      "should_rewrite": true,
+      "input": "我正在找我的朋友，你看見他了嗎",
+      "reference": "我搵緊我朋友，你有冇見過佢",
+      "gemma_q4km": "我喺度搵緊個朋友，你見到佢未呀？",
+      "gemma_ok": true,
+      "bart_int8": "我搵我搵我嘅朋友，你睇下佢喇。",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_045",
+      "should_rewrite": true,
+      "input": "昨晚睡得不好，今天很累",
+      "reference": "尋晚瞓得唔好，今日好攰",
+      "gemma_q4km": "聽日瞓得唔順，今日好攰",
+      "gemma_ok": false,
+      "bart_int8": "朝晚瞓得唔好，今日好累",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_046",
+      "should_rewrite": true,
+      "input": "這個東西太重了，我拿不動",
+      "reference": "呢件嘢太重喇，我拎唔起",
+      "gemma_q4km": "呢個嘢太重，我拎唔住。",
+      "gemma_ok": true,
+      "bart_int8": "呢個嘢太重喇，我拎唔動",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_047",
+      "should_rewrite": true,
+      "input": "麻煩借過一下，我要出去",
+      "reference": "唔該借借，我要出去",
+      "gemma_q4km": "唔該借過下，我要出去",
+      "gemma_ok": true,
+      "bart_int8": "唔該借過一陣，我要出去",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_048",
+      "should_rewrite": true,
+      "input": "你等一下，我馬上過來",
+      "reference": "你等陣先，我即刻過嚟",
+      "gemma_q4km": "等下啦，我即刻過嚟",
+      "gemma_ok": true,
+      "bart_int8": "你等一陣，我馬上過嚟",
+      "bart_ok": true
+    },
+    {
+      "id": "pos_049",
+      "should_rewrite": true,
+      "input": "别生气了，大家随便聊聊天",
+      "reference": "唔好嬲啦，大家隨便傾下偈",
+      "gemma_q4km": "唔好嬲啦，大家隨便傾下話",
+      "gemma_ok": false,
+      "bart_int8": "唔好生氣喇，大家隨便聊天",
+      "bart_ok": false
+    },
+    {
+      "id": "pos_050",
+      "should_rewrite": true,
+      "input": "如果沒什麼事，我就先回家了",
+      "reference": "如果冇乜嘢事，我就返屋企先喇",
+      "gemma_q4km": "如果冇乜嘢事，我就返屋企先啦。",
+      "gemma_ok": true,
+      "bart_int8": "如果冇乜嘢事，我就先返屋企喇。",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_001",
+      "should_rewrite": false,
+      "input": "乾炒牛河",
+      "reference": "乾炒牛河",
+      "gemma_q4km": "乾炒牛河",
+      "gemma_ok": true,
+      "bart_int8": "乾炒牛河",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_002",
+      "should_rewrite": false,
+      "input": "凍檸茶",
+      "reference": "凍檸茶",
+      "gemma_q4km": "凍檸茶",
+      "gemma_ok": true,
+      "bart_int8": "凍檸茶",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_003",
+      "should_rewrite": false,
+      "input": "鮮蝦雲吞麵",
+      "reference": "鮮蝦雲吞麵",
+      "gemma_q4km": "鮮蝦雲吞麵",
+      "gemma_ok": true,
+      "bart_int8": "鮮蝦雲吞麵",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_004",
+      "should_rewrite": false,
+      "input": "菠蘿油",
+      "reference": "菠蘿油",
+      "gemma_q4km": "菠蘿油",
+      "gemma_ok": true,
+      "bart_int8": "菠蘿油",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_005",
+      "should_rewrite": false,
+      "input": "楊枝甘露",
+      "reference": "楊枝甘露",
+      "gemma_q4km": "楊枝甘露",
+      "gemma_ok": true,
+      "bart_int8": "楊枝甘露",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_006",
+      "should_rewrite": false,
+      "input": "絲襪奶茶",
+      "reference": "絲襪奶茶",
+      "gemma_q4km": "絲襪奶茶",
+      "gemma_ok": true,
+      "bart_int8": "絲襪奶茶",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_007",
+      "should_rewrite": false,
+      "input": "黯然銷魂飯",
+      "reference": "黯然銷魂飯",
+      "gemma_q4km": "黯然銷魂飯",
+      "gemma_ok": true,
+      "bart_int8": "黯然銷魂飯",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_008",
+      "should_rewrite": false,
+      "input": "蝦餃皇",
+      "reference": "蝦餃皇",
+      "gemma_q4km": "蝦餃皇",
+      "gemma_ok": true,
+      "bart_int8": "蝦餃皇",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_009",
+      "should_rewrite": false,
+      "input": "尖沙咀",
+      "reference": "尖沙咀",
+      "gemma_q4km": "尖沙咀",
+      "gemma_ok": true,
+      "bart_int8": "尖沙咀",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_010",
+      "should_rewrite": false,
+      "input": "銅鑼灣時代廣場",
+      "reference": "銅鑼灣時代廣場",
+      "gemma_q4km": "銅鑼灣時代廣場",
+      "gemma_ok": true,
+      "bart_int8": "銅鑼灣時代廣場",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_011",
+      "should_rewrite": false,
+      "input": "港鐵旺角站",
+      "reference": "港鐵旺角站",
+      "gemma_q4km": "港鐵旺角站",
+      "gemma_ok": true,
+      "bart_int8": "港鐵旺角站",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_012",
+      "should_rewrite": false,
+      "input": "八達通",
+      "reference": "八達通",
+      "gemma_q4km": "八達通",
+      "gemma_ok": true,
+      "bart_int8": "八達通",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_013",
+      "should_rewrite": false,
+      "input": "呢個幾多錢",
+      "reference": "呢個幾多錢",
+      "gemma_q4km": "呢個幾多錢",
+      "gemma_ok": true,
+      "bart_int8": "呢個幾多錢",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_014",
+      "should_rewrite": false,
+      "input": "唔該埋單",
+      "reference": "唔該埋單",
+      "gemma_q4km": "唔該埋單",
+      "gemma_ok": true,
+      "bart_int8": "唔該埋單",
+      "bart_ok": true
+    },
+    {
+      "id": "neg_015",
+      "should_rewrite": false,
+      "input": "前面轉左有落",
+      "reference": "前面轉左有落",
+      "gemma_q4km": "前面轉左有落",
+      "gemma_ok": true,
+      "bart_int8": "前面轉左有落",
+      "bart_ok": true
+    }
+  ]
+}

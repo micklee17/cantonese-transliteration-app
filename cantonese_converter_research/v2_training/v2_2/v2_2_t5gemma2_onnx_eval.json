@@ -1,0 +1,368 @@
+{
+  "chosen_variant": "onnx_int4_rtn",
+  "disk_mb": 153.3,
+  "prune_meta": {
+    "orig_vocab": 262144,
+    "pruned_vocab": 18048,
+    "params_before_prune": 368424832,
+    "params_after_prune": 212203392,
+    "eval_mini_bf16_parity": 65
+  },
+  "quant_comparison_eval_mini": {
+    "onnx_int8_dynamic": {
+      "disk_mb": 232.89,
+      "hyb_eval_mini_pos": 90.0,
+      "hyb_eval_mini_neg": 100.0,
+      "l2_cpu_4t_p50_ms": 72.38,
+      "hyb_cpu_4t_em_p50_ms": 67.78,
+      "hyb_cpu_4t_t200_p50_ms": 82.99,
+      "l2_cpu_1t_p50_ms": 82.35
+    },
+    "onnx_int4_rtn": {
+      "disk_mb": 153.3,
+      "hyb_eval_mini_pos": 94.0,
+      "hyb_eval_mini_neg": 100.0,
+      "l2_cpu_4t_p50_ms": 55.85,
+      "hyb_cpu_4t_em_p50_ms": 53.98,
+      "hyb_cpu_4t_t200_p50_ms": 63.37,
+      "l2_cpu_1t_p50_ms": 71.89
+    }
+  },
+  "bare": {
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 24.0,
+      "pos_chrf2": 70.9,
+      "pos_judge_acceptable_pct": 86.0,
+      "pos_judge_mean_nat": 6.98,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 14.75,
+      "pos_chrf2": 63.62,
+      "pos_judge_acceptable_pct": 71.88,
+      "pos_judge_mean_nat": 4.431,
+      "neg_preservation_pct": 96.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 83.33,
+        "negative_entity": 100.0,
+        "negative_corpus_tatoeba_yue": 93.94,
+        "negative_already_cantonese": 100.0,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 1,
+      "g2p_fail_pct": 0.1,
+      "g2p_fail_examples": [
+        {
+          "id": "test_00460",
+          "pred": "𦧲下𦫲下咁咪當係囉。",
+          "missing": [
+            "𦫲"
+          ],
+          "unmapped": []
+        }
+      ]
+    },
+    "test_buckets": {
+      "pos_all": {
+        "count": 800,
+        "judge_acceptable_pct": 71.88,
+        "exact_pct": 14.75,
+        "simp_leak_pct": 0.0
+      },
+      "pos_short_le12": {
+        "count": 336,
+        "judge_acceptable_pct": 76.49,
+        "exact_pct": 20.54,
+        "simp_leak_pct": 0.0
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "judge_acceptable_pct": 68.03,
+        "exact_pct": 10.03,
+        "simp_leak_pct": 0.0
+      },
+      "pos_scenarios": {
+        "count": 457,
+        "judge_acceptable_pct": 75.49,
+        "exact_pct": 10.5,
+        "simp_leak_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 343,
+        "judge_acceptable_pct": 67.06,
+        "exact_pct": 20.41,
+        "simp_leak_pct": 0.0
+      },
+      "pos_inversion": {
+        "count": 112,
+        "judge_acceptable_pct": 65.18,
+        "exact_pct": 5.36,
+        "simp_leak_pct": 0.0
+      }
+    },
+    "eval_mini_fail_count": 7,
+    "eval_mini_fails": [
+      {
+        "id": "pos_002",
+        "should_rewrite": true,
+        "in": "不要辣，幫我打包",
+        "pred": "唔好辣，幫我拎走",
+        "ref": "唔要辣，幫我拎走",
+        "judge_note": "「唔好辣」語義有偏差，變成叫人唔好食辣/唔好整辣，唔係「唔要辣」。應為「唔要辣」。"
+      },
+      {
+        "id": "pos_004",
+        "should_rewrite": true,
+        "in": "一杯冰檸檬茶，少糖",
+        "pred": "杯冰檸茶，少甜",
+        "ref": "一杯凍檸茶，少甜",
+        "judge_note": "「冰檸茶」唔係地道講法，香港叫「凍檸茶」；「杯」字開頭雖可省略「一」，但「冰」字錯誤導致唔自然。"
+      },
+      {
+        "id": "pos_018",
+        "should_rewrite": true,
+        "in": "司機，前面路口我要下車",
+        "pred": "司機，前面路口我要落車",
+        "ref": "司機，前面路口有落",
+        "judge_note": "「我要落車」係書面語/普通話直譯，唔係地道口語。地道講法應為「有落」或「我要落呀唔該」。"
+      },
+      {
+        "id": "pos_019",
+        "should_rewrite": true,
+        "in": "麻烦帮我开一下后备箱",
+        "pred": "唔該幫我開下後尾箱",
+        "ref": "唔該幫我開一開車尾箱",
+        "judge_note": "「後尾箱」係普通話「後備箱」嘅直譯，香港地道講法係「車尾箱」。"
+      },
+      {
+        "id": "pos_026",
+        "should_rewrite": true,
+        "in": "我想去香港國際機場，走紅磡隧道嗎",
+        "pred": "我想去港國際機場，行紅隧呀？",
+        "ref": "我想去香港國際機場，行唔行紅隧㗎",
+        "judge_note": "漏咗「香港」嘅「香」字，變成「港國際機場」，語義缺失。"
+      },
+      {
+        "id": "pos_029",
+        "should_rewrite": true,
+        "in": "我可以試穿一下這雙鞋子嗎",
+        "pred": "我可唔可以試着下呢對鞋？",
+        "ref": "我可唔可以試下呢對鞋",
+        "judge_note": "「試着下」唔係地道粵語，應該用「試下」或「試着」，多咗個「下」字。"
+      },
+      {
+        "id": "pos_036",
+        "should_rewrite": true,
+        "in": "请问还有新的没有拆封的吗",
+        "pred": "請問仲有新嘅冇拆過嘅咩",
+        "ref": "請問仲有冇全新未拆嘅貨",
+        "judge_note": "「新嘅冇拆過嘅咩」語法混亂、唔自然，未能清晰表達原意。"
+      }
+    ]
+  },
+  "full_hybrid": {
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 26.0,
+      "pos_chrf2": 75.77,
+      "pos_judge_acceptable_pct": 94.0,
+      "pos_judge_mean_nat": 7.22,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "eval_mini_stages": {
+      "colloquialCache": 6,
+      "localModel": 50,
+      "whitelist": 9
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 14.62,
+      "pos_chrf2": 63.57,
+      "pos_judge_acceptable_pct": 72.38,
+      "pos_judge_mean_nat": 4.76,
+      "neg_preservation_pct": 99.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 97.22,
+        "negative_entity": 100.0,
+        "negative_corpus_tatoeba_yue": 96.97,
+        "negative_already_cantonese": 100.0,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_stages": {
+      "localModel": 885,
+      "colloquialCache": 1,
+      "pureCantonese": 104,
+      "whitelist": 9,
+      "l2_polarity_fallback": 1
+    },
+    "test_buckets": {
+      "pos_all": {
+        "count": 800,
+        "judge_acceptable_pct": 72.38,
+        "exact_pct": 14.62,
+        "simp_leak_pct": 0.0
+      },
+      "pos_short_le12": {
+        "count": 336,
+        "judge_acceptable_pct": 77.08,
+        "exact_pct": 20.24,
+        "simp_leak_pct": 0.0
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "judge_acceptable_pct": 68.65,
+        "exact_pct": 10.03,
+        "simp_leak_pct": 0.0
+      },
+      "pos_scenarios": {
+        "count": 457,
+        "judge_acceptable_pct": 75.71,
+        "exact_pct": 10.28,
+        "simp_leak_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 343,
+        "judge_acceptable_pct": 67.93,
+        "exact_pct": 20.41,
+        "simp_leak_pct": 0.0
+      },
+      "pos_inversion": {
+        "count": 112,
+        "judge_acceptable_pct": 65.18,
+        "exact_pct": 5.36,
+        "simp_leak_pct": 0.0
+      }
+    },
+    "eval_mini_fail_count": 3,
+    "eval_mini_fails": [
+      {
+        "id": "pos_026",
+        "should_rewrite": true,
+        "in": "我想去香港國際機場，走紅磡隧道嗎",
+        "pred": "我想去港國際機場，行紅隧呀？",
+        "ref": "我想去香港國際機場，行唔行紅隧㗎",
+        "judge_note": "遺漏關鍵訊息，'香港國際機場' 被錯誤簡化為 '港國際機場'，不符合地道說法。",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_029",
+        "should_rewrite": true,
+        "in": "我可以試穿一下這雙鞋子嗎",
+        "pred": "我可唔可以試着下呢對鞋？",
+        "ref": "我可唔可以試下呢對鞋",
+        "judge_note": "'試着下' 是書面語/普通話殘留，地道說法應為 '試下'。",
+        "stage": "localModel"
+      },
+      {
+        "id": "pos_036",
+        "should_rewrite": true,
+        "in": "请问还有新的没有拆封的吗",
+        "pred": "請問仲有新嘅冇拆過嘅咩",
+        "ref": "請問仲有冇全新未拆嘅貨",
+        "judge_note": "語法混亂且不自然，'新嘅冇拆過嘅咩' 不符合地道粵語表達，未能準確傳達原意。",
+        "stage": "localModel"
+      }
+    ],
+    "polarity_guard_audit": {
+      "eval_mini_triggers": 0,
+      "eval_mini_examples": [],
+      "test_triggers": 1,
+      "test_examples": [
+        {
+          "src": "請在下一個紅綠燈左轉。",
+          "blocked_pred": "唔該喺下一個紅綠燈右轉。",
+          "fallback": "請在下一個紅綠燈左轉。",
+          "reason": "side_flip(left->right)"
+        }
+      ]
+    }
+  },
+  "latency": {
+    "l2_cpu_4t_eval_mini": {
+      "ttft_p50_ms": 15.27,
+      "ttft_mean_ms": 15.38,
+      "ttft_p95_ms": 19.71,
+      "total_p50_ms": 55.85,
+      "total_mean_ms": 52.65,
+      "total_p95_ms": 76.24
+    },
+    "l2_cpu_1t_eval_mini": {
+      "ttft_p50_ms": 25.28,
+      "ttft_mean_ms": 24.17,
+      "ttft_p95_ms": 32.37,
+      "total_p50_ms": 71.89,
+      "total_mean_ms": 67.7,
+      "total_p95_ms": 97.39
+    },
+    "hybrid_cpu_4t_eval_mini": {
+      "ttft_p50_ms": 15.22,
+      "ttft_mean_ms": 12.2,
+      "ttft_p95_ms": 18.61,
+      "total_p50_ms": 53.98,
+      "total_mean_ms": 44.41,
+      "total_p95_ms": 71.11
+    },
+    "hybrid_cpu_4t_test200": {
+      "ttft_p50_ms": 17.35,
+      "ttft_mean_ms": 16.25,
+      "ttft_p95_ms": 23.89,
+      "total_p50_ms": 63.37,
+      "total_mean_ms": 61.57,
+      "total_p95_ms": 104.86
+    },
+    "l2_only_mean_ms": 52.65,
+    "l0_l1_hit_p50_ms": 0.057
+  },
+  "acceptance_gates": {
+    "eval_mini_pos_ge_92": true,
+    "eval_mini_neg_ge_98": true,
+    "test_neg_ge_98": true,
+    "simp_leak_zero": true,
+    "g2p_fail_zero": true,
+    "l2_cpu4t_p50_lt_75": true,
+    "hybrid_cpu4t_p50_lt_35": false,
+    "all_passed": false
+  }
+}

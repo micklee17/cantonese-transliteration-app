@@ -1,0 +1,480 @@
+{
+  "arch": "4e2d",
+  "epochs": 8,
+  "lr": 5e-05,
+  "best_val_loss": 0.99344,
+  "total_opt_steps": 4000,
+  "train_time_sec": 393.5,
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 250,
+      "val_loss": 1.68991,
+      "elapsed_sec": 24.0,
+      "saved_best": true
+    },
+    {
+      "epoch": 1,
+      "global_step": 500,
+      "val_loss": 1.32597,
+      "elapsed_sec": 44.7,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 1,
+      "probe": {
+        "pos_exact_variant_pct": 8.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個多錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有菜單呀"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "global_step": 750,
+      "val_loss": 1.18672,
+      "elapsed_sec": 69.9,
+      "saved_best": true
+    },
+    {
+      "epoch": 2,
+      "global_step": 1000,
+      "val_loss": 1.11082,
+      "elapsed_sec": 90.3,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 2,
+      "probe": {
+        "pos_exact_variant_pct": 12.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "global_step": 1250,
+      "val_loss": 1.06722,
+      "elapsed_sec": 115.0,
+      "saved_best": true
+    },
+    {
+      "epoch": 3,
+      "global_step": 1500,
+      "val_loss": 1.03613,
+      "elapsed_sec": 134.9,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 3,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "global_step": 1750,
+      "val_loss": 1.01742,
+      "elapsed_sec": 158.2,
+      "saved_best": true
+    },
+    {
+      "epoch": 4,
+      "global_step": 2000,
+      "val_loss": 1.00793,
+      "elapsed_sec": 177.5,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 4,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀？"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "global_step": 2250,
+      "val_loss": 1.00064,
+      "elapsed_sec": 200.4,
+      "saved_best": true
+    },
+    {
+      "epoch": 5,
+      "global_step": 2500,
+      "val_loss": 0.99684,
+      "elapsed_sec": 220.1,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 5,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀？"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 6,
+      "global_step": 2750,
+      "val_loss": 0.99567,
+      "elapsed_sec": 245.5,
+      "saved_best": true
+    },
+    {
+      "epoch": 6,
+      "global_step": 3000,
+      "val_loss": 0.99491,
+      "elapsed_sec": 266.3,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 6,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀？"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 7,
+      "global_step": 3250,
+      "val_loss": 0.99371,
+      "elapsed_sec": 297.2,
+      "saved_best": true
+    },
+    {
+      "epoch": 7,
+      "global_step": 3500,
+      "val_loss": 0.99344,
+      "elapsed_sec": 333.7,
+      "saved_best": true
+    },
+    {
+      "epoch_end": 7,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀？"
+          }
+        ]
+      }
+    },
+    {
+      "epoch": 8,
+      "global_step": 3750,
+      "val_loss": 0.99369,
+      "elapsed_sec": 371.9
+    },
+    {
+      "epoch": 8,
+      "global_step": 4000,
+      "val_loss": 0.99416,
+      "elapsed_sec": 390.2
+    },
+    {
+      "epoch_end": 8,
+      "probe": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "ref": "呢個幾多錢",
+            "pred": "呢個幾錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "ref": "唔要辣，幫我拎走",
+            "pred": "唔好辣，幫我打包"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "ref": "唔該，埋單",
+            "pred": "服務員，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "ref": "一杯凍檸茶，少甜",
+            "pred": "杯冰檸檬茶，少糖"
+          },
+          {
+            "id": "pos_005",
+            "in": "這個菜還有嗎",
+            "ref": "呢個餸仲有冇",
+            "pred": "呢個菜仲有冇呀"
+          },
+          {
+            "id": "pos_006",
+            "in": "请问这里有菜单吗",
+            "ref": "唔該請問呢度有冇餐牌",
+            "pred": "請問呢度有冇菜單呀？"
+          }
+        ]
+      }
+    }
+  ]
+}

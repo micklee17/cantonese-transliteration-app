@@ -1,0 +1,2443 @@
+{
+  "v21_baseline_full_hybrid": {
+    "disk_mb": 105.42,
+    "eval_mini": {
+      "n_total": 65,
+      "n_pos": 50,
+      "n_neg": 15,
+      "pos_exact_variant_pct": 30.0,
+      "pos_chrf2": 76.66,
+      "pos_judge_acceptable_pct": 82.0,
+      "pos_judge_mean_nat": 6.56,
+      "neg_preservation_pct": 100.0,
+      "neg_breakdown_pct": {
+        "negative_dish": 100.0,
+        "negative_entity": 100.0,
+        "negative_already_cantonese": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_1000": {
+      "n_total": 1000,
+      "n_pos": 800,
+      "n_neg": 200,
+      "pos_exact_variant_pct": 12.0,
+      "pos_chrf2": 61.1,
+      "pos_judge_acceptable_pct": 52.25,
+      "pos_judge_mean_nat": 3.851,
+      "neg_preservation_pct": 98.0,
+      "neg_breakdown_pct": {
+        "negative_corpus_hkcancor": 97.22,
+        "negative_entity": 98.84,
+        "negative_corpus_tatoeba_yue": 96.97,
+        "negative_already_cantonese": 95.24,
+        "negative_corpus_common_voice_zh_hk": 100.0
+      },
+      "simplified_leak_count": 0,
+      "simplified_leak_pct": 0.0,
+      "simplified_leak_examples": [],
+      "g2p_fail_count": 0,
+      "g2p_fail_pct": 0.0,
+      "g2p_fail_examples": []
+    },
+    "test_buckets": {
+      "pos_all": {
+        "count": 800,
+        "judge_acceptable_pct": 52.25,
+        "exact_pct": 12.0,
+        "simp_leak_pct": 0.0
+      },
+      "pos_short_le12": {
+        "count": 336,
+        "judge_acceptable_pct": 58.33,
+        "exact_pct": 16.96,
+        "simp_leak_pct": 0.0
+      },
+      "pos_long_ge15": {
+        "count": 319,
+        "judge_acceptable_pct": 45.45,
+        "exact_pct": 8.46,
+        "simp_leak_pct": 0.0
+      },
+      "pos_scenarios": {
+        "count": 457,
+        "judge_acceptable_pct": 55.36,
+        "exact_pct": 10.72,
+        "simp_leak_pct": 0.0
+      },
+      "pos_backtrans": {
+        "count": 343,
+        "judge_acceptable_pct": 48.1,
+        "exact_pct": 13.7,
+        "simp_leak_pct": 0.0
+      },
+      "pos_inversion": {
+        "count": 112,
+        "judge_acceptable_pct": 43.75,
+        "exact_pct": 4.46,
+        "simp_leak_pct": 0.0
+      }
+    },
+    "latency": {
+      "l2_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 5.32,
+        "ttft_mean_ms": 5.27,
+        "ttft_p95_ms": 6.73,
+        "total_p50_ms": 18.15,
+        "total_mean_ms": 17.4,
+        "total_p95_ms": 24.87
+      },
+      "l2_cpu_1t_eval_mini": {
+        "ttft_p50_ms": 9.57,
+        "ttft_mean_ms": 9.27,
+        "ttft_p95_ms": 11.74,
+        "total_p50_ms": 30.15,
+        "total_mean_ms": 27.89,
+        "total_p95_ms": 43.5
+      },
+      "hybrid_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 5.2,
+        "ttft_mean_ms": 4.35,
+        "ttft_p95_ms": 7.01,
+        "total_p50_ms": 18.85,
+        "total_mean_ms": 15.46,
+        "total_p95_ms": 28.56
+      },
+      "hybrid_cpu_4t_test200": {
+        "ttft_p50_ms": 5.93,
+        "ttft_mean_ms": 5.68,
+        "ttft_p95_ms": 8.75,
+        "total_p50_ms": 23.13,
+        "total_mean_ms": 21.15,
+        "total_p95_ms": 35.9
+      },
+      "l0_l1_hit_p50_ms": 0.053,
+      "l2_only_mean_ms": 17.4
+    }
+  },
+  "v22_bart_large_8e4d_int8": {
+    "disk_mb": 210.84,
+    "params": {
+      "total_params": 186445824,
+      "embedding_params": 18485248,
+      "transformer_body_params": 167960576,
+      "embedding_share_pct": 9.91
+    },
+    "train_best_val_loss": 0.92897,
+    "train_time_min": 16.6,
+    "fp32_vs_int8_eval_mini": {
+      "fp32": {
+        "pos_exact_variant_pct": 20.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "pred": "呢個幾多錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "pred": "唔好辣，幫我拎走"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "pred": "侍應，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "pred": "一杯冰檸茶，少糖"
+          }
+        ]
+      },
+      "dynamic_int8": {
+        "pos_exact_variant_pct": 16.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "pred": "呢個幾多錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "pred": "唔好辣，幫我拎走"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "pred": "侍應，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "pred": "一杯冰檸茶，少糖"
+          }
+        ]
+      }
+    },
+    "bare": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 16.0,
+        "pos_chrf2": 62.64,
+        "pos_judge_acceptable_pct": 54.0,
+        "pos_judge_mean_nat": 3.72,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 8.12,
+        "pos_chrf2": 56.48,
+        "pos_judge_acceptable_pct": 39.75,
+        "pos_judge_mean_nat": 3.251,
+        "neg_preservation_pct": 89.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 69.44,
+          "negative_entity": 97.67,
+          "negative_corpus_tatoeba_yue": 84.85,
+          "negative_already_cantonese": 85.71,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 39.75,
+          "exact_pct": 8.12,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 47.32,
+          "exact_pct": 12.2,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 30.09,
+          "exact_pct": 4.08,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 41.36,
+          "exact_pct": 7.66,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 37.61,
+          "exact_pct": 8.75,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 22.32,
+          "exact_pct": 0.89,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 23,
+      "eval_mini_fails": [
+        {
+          "id": "pos_003",
+          "should_rewrite": true,
+          "in": "服務員，買單",
+          "pred": "侍應，買單",
+          "ref": "唔該，埋單",
+          "judge_note": "「買單」係普通話講法，地道粵語應為「埋單」。雖然「侍應」用得啱，但關鍵動詞錯咗。"
+        },
+        {
+          "id": "pos_004",
+          "should_rewrite": true,
+          "in": "一杯冰檸檬茶，少糖",
+          "pred": "一杯冰檸茶，少糖",
+          "ref": "一杯凍檸茶，少甜",
+          "judge_note": "「冰檸茶」唔係地道講法，應為「凍檸茶」；「少糖」應為「少甜」。殘留書面語詞彙。"
+        },
+        {
+          "id": "pos_005",
+          "should_rewrite": true,
+          "in": "這個菜還有嗎",
+          "pred": "呢個菜仲有冇呀",
+          "ref": "呢個餸仲有冇",
+          "judge_note": "「菜」喺呢個語境下應為「餸」，指菜式而非蔬菜。用「菜」係普通話/書面語直譯。"
+        },
+        {
+          "id": "pos_006",
+          "should_rewrite": true,
+          "in": "请问这里有菜单吗",
+          "pred": "請問呢度有冇餐單呀",
+          "ref": "唔該請問呢度有冇餐牌",
+          "judge_note": "「餐單」唔係地道講法，應為「餐牌」或「菜單」。雖然句構通順，但關鍵名詞唔自然。"
+        },
+        {
+          "id": "pos_007",
+          "should_rewrite": true,
+          "in": "我想点两个菜和一碗米饭",
+          "pred": "我想叫兩個菜同一碗米飯",
+          "ref": "我想叫兩個餸同一碗白飯",
+          "judge_note": "「菜」應為「餸」，「米飯」應為「白飯」。兩個核心名詞都係書面語直譯，唔地道。"
+        },
+        {
+          "id": "pos_008",
+          "should_rewrite": true,
+          "in": "不好意思，请给我一杯冰水",
+          "pred": "唔好意思，唔該畀杯冰水",
+          "ref": "唔好意思，唔該畀杯凍水我",
+          "judge_note": "「冰水」係書面語，地道粵語口語應為「凍水」或「雪水」。其餘部分冇問題。"
+        },
+        {
+          "id": "pos_009",
+          "should_rewrite": true,
+          "in": "我不吃香菜和蔥，謝謝",
+          "pred": "我唔食芫荽和蔥，多謝",
+          "ref": "我唔食芫荽同蔥，唔該",
+          "judge_note": "「和」係書面語連詞，應為「同」；「多謝」雖可接受，但「唔該」更符合語境（回應服務）。"
+        },
+        {
+          "id": "pos_012",
+          "should_rewrite": true,
+          "in": "我的飯還沒來，麻煩幫我催一下",
+          "pred": "我食飯仲未嚟，唔該幫我催下",
+          "ref": "我碗飯仲未嚟，唔該幫我催一催",
+          "judge_note": "「我食飯」語義錯誤，變成「我食飯」呢個動作未嚟，應為「我碗飯」或「我個飯」。核心語義偏差。"
+        },
+        {
+          "id": "pos_014",
+          "should_rewrite": true,
+          "in": "请给我两双筷子和一个勺子",
+          "pred": "唔該畀兩雙筷子同一個勺子",
+          "ref": "唔該畀兩對筷子同一個匙羹我",
+          "judge_note": "「兩雙筷子」應為「兩對筷子」；「勺子」應為「匙羹」或「羹」。兩個量詞/名詞都係普通話。"
+        },
+        {
+          "id": "pos_019",
+          "should_rewrite": true,
+          "in": "麻烦帮我开一下后备箱",
+          "pred": "唔該幫我開下後備箱",
+          "ref": "唔該幫我開一開車尾箱",
+          "judge_note": "「後備箱」係普通話，地道粵語應為「車尾箱」。核心名詞錯誤。"
+        },
+        {
+          "id": "pos_022",
+          "should_rewrite": true,
+          "in": "請問我的八達通在哪裡充值",
+          "pred": "請問我張八達通喺邊度充值",
+          "ref": "請問張八達通喺邊度增值",
+          "judge_note": "「充值」係普通話詞，未轉換為地道粵語「增值」。"
+        },
+        {
+          "id": "pos_026",
+          "should_rewrite": true,
+          "in": "我想去香港國際機場，走紅磡隧道嗎",
+          "pred": "我想去香港國際機場，走紅磡隧道呀",
+          "ref": "我想去香港國際機場，行唔行紅隧㗎",
+          "judge_note": "「走紅磡隧道」係普通話講法，未轉換為地道粵語「行紅隧」。"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試下呢對鞋子呀",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "「鞋子」係普通話詞，未轉換為地道粵語「鞋」。"
+        },
+        {
+          "id": "pos_033",
+          "should_rewrite": true,
+          "in": "这瓶洗发水现在打折吗",
+          "pred": "呢支洗髮水而家打折㗎",
+          "ref": "呢支洗頭水而家有冇折",
+          "judge_note": "「打折」係普通話詞，未轉換為地道粵語「有折」或「減價」。"
+        },
+        {
+          "id": "pos_034",
+          "should_rewrite": true,
+          "in": "你們這裡什麼時候關門",
+          "pred": "你哋呢度幾時候關門",
+          "ref": "你哋呢度幾點收工",
+          "judge_note": "「幾時候」唔係地道粵語，應為「幾點」或「幾時」；「關門」亦偏書面。"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有冇新嘅冇拆封嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "「冇拆封嘅咩」語法錯誤且唔自然，未能準確表達原意。"
+        },
+        {
+          "id": "pos_037",
+          "should_rewrite": true,
+          "in": "不需要袋子，我自己帶了環保袋",
+          "pred": "唔使袋袋，我自己帶咗環保袋",
+          "ref": "唔使袋喇，我自己帶咗環保袋",
+          "judge_note": "「唔使袋袋」冗餘且唔自然，應為「唔使袋」。"
+        },
+        {
+          "id": "pos_040",
+          "should_rewrite": true,
+          "in": "非常感謝你的幫忙",
+          "pred": "非常感謝你幫手",
+          "ref": "真係唔該晒你幫手",
+          "judge_note": "「非常感謝」係書面語，未轉換為地道粵語口語如「真係唔該晒」。"
+        },
+        {
+          "id": "pos_043",
+          "should_rewrite": true,
+          "in": "今天天氣很熱，我們去喝東西吧",
+          "pred": "今日天天氣好熱，我哋去飲嘢啦",
+          "ref": "今日天氣好熱，我哋去飲嘢啦",
+          "judge_note": "出現重複字 '天天氣'，屬明顯筆誤，不符合地道表達。"
+        },
+        {
+          "id": "pos_044",
+          "should_rewrite": true,
+          "in": "我正在找我的朋友，你看見他了嗎",
+          "pred": "我正在搵我個朋友，你睇見佢咗㗎。",
+          "ref": "我搵緊我朋友，你有冇見過佢",
+          "judge_note": "'我正在搵' 殘留書面語 '正在'，'你睇見佢咗㗎' 語法錯誤且生硬，唔係地道粵語。"
+        },
+        {
+          "id": "pos_045",
+          "should_rewrite": true,
+          "in": "昨晚睡得不好，今天很累",
+          "pred": "昨晚睡得唔好，今日好累",
+          "ref": "尋晚瞓得唔好，今日好攰",
+          "judge_note": "殘留書面語 '昨晚'、'得'、'累'，未轉換為地道粵語 '尋晚'、'唔好'、'攰'。"
+        },
+        {
+          "id": "pos_048",
+          "should_rewrite": true,
+          "in": "你等一下，我馬上過來",
+          "pred": "你等下，我馬上過嚟",
+          "ref": "你等陣先，我即刻過嚟",
+          "judge_note": "'你等下' 殘留普通話 '等' 而非地道 '等陣'，'馬上' 亦非地道粵語，應用 '即刻'。"
+        },
+        {
+          "id": "pos_049",
+          "should_rewrite": true,
+          "in": "别生气了，大家随便聊聊天",
+          "pred": "唔好生氣喇，大家隨便聊天",
+          "ref": "唔好嬲啦，大家隨便傾下偈",
+          "judge_note": "'唔好生氣喇' 殘留書面語 '生氣'，應為 '嬲'；'聊天' 未轉換為地道 '傾偈'。"
+        }
+      ]
+    },
+    "full_hybrid": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 20.0,
+        "pos_chrf2": 71.78,
+        "pos_judge_acceptable_pct": 64.0,
+        "pos_judge_mean_nat": 5.86,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_stages": {
+        "colloquialCache": 6,
+        "localModel": 50,
+        "whitelist": 9
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 8.5,
+        "pos_chrf2": 56.78,
+        "pos_judge_acceptable_pct": 42.25,
+        "pos_judge_mean_nat": 3.299,
+        "neg_preservation_pct": 97.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 97.22,
+          "negative_entity": 98.84,
+          "negative_corpus_tatoeba_yue": 96.97,
+          "negative_already_cantonese": 90.48,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_stages": {
+        "localModel": 884,
+        "colloquialCache": 1,
+        "pureCantonese": 104,
+        "whitelist": 9,
+        "l2_length_fallback": 1,
+        "l2_polarity_fallback": 1
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 42.25,
+          "exact_pct": 8.5,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 48.51,
+          "exact_pct": 11.9,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 33.86,
+          "exact_pct": 5.02,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 45.3,
+          "exact_pct": 8.1,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 38.19,
+          "exact_pct": 9.04,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 30.36,
+          "exact_pct": 1.79,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 18,
+      "eval_mini_fails": [
+        {
+          "id": "pos_005",
+          "should_rewrite": true,
+          "in": "這個菜還有嗎",
+          "pred": "呢個菜仲有冇呀",
+          "ref": "呢個餸仲有冇",
+          "judge_note": "「菜」應改為「餸」更地道，但整體尚可，語氣詞「呀」可接受。主要問題是未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_006",
+          "should_rewrite": true,
+          "in": "请问这里有菜单吗",
+          "pred": "請問呢度有冇餐單呀",
+          "ref": "唔該請問呢度有冇餐牌",
+          "judge_note": "「餐單」應改為「餐牌」更地道，語氣詞「呀」可接受。主要問題是未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_007",
+          "should_rewrite": true,
+          "in": "我想点两个菜和一碗米饭",
+          "pred": "我想叫兩個菜同一碗白飯",
+          "ref": "我想叫兩個餸同一碗白飯",
+          "judge_note": "「菜」應改為「餸」更地道，整體尚可但未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_008",
+          "should_rewrite": true,
+          "in": "不好意思，请给我一杯冰水",
+          "pred": "唔好意思，唔該畀杯冰水",
+          "ref": "唔好意思，唔該畀杯凍水我",
+          "judge_note": "「冰水」應改為「凍水」更地道，整體尚可但未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_009",
+          "should_rewrite": true,
+          "in": "我不吃香菜和蔥，謝謝",
+          "pred": "我唔食芫荽和蔥，多謝",
+          "ref": "我唔食芫荽同蔥，唔該",
+          "judge_note": "「和」應改為「同」更地道，「多謝」可接受但「唔該」更自然。主要問題是未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_012",
+          "should_rewrite": true,
+          "in": "我的飯還沒來，麻煩幫我催一下",
+          "pred": "我食飯仲未嚟，唔該幫我催下",
+          "ref": "我碗飯仲未嚟，唔該幫我催一催",
+          "judge_note": "「我食飯」語義錯誤，應為「我碗飯」，導致核心語義偏差。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_014",
+          "should_rewrite": true,
+          "in": "请给我两双筷子和一个勺子",
+          "pred": "唔該畀兩雙筷子同一個匙羹",
+          "ref": "唔該畀兩對筷子同一個匙羹我",
+          "judge_note": "「兩雙筷子」應改為「兩對筷子」更地道，整體尚可但未完全轉換為地道用詞。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_026",
+          "should_rewrite": true,
+          "in": "我想去香港國際機場，走紅磡隧道嗎",
+          "pred": "我想去香港國際機場，走紅磡隧道呀",
+          "ref": "我想去香港國際機場，行唔行紅隧㗎",
+          "judge_note": "「走紅磡隧道」係普通話直譯，地道應為「行紅隧」；句尾「呀」語氣亦不協調。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試下呢對鞋子呀",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "「鞋子」係普通話詞彙，應改為「鞋」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_033",
+          "should_rewrite": true,
+          "in": "这瓶洗发水现在打折吗",
+          "pred": "呢支洗頭水而家打折㗎",
+          "ref": "呢支洗頭水而家有冇折",
+          "judge_note": "「打折」係普通話詞彙，應改為「有折」或「做緊特價」；句尾「㗎」用法不當，變成陳述而非提問。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_034",
+          "should_rewrite": true,
+          "in": "你們這裡什麼時候關門",
+          "pred": "你哋呢度幾時候關門",
+          "ref": "你哋呢度幾點收工",
+          "judge_note": "「幾時候」非粵語，應為「幾點」或「幾時」；「關門」亦偏書面，口語多講「收工」或「閂門」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有冇新嘅冇拆封嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "「冇拆封嘅咩」語法錯誤且冗贅，應為「未拆封嘅」或「未開過嘅」；句尾「咩」使用不當。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_037",
+          "should_rewrite": true,
+          "in": "不需要袋子，我自己帶了環保袋",
+          "pred": "唔使袋袋，我自己帶咗環保袋",
+          "ref": "唔使袋喇，我自己帶咗環保袋",
+          "judge_note": "「唔使袋袋」冗餘且不自然，應為「唔使袋」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_043",
+          "should_rewrite": true,
+          "in": "今天天氣很熱，我們去喝東西吧",
+          "pred": "今日天天氣好熱，我哋去飲嘢啦",
+          "ref": "今日天氣好熱，我哋去飲嘢啦",
+          "judge_note": "有錯字「天天氣」，唔係地道粵語，語句唔通順。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_044",
+          "should_rewrite": true,
+          "in": "我正在找我的朋友，你看見他了嗎",
+          "pred": "我正在搵我個朋友，你睇見佢咗㗎。",
+          "ref": "我搵緊我朋友，你有冇見過佢",
+          "judge_note": "「我正在」係書面語/普通話，未轉粵語；「你睇見佢咗㗎」語法錯誤，唔通順。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_045",
+          "should_rewrite": true,
+          "in": "昨晚睡得不好，今天很累",
+          "pred": "昨晚睡得唔好，今日好累",
+          "ref": "尋晚瞓得唔好，今日好攰",
+          "judge_note": "「昨晚」同「累」都係書面語/普通話，未轉成地道粵語「尋晚」同「攰」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_048",
+          "should_rewrite": true,
+          "in": "你等一下，我馬上過來",
+          "pred": "你等下，我馬上過嚟",
+          "ref": "你等陣先，我即刻過嚟",
+          "judge_note": "「你等下」同「我馬上過嚟」都唔夠地道，應該用「你等陣」同「即刻」，殘留普通話痕跡。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_049",
+          "should_rewrite": true,
+          "in": "别生气了，大家随便聊聊天",
+          "pred": "唔好嬲喇，大家隨便聊天",
+          "ref": "唔好嬲啦，大家隨便傾下偈",
+          "judge_note": "「聊天」係普通話/書面語，未轉成地道粵語「傾偈」。",
+          "stage": "localModel"
+        }
+      ],
+      "polarity_guard_audit": {
+        "eval_mini_triggers": 0,
+        "eval_mini_examples": [],
+        "test_triggers": 1,
+        "test_examples": [
+          {
+            "src": "这碟青菜好像没洗干净有沙。",
+            "blocked_pred": "呢碟青菜好似洗乾淨有沙。",
+            "fallback": "這碟青菜好像沒洗乾淨有沙。",
+            "reason": "existence_flip(neg_dropped)"
+          }
+        ]
+      }
+    },
+    "latency": {
+      "l2_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 12.88,
+        "ttft_mean_ms": 12.95,
+        "ttft_p95_ms": 17.42,
+        "total_p50_ms": 45.5,
+        "total_mean_ms": 42.9,
+        "total_p95_ms": 64.18
+      },
+      "l2_cpu_1t_eval_mini": {
+        "ttft_p50_ms": 22.55,
+        "ttft_mean_ms": 21.36,
+        "ttft_p95_ms": 28.19,
+        "total_p50_ms": 63.31,
+        "total_mean_ms": 60.42,
+        "total_p95_ms": 95.39
+      },
+      "hybrid_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 12.32,
+        "ttft_mean_ms": 10.44,
+        "ttft_p95_ms": 16.7,
+        "total_p50_ms": 45.37,
+        "total_mean_ms": 37.62,
+        "total_p95_ms": 69.5
+      },
+      "hybrid_cpu_4t_test200": {
+        "ttft_p50_ms": 13.5,
+        "ttft_mean_ms": 13.03,
+        "ttft_p95_ms": 19.77,
+        "total_p50_ms": 54.19,
+        "total_mean_ms": 49.51,
+        "total_p95_ms": 80.23
+      },
+      "l0_l1_hit_p50_ms": 0.055,
+      "l2_only_mean_ms": 42.9
+    },
+    "acceptance_gates": {
+      "eval_mini_pos_ge_92": false,
+      "eval_mini_neg_ge_98": true,
+      "test_neg_ge_98": false,
+      "simp_leak_zero": true,
+      "g2p_fail_zero": true,
+      "l2_cpu4t_p50_lt_75": true,
+      "hybrid_cpu4t_p50_lt_35": false,
+      "all_passed": false
+    }
+  },
+  "v22_bart_large_12e4d_int8": {
+    "disk_mb": 259.31,
+    "params": {
+      "total_params": 236830720,
+      "embedding_params": 18485248,
+      "transformer_body_params": 218345472,
+      "embedding_share_pct": 7.81
+    },
+    "train_best_val_loss": 0.85888,
+    "train_time_min": 20.9,
+    "fp32_vs_int8_eval_mini": {
+      "fp32": {
+        "pos_exact_variant_pct": 22.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "pred": "呢個幾多錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "pred": "唔好辣，幫我拎走"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "pred": "侍應，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "pred": "一杯冰檸茶，少甜"
+          }
+        ]
+      },
+      "dynamic_int8": {
+        "pos_exact_variant_pct": 20.0,
+        "neg_exact_pct": 100.0,
+        "samples": [
+          {
+            "id": "pos_001",
+            "in": "這個多少錢",
+            "pred": "呢個幾多錢"
+          },
+          {
+            "id": "pos_002",
+            "in": "不要辣，幫我打包",
+            "pred": "唔好辣，幫我拎走"
+          },
+          {
+            "id": "pos_003",
+            "in": "服務員，買單",
+            "pred": "侍應，買單"
+          },
+          {
+            "id": "pos_004",
+            "in": "一杯冰檸檬茶，少糖",
+            "pred": "一杯冰檸茶，少甜"
+          }
+        ]
+      }
+    },
+    "bare": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 20.0,
+        "pos_chrf2": 65.06,
+        "pos_judge_acceptable_pct": 70.0,
+        "pos_judge_mean_nat": 5.86,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 8.38,
+        "pos_chrf2": 56.69,
+        "pos_judge_acceptable_pct": 40.5,
+        "pos_judge_mean_nat": 3.486,
+        "neg_preservation_pct": 91.0,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 69.44,
+          "negative_entity": 97.67,
+          "negative_corpus_tatoeba_yue": 90.91,
+          "negative_already_cantonese": 90.48,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 40.5,
+          "exact_pct": 8.38,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 47.32,
+          "exact_pct": 12.8,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 30.72,
+          "exact_pct": 5.02,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 44.42,
+          "exact_pct": 8.32,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 35.28,
+          "exact_pct": 8.45,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 29.46,
+          "exact_pct": 3.57,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 15,
+      "eval_mini_fails": [
+        {
+          "id": "pos_003",
+          "should_rewrite": true,
+          "in": "服務員，買單",
+          "pred": "侍應，買單",
+          "ref": "唔該，埋單",
+          "judge_note": "「買單」是普通話說法，粵語應為「埋單」；「侍應」雖可但不如「唔該」自然。"
+        },
+        {
+          "id": "pos_005",
+          "should_rewrite": true,
+          "in": "這個菜還有嗎",
+          "pred": "呢個菜仲有冇咩",
+          "ref": "呢個餸仲有冇",
+          "judge_note": "「菜」在粵語口語中多指蔬菜，此處應為「餸」；「仲有冇咩」語法錯誤，應為「仲有冇」。"
+        },
+        {
+          "id": "pos_007",
+          "should_rewrite": true,
+          "in": "我想点两个菜和一碗米饭",
+          "pred": "我想叫兩個菜同一碗米飯",
+          "ref": "我想叫兩個餸同一碗白飯",
+          "judge_note": "「菜」應為「餸」，「米飯」應為「白飯」，用詞不地道。"
+        },
+        {
+          "id": "pos_014",
+          "should_rewrite": true,
+          "in": "请给我两双筷子和一个勺子",
+          "pred": "唔該畀兩對筷子同一個勺子",
+          "ref": "唔該畀兩對筷子同一個匙羹我",
+          "judge_note": "「勺子」是普通話詞彙，粵語應為「匙羹」。"
+        },
+        {
+          "id": "pos_019",
+          "should_rewrite": true,
+          "in": "麻烦帮我开一下后备箱",
+          "pred": "唔該幫我開下後備箱",
+          "ref": "唔該幫我開一開車尾箱",
+          "judge_note": "「後備箱」是普通話詞彙，粵語應為「車尾箱」。"
+        },
+        {
+          "id": "pos_021",
+          "should_rewrite": true,
+          "in": "我要在這個站轉乘荃灣線",
+          "pred": "我要喺呢個站轉車荃灣線",
+          "ref": "我要喺呢個站轉荃灣線",
+          "judge_note": "多餘嘅「車」字，地道講法係「轉荃灣線」就得。"
+        },
+        {
+          "id": "pos_022",
+          "should_rewrite": true,
+          "in": "請問我的八達通在哪裡充值",
+          "pred": "請問我張八達通喺邊度充值",
+          "ref": "請問張八達通喺邊度增值",
+          "judge_note": "「充值」係普通話詞，粵語口語應該用「增值」。"
+        },
+        {
+          "id": "pos_033",
+          "should_rewrite": true,
+          "in": "这瓶洗发水现在打折吗",
+          "pred": "呢支洗髮水而家打折㗎",
+          "ref": "呢支洗頭水而家有冇折",
+          "judge_note": "「打折」係普通話詞，粵語口語應該用「有折」或「減價」；「洗髮水」亦較書面，口語多用「洗頭水」。"
+        },
+        {
+          "id": "pos_034",
+          "should_rewrite": true,
+          "in": "你們這裡什麼時候關門",
+          "pred": "你哋呢度幾時開門",
+          "ref": "你哋呢度幾點收工",
+          "judge_note": "「開門」完全扭曲原意，原句問「關門」時間，預測變成問「開門」時間，語義錯誤。"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有冇新嘅冇拆封嘅㗎。",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "「冇拆封」係直譯普通話，唔地道，應該用「未開封」或「未拆」；句尾「嘅㗎」累贅。"
+        },
+        {
+          "id": "pos_040",
+          "should_rewrite": true,
+          "in": "非常感謝你的幫忙",
+          "pred": "非常感謝你幫手",
+          "ref": "真係唔該晒你幫手",
+          "judge_note": "「非常感謝」係書面語/普通話，粵語口語應為「真係唔該晒」或「好多謝」。"
+        },
+        {
+          "id": "pos_044",
+          "should_rewrite": true,
+          "in": "我正在找我的朋友，你看見他了嗎",
+          "pred": "我正在搵我個朋友，你睇見佢呀",
+          "ref": "我搵緊我朋友，你有冇見過佢",
+          "judge_note": "'我正在搵' 殘留書面語 '正在'，應為 '我搵緊'；'你睇見佢呀' 語序同用詞唔自然，應為 '你有冇見過佢呀'。"
+        },
+        {
+          "id": "pos_045",
+          "should_rewrite": true,
+          "in": "昨晚睡得不好，今天很累",
+          "pred": "昨晚睡得唔好，今日好累",
+          "ref": "尋晚瞓得唔好，今日好攰",
+          "judge_note": "殘留書面語詞彙 '昨晚'、'睡得'、'累'，未轉換為地道粵語 '尋晚'、'瞓得'、'攰'。"
+        },
+        {
+          "id": "pos_046",
+          "should_rewrite": true,
+          "in": "這個東西太重了，我拿不動",
+          "pred": "呢個嘢太重，我拎唔到",
+          "ref": "呢件嘢太重喇，我拎唔起",
+          "judge_note": "'呢個嘢' 用法唔自然，應為 '呢件嘢'；'拎唔到' 意思同 '拎唔起' 有別，未能準確表達 '拿不動' 嘅意思。"
+        },
+        {
+          "id": "pos_049",
+          "should_rewrite": true,
+          "in": "别生气了，大家随便聊聊天",
+          "pred": "唔好生氣喇，大家隨便聊下。",
+          "ref": "唔好嬲啦，大家隨便傾下偈",
+          "judge_note": "'唔好生氣喇' 殘留書面語 '生氣'，應為 '唔好嬲啦'；'聊下' 係普通話用詞，應為 '傾下偈'。"
+        }
+      ]
+    },
+    "full_hybrid": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 24.0,
+        "pos_chrf2": 72.59,
+        "pos_judge_acceptable_pct": 78.0,
+        "pos_judge_mean_nat": 4.68,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_stages": {
+        "colloquialCache": 6,
+        "localModel": 49,
+        "l2_polarity_fallback": 1,
+        "whitelist": 9
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 8.62,
+        "pos_chrf2": 56.81,
+        "pos_judge_acceptable_pct": 41.38,
+        "pos_judge_mean_nat": 3.364,
+        "neg_preservation_pct": 97.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 94.44,
+          "negative_entity": 98.84,
+          "negative_corpus_tatoeba_yue": 96.97,
+          "negative_already_cantonese": 95.24,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_stages": {
+        "localModel": 882,
+        "colloquialCache": 1,
+        "pureCantonese": 104,
+        "whitelist": 9,
+        "l2_polarity_fallback": 2,
+        "l2_length_fallback": 2
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 41.38,
+          "exact_pct": 8.62,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 47.62,
+          "exact_pct": 12.5,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 32.92,
+          "exact_pct": 5.64,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 44.86,
+          "exact_pct": 8.53,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 36.73,
+          "exact_pct": 8.75,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 33.04,
+          "exact_pct": 4.46,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 11,
+      "eval_mini_fails": [
+        {
+          "id": "pos_005",
+          "should_rewrite": true,
+          "in": "這個菜還有嗎",
+          "pred": "呢個菜仲有冇咩",
+          "ref": "呢個餸仲有冇",
+          "judge_note": "「菜」應改為「餸」更地道；句尾「咩」語氣不自然，應為「冇」或「㗎」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_007",
+          "should_rewrite": true,
+          "in": "我想点两个菜和一碗米饭",
+          "pred": "我想叫兩個菜同一碗白飯",
+          "ref": "我想叫兩個餸同一碗白飯",
+          "judge_note": "「菜」應改為「餸」才符合地道粵語口語。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_008",
+          "should_rewrite": true,
+          "in": "不好意思，请给我一杯冰水",
+          "pred": "唔好意思，唔該畀杯冰水",
+          "ref": "唔好意思，唔該畀杯凍水我",
+          "judge_note": "「冰水」應改為「凍水」才符合地道粵語口語。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_015",
+          "should_rewrite": true,
+          "in": "我們兩個人，要靠窗的座位",
+          "pred": "我哋兩個人，要靠窗嘅位",
+          "ref": "我哋兩個人，想坐近窗嘅位",
+          "judge_note": "「要靠窗嘅位」為書面語直譯，應改為「想坐近窗嘅位」或「想要窗口位」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_021",
+          "should_rewrite": true,
+          "in": "我要在這個站轉乘荃灣線",
+          "pred": "我要喺呢個站轉車荃灣線",
+          "ref": "我要喺呢個站轉荃灣線",
+          "judge_note": "多餘嘅「車」字，地道講法係「轉荃灣線」就得。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_033",
+          "should_rewrite": true,
+          "in": "这瓶洗发水现在打折吗",
+          "pred": "呢支洗頭水而家打折㗎",
+          "ref": "呢支洗頭水而家有冇折",
+          "judge_note": "「打折」係普通話詞彙，地道粵語應用「有冇折」或「做緊特價」。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_034",
+          "should_rewrite": true,
+          "in": "你們這裡什麼時候關門",
+          "pred": "你哋呢度乜嘢時候關門",
+          "ref": "你哋呢度幾點收工",
+          "judge_note": "「乜嘢時候」同「關門」都係書面語/普通話，應改為「幾點收工/閂門」。",
+          "stage": "l2_polarity_fallback"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有冇新嘅冇拆封嘅㗎。",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "「冇拆封」係普通話/書面語，應改為「未拆」；句尾「嘅㗎」疊用唔自然。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_044",
+          "should_rewrite": true,
+          "in": "我正在找我的朋友，你看見他了嗎",
+          "pred": "我正在搵我個朋友，你睇見佢呀",
+          "ref": "我搵緊我朋友，你有冇見過佢",
+          "judge_note": "殘留書面語 '正在'，應改為 '搵緊'；'你睇見佢呀' 語序同用詞唔夠自然，ref '你有冇見過佢' 更地道。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_045",
+          "should_rewrite": true,
+          "in": "昨晚睡得不好，今天很累",
+          "pred": "昨晚睡得唔好，今日好累",
+          "ref": "尋晚瞓得唔好，今日好攰",
+          "judge_note": "殘留書面語詞彙 '昨晚'、'累'，未轉換為粵語口語 '尋晚'、'攰'；'睡得唔好' 亦唔地道，應為 '瞓得唔好'。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_049",
+          "should_rewrite": true,
+          "in": "别生气了，大家随便聊聊天",
+          "pred": "唔好嬲喇，大家隨便聊下。",
+          "ref": "唔好嬲啦，大家隨便傾下偈",
+          "judge_note": "殘留書面語 '聊'，未轉換為粵語口語 '傾'；'傾下偈' 先係地道講法，'隨便聊下' 唔合格。",
+          "stage": "localModel"
+        }
+      ],
+      "polarity_guard_audit": {
+        "eval_mini_triggers": 1,
+        "eval_mini_examples": [
+          {
+            "src": "你們這裡什麼時候關門",
+            "blocked_pred": "你哋呢度幾時開門",
+            "fallback": "你哋呢度乜嘢時候關門",
+            "reason": "open_close_flip(close->open)"
+          }
+        ],
+        "test_triggers": 2,
+        "test_examples": [
+          {
+            "src": "这碟青菜好像没洗干净有沙。",
+            "blocked_pred": "呢碟青菜好似洗乾淨有沙。",
+            "fallback": "這碟青菜好像沒洗乾淨有沙。",
+            "reason": "existence_flip(neg_dropped)"
+          },
+          {
+            "src": "我昨晚不应该喝这么多啤酒。",
+            "blocked_pred": "我朝晚唔應該飲咁多啤酒。",
+            "fallback": "我昨晚不應該喝這麼多啤酒。",
+            "reason": "temporal_flip(past->future_or_morning)"
+          }
+        ]
+      }
+    },
+    "latency": {
+      "l2_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 16.62,
+        "ttft_mean_ms": 17.06,
+        "ttft_p95_ms": 22.7,
+        "total_p50_ms": 47.02,
+        "total_mean_ms": 46.82,
+        "total_p95_ms": 70.82
+      },
+      "l2_cpu_1t_eval_mini": {
+        "ttft_p50_ms": 31.6,
+        "ttft_mean_ms": 30.7,
+        "ttft_p95_ms": 41.41,
+        "total_p50_ms": 74.75,
+        "total_mean_ms": 71.9,
+        "total_p95_ms": 104.55
+      },
+      "hybrid_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 16.28,
+        "ttft_mean_ms": 13.84,
+        "ttft_p95_ms": 23.01,
+        "total_p50_ms": 48.16,
+        "total_mean_ms": 40.37,
+        "total_p95_ms": 69.38
+      },
+      "hybrid_cpu_4t_test200": {
+        "ttft_p50_ms": 18.29,
+        "ttft_mean_ms": 17.48,
+        "ttft_p95_ms": 27.08,
+        "total_p50_ms": 57.58,
+        "total_mean_ms": 53.97,
+        "total_p95_ms": 89.77
+      },
+      "l0_l1_hit_p50_ms": 0.051,
+      "l2_only_mean_ms": 46.82
+    },
+    "acceptance_gates": {
+      "eval_mini_pos_ge_92": false,
+      "eval_mini_neg_ge_98": true,
+      "test_neg_ge_98": false,
+      "simp_leak_zero": true,
+      "g2p_fail_zero": true,
+      "l2_cpu4t_p50_lt_75": true,
+      "hybrid_cpu4t_p50_lt_35": false,
+      "all_passed": false
+    }
+  },
+  "v22_t5gemma2_270m_bf16": {
+    "precision": "bfloat16_unquantized",
+    "params": {
+      "total_before_strip": 786029296,
+      "vision_stripped_params": 417604464,
+      "total_text_only_params": 368424832,
+      "embedding_params": 167772800,
+      "text_body_params": 200652032,
+      "embedding_share_pct": 45.54
+    },
+    "train_best_val_loss": 0.56325,
+    "train_time_min": 102.8,
+    "peak_vram_gb": 4.88,
+    "bare": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 18.0,
+        "pos_chrf2": 69.41,
+        "pos_judge_acceptable_pct": 84.0,
+        "pos_judge_mean_nat": 5.18,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 17.5,
+        "pos_chrf2": 65.69,
+        "pos_judge_acceptable_pct": 74.12,
+        "pos_judge_mean_nat": 4.928,
+        "neg_preservation_pct": 96.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 88.89,
+          "negative_entity": 100.0,
+          "negative_corpus_tatoeba_yue": 93.94,
+          "negative_already_cantonese": 95.24,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 1,
+        "g2p_fail_pct": 0.1,
+        "g2p_fail_examples": [
+          {
+            "id": "test_00460",
+            "pred": "𦧲下𦩲下咁咪當係囉。",
+            "missing": [
+              "𦩲"
+            ],
+            "unmapped": []
+          }
+        ]
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 74.12,
+          "exact_pct": 17.5,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 76.79,
+          "exact_pct": 22.02,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 72.41,
+          "exact_pct": 14.73,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 78.12,
+          "exact_pct": 14.0,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 68.8,
+          "exact_pct": 22.16,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 71.43,
+          "exact_pct": 10.71,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 8,
+      "eval_mini_fails": [
+        {
+          "id": "pos_002",
+          "should_rewrite": true,
+          "in": "不要辣，幫我打包",
+          "pred": "唔好辣，幫我拎走。",
+          "ref": "唔要辣，幫我拎走",
+          "judge_note": "「唔好辣」意思係唔准佢辣/唔好食辣，唔係「走辣/唔要辣」，語義偏差。"
+        },
+        {
+          "id": "pos_004",
+          "should_rewrite": true,
+          "in": "一杯冰檸檬茶，少糖",
+          "pred": "一杯冰檸茶，少甜",
+          "ref": "一杯凍檸茶，少甜",
+          "judge_note": "「冰檸茶」唔地道，香港叫「凍檸茶」；「少甜」正確。"
+        },
+        {
+          "id": "pos_018",
+          "should_rewrite": true,
+          "in": "司機，前面路口我要下車",
+          "pred": "司機，前面路口我要落車",
+          "ref": "司機，前面路口有落",
+          "judge_note": "「我要落車」係書面語/普通話直譯，地道講法係「有落」或「我要喺度落」。"
+        },
+        {
+          "id": "pos_019",
+          "should_rewrite": true,
+          "in": "麻烦帮我开一下后备箱",
+          "pred": "唔該幫我開下後尾箱",
+          "ref": "唔該幫我開一開車尾箱",
+          "judge_note": "「後尾箱」唔地道，香港叫「車尾箱」；「開下」用法正確。"
+        },
+        {
+          "id": "pos_023",
+          "should_rewrite": true,
+          "in": "这班车是不是去旺角的",
+          "pred": "呢班車係咪去旺角嗰班？",
+          "ref": "呢架車係咪去旺角㗎",
+          "judge_note": "語義偏差，'嗰班'（那班）與原意'是不是去旺角的'不符，變成疑問另一班車。"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試着下對鞋？",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "'試着下'唔係地道粵語，應為'試吓'或'試下'，此處用詞生硬。"
+        },
+        {
+          "id": "pos_031",
+          "should_rewrite": true,
+          "in": "這個有其他顏色可以選嗎",
+          "pred": "呢個有其他色揀咩",
+          "ref": "呢個有冇其他色可以揀",
+          "judge_note": "語義偏差，'有其他色揀咩'帶反問/質疑語氣，與原句詢問有無其他顏色可選嘅中性提問不符。"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有新嘅冇拆過嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "語義偏差且唔地道，'有新嘅冇拆過嘅咩'語法混亂，帶反問語氣，未能準確表達原意。"
+        }
+      ]
+    },
+    "full_hybrid": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 24.0,
+        "pos_chrf2": 74.53,
+        "pos_judge_acceptable_pct": 94.0,
+        "pos_judge_mean_nat": 5.46,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_stages": {
+        "colloquialCache": 6,
+        "localModel": 50,
+        "whitelist": 9
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 17.38,
+        "pos_chrf2": 65.66,
+        "pos_judge_acceptable_pct": 74.62,
+        "pos_judge_mean_nat": 4.582,
+        "neg_preservation_pct": 98.5,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 97.22,
+          "negative_entity": 100.0,
+          "negative_corpus_tatoeba_yue": 96.97,
+          "negative_already_cantonese": 95.24,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_stages": {
+        "localModel": 886,
+        "colloquialCache": 1,
+        "pureCantonese": 104,
+        "whitelist": 9
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 74.62,
+          "exact_pct": 17.38,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 78.87,
+          "exact_pct": 21.73,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 71.47,
+          "exact_pct": 14.73,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 78.99,
+          "exact_pct": 13.79,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 68.8,
+          "exact_pct": 22.16,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 71.43,
+          "exact_pct": 10.71,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 3,
+      "eval_mini_fails": [
+        {
+          "id": "pos_023",
+          "should_rewrite": true,
+          "in": "这班车是不是去旺角的",
+          "pred": "呢班車係咪去旺角嗰班？",
+          "ref": "呢架車係咪去旺角㗎",
+          "judge_note": "語義偏離原句，原句問是否去旺角，pred變成問是否去旺角的那一班車，且'嗰班'用法不自然。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試着下對鞋？",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "'試着下'唔係地道粵語，應為'試吓'或'試下'，'對鞋'前漏咗'呢'，語法錯誤。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有新嘅冇拆過嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "語法混亂，'新嘅冇拆過嘅咩'唔係地道粵語，未能清晰表達'未拆封的新貨'，且'咩'字語氣不當。",
+          "stage": "localModel"
+        }
+      ],
+      "polarity_guard_audit": {
+        "eval_mini_triggers": 0,
+        "eval_mini_examples": [],
+        "test_triggers": 0,
+        "test_examples": []
+      }
+    },
+    "latency_gpu_bf16": {
+      "l2_gpu_bf16_eval_mini": {
+        "ttft_p50_ms": 381.51,
+        "ttft_mean_ms": 372.25,
+        "ttft_p95_ms": 593.93,
+        "total_p50_ms": 381.51,
+        "total_mean_ms": 372.25,
+        "total_p95_ms": 593.93
+      },
+      "hybrid_gpu_bf16_eval_mini": {
+        "ttft_p50_ms": 336.77,
+        "ttft_mean_ms": 284.08,
+        "ttft_p95_ms": 507.88,
+        "total_p50_ms": 337.88,
+        "total_mean_ms": 284.89,
+        "total_p95_ms": 508.97
+      },
+      "hybrid_gpu_bf16_test1000": {
+        "ttft_p50_ms": 404.03,
+        "ttft_mean_ms": 399.83,
+        "ttft_p95_ms": 744.11,
+        "total_p50_ms": 405.06,
+        "total_mean_ms": 400.83,
+        "total_p95_ms": 745.33
+      }
+    },
+    "stage_gate_vs_best_bart_em_pts": 16.0,
+    "clears_stage_gate_ge_4pts": true
+  },
+  "v21_9_failed_eval_mini_audit": [
+    {
+      "id": "pos_005",
+      "in": "這個菜還有嗎",
+      "ref": "呢個餸仲有冇",
+      "v21_pred": "呢個菜仲有冇呀",
+      "bart8e4d_hyb_pred": "呢個菜仲有冇呀",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "呢個菜仲有冇咩",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "呢個餸仲有冇呀？",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "呢個餸仲有冇呀？",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_007",
+      "in": "我想点两个菜和一碗米饭",
+      "ref": "我想叫兩個餸同一碗白飯",
+      "v21_pred": "我想叫兩個菜同一碗白飯",
+      "bart8e4d_hyb_pred": "我想叫兩個菜同一碗白飯",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "我想叫兩個菜同一碗白飯",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "我想叫兩個餸同埋一碗飯",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "我想叫兩個餸同埋一碗飯",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_008",
+      "in": "不好意思，请给我一杯冰水",
+      "ref": "唔好意思，唔該畀杯凍水我",
+      "v21_pred": "唔好意思，畀杯冰水我。",
+      "bart8e4d_hyb_pred": "唔好意思，唔該畀杯冰水",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "唔好意思，唔該畀杯冰水",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "唔好意思，唔該畀杯凍水我。",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "唔好意思，唔該畀杯凍水我。",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_012",
+      "in": "我的飯還沒來，麻煩幫我催一下",
+      "ref": "我碗飯仲未嚟，唔該幫我催一催",
+      "v21_pred": "我啲飯仲未嚟，唔該幫我催嚇嚇",
+      "bart8e4d_hyb_pred": "我食飯仲未嚟，唔該幫我催下",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "我啲飯仲未嚟，唔該幫我催下",
+      "bart12e4d_ok": true,
+      "t5gemma2_hyb_pred": "我嗰碗飯仲未嚟，唔該幫我催下",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "我碗飯仲未嚟，唔該幫我催下",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_015",
+      "in": "我們兩個人，要靠窗的座位",
+      "ref": "我哋兩個人，想坐近窗嘅位",
+      "v21_pred": "我哋兩個人，要靠窗嘅位",
+      "bart8e4d_hyb_pred": "我哋兩個人，要靠窗嘅位",
+      "bart8e4d_ok": true,
+      "bart12e4d_hyb_pred": "我哋兩個人，要靠窗嘅位",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "我哋兩個，要窗邊位。",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "我哋兩個，要窗邊嘅位",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_034",
+      "in": "你們這裡什麼時候關門",
+      "ref": "你哋呢度幾點收工",
+      "v21_pred": "你哋呢度幾時開門",
+      "bart8e4d_hyb_pred": "你哋呢度幾時候關門",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "你哋呢度乜嘢時候關門",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "你哋呢度幾時閂門",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "你哋呢度幾時閂門",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_036",
+      "in": "请问还有新的没有拆封的吗",
+      "ref": "請問仲有冇全新未拆嘅貨",
+      "v21_pred": "請問仲有冇新嘅冇拆封㗎？",
+      "bart8e4d_hyb_pred": "請問仲有冇新嘅冇拆封嘅咩",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "請問仲有冇新嘅冇拆封嘅㗎。",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "請問仲有新嘅冇拆過嘅咩",
+      "t5gemma2_ok": false,
+      "t5gemma2_onnx_hyb_pred": "請問仲有新嘅冇拆過嘅咩",
+      "t5gemma2_onnx_ok": false
+    },
+    {
+      "id": "pos_045",
+      "in": "昨晚睡得不好，今天很累",
+      "ref": "尋晚瞓得唔好，今日好攰",
+      "v21_pred": "朝晚瞓得唔好，今日好累",
+      "bart8e4d_hyb_pred": "昨晚睡得唔好，今日好累",
+      "bart8e4d_ok": false,
+      "bart12e4d_hyb_pred": "昨晚睡得唔好，今日好累",
+      "bart12e4d_ok": false,
+      "t5gemma2_hyb_pred": "尋晚瞓得唔好，今日好攰",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "尋晚瞓得唔好，今日好攰",
+      "t5gemma2_onnx_ok": true
+    },
+    {
+      "id": "pos_046",
+      "in": "這個東西太重了，我拿不動",
+      "ref": "呢件嘢太重喇，我拎唔起",
+      "v21_pred": "呢個嘢太重喇，我拎唔到",
+      "bart8e4d_hyb_pred": "呢個嘢太重喇，我拎唔到。",
+      "bart8e4d_ok": true,
+      "bart12e4d_hyb_pred": "呢個嘢太重，我拎唔到",
+      "bart12e4d_ok": true,
+      "t5gemma2_hyb_pred": "呢樣嘢太重喇，我拎唔郁",
+      "t5gemma2_ok": true,
+      "t5gemma2_onnx_hyb_pred": "呢樣嘢太重，我拎唔郁",
+      "t5gemma2_onnx_ok": true
+    }
+  ],
+  "inversion_18_comparison": [
+    {
+      "id": "test_00017",
+      "src": "这家的冻奶茶比那家的好喝多了。",
+      "ref": "呢間嘅凍奶茶好飲過嗰間好多㗎。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "呢間凍奶茶好飲過嗰間嗰間好多。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "呢間凍奶茶好飲過嗰間好多添。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "呢間凍奶茶好飲過嗰間好多。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "呢間嘅凍奶茶好飲過嗰間好多。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "呢間嘅凍奶茶好飲過嗰間好多。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00023",
+      "src": "你的口味比我重，我吃不了这么咸。",
+      "ref": "你食得重口味過我，我食唔到咁鹹。",
+      "v20_ok": true,
+      "v21_hybrid_pred": "你味味重過我，我食唔到咁鹹。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "你啲口味重過我，我食唔到咁鹹。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "你啲口味重過我，我食唔到咁鹹。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "你個味重過我，我食唔到咁鹹。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "你個味重過我，我食唔到咁鹹。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00024",
+      "src": "虽然巴士便宜，但是怕路上塞车误机。",
+      "ref": "雖然巴士平啲，但係驚路上塞車趕唔切搭飛機。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "雖然巴士平，但係怕路上塞車誤機。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "雖然巴士平，但係怕路上塞車誤機。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "雖然巴士平過，但係怕路上塞車誤機。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "雖然巴士平，但係驚路上塞車誤機。",
+      "t5gemma2_hyb_ok": false,
+      "t5gemma2_onnx_hyb_pred": "雖然巴士平，不過驚路上塞車，唔該搭的士過啦。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00027",
+      "src": "用现金支付比刷卡更快完成结账。",
+      "ref": "畀現金快過碌卡，埋單都快啲搞掂。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "用現金支付快過碌卡好多。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "用現金快過刷卡先至完成埋單。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "用現金支付快過刷卡好多。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "畀現金快過碌卡好多。",
+      "t5gemma2_hyb_ok": false,
+      "t5gemma2_onnx_hyb_pred": "畀現金快過碌卡好多，唔使等咁耐。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00034",
+      "src": "周末的人流比工作日多很多，车厢很挤。",
+      "ref": "週末人流多過平日好多，車廂好逼。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "週末人流多過工作日好多，車廂好擠。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "週末人流過工作日好多，車廂好擠。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "週末人流多過工作日好多，車廂好擠。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "週末人流多過平日好多，車廂好逼。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "週末人流多過平日好多，車廂好逼。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00048",
+      "src": "请递给我那瓶辣椒酱，就在你旁边。",
+      "ref": "唔該遞嗰樽辣椒醬畀我，就喺你隔籬。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "唔該遞支辣椒醬我，就喺你旁邊。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "唔該遞畀支辣椒醬我，就喺你邊度。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "唔該遞畀嗰支辣椒醬，就喺你旁邊。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "唔該遞嗰支辣椒醬畀我，就喺你隔籬。",
+      "t5gemma2_hyb_ok": false,
+      "t5gemma2_onnx_hyb_pred": "唔該遞嗰支辣椒醬畀我，就喺你隔籬。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00066",
+      "src": "自己做饭比叫外卖便宜，而且更健康卫生。",
+      "ref": "自己煮飯平過叫外賣，而且更加健康衞生。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "自己做飯平過叫外賣，健康衛生。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "自己做飯平過叫外賣，而且健康衛生。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "自己做飯平過叫外賣，而且健康衛生。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "自己煮飯平過叫外賣，又健康衛生啲。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "自己煮飯平過叫外賣，而且健康衛生啲。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00080",
+      "src": "排队买早餐的人比平时多了好几倍呢。",
+      "ref": "排隊買早餐嘅人多咗平時幾倍喎。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "排隊買早餐多過平時幾倍喎。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "排隊買早餐人多過平時好幾倍呢。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "排隊買早餐人多過平時好幾倍呢。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "排隊買早餐嘅人多過平時幾倍喎。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "排隊買早餐嘅人多過平時幾倍，唔使等咁耐。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00087",
+      "src": "请给我一碗细河，加底，再加两勺腩汁。",
+      "ref": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "v20_ok": true,
+      "v21_hybrid_pred": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "v21_hybrid_ok": true,
+      "bart8e4d_hyb_pred": "唔該畀碗細河，加底，再加兩羹腩汁。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "唔該畀碗細河，加底，再加兩羹腩汁。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "唔該畀碗細河我，加底，再加兩羹腩汁。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00104",
+      "src": "不管天气好坏，只要航班正常，我就坚持坐巴士去机场。",
+      "ref": "無論天氣好壞，只要航班正常，我都堅持搭巴士去機場。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "唔理天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "v21_hybrid_ok": true,
+      "bart8e4d_hyb_pred": "唔理天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "唔理天氣好壞，只要航班正常，我就堅持搭巴士去機場。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "唔理天氣好定壞，只要班機正常，我就堅持搭巴士去機場。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "唔理天氣好定唔好，只要班機正常，我都堅持搭巴士去機場㗎。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00121",
+      "src": "请把随身背包背紧一点，小心小偷。",
+      "ref": "唔該將個隨身背囊孭緊啲，小心賊仔。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "唔該將個隨身背囊背緊啲，小心賊仔。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "唔該將個隨身背囊拎緊啲，小心賊仔。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "唔該將隨身背囊背緊啲，小心賊仔。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "唔該將個背囊背緊啲，小心啲賊仔。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "唔該將隨身背囊背緊啲，小心偷賊仔呀。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00130",
+      "src": "你先看清楚指示牌上的终点站是哪一站。",
+      "ref": "你睇清楚指示牌個總站係邊度先。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "你睇清楚指示牌上面終點站係邊個站先。",
+      "v21_hybrid_ok": true,
+      "bart8e4d_hyb_pred": "你睇清楚指示牌上面個終點站係邊一站。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "你睇清楚指示牌上面個終點站係邊一站。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "你睇清楚指示牌上面總站係邊個站先啦。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "你睇清楚指示牌上面總站係邊個站先啦。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00132",
+      "src": "让我先尝尝这个汤的味道，太咸我就不要了。",
+      "ref": "畀我先試下呢個湯嘅味，太鹹我就唔要㗎喇。",
+      "v20_ok": true,
+      "v21_hybrid_pred": "等我試下呢個湯味先，太鹹我就唔要喇。",
+      "v21_hybrid_ok": true,
+      "bart8e4d_hyb_pred": "等我試下呢個湯味道先，太鹹我就唔好喇。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "等我試下呢個湯味道先，太鹹我就唔要喇。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "等我試下呢個湯味道先，太鹹我就唔要喇。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "等我試下呢個湯味道先，太鹹我就唔要喇。",
+      "t5gemma2_onnx_hyb_ok": true
+    },
+    {
+      "id": "test_00138",
+      "src": "吃完早餐后，我们再去逛商场吧。",
+      "ref": "食完早餐之後，我哋再去行商場啦。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "食完早餐之後，我哋再去行商場啦。",
+      "v21_hybrid_ok": true,
+      "bart8e4d_hyb_pred": "食完早餐之後，我哋再去行商場啦。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "食完早餐，我哋再去行商場啦。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "食完早餐先，我哋再去行商場啦。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "食完早餐先，我哋先去行商場啦。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00143",
+      "src": "麻烦把照片修得自然一点，不要过度美颜。",
+      "ref": "唔該執相執得自然啲，唔好美顏得太誇張。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "唔該將張相修得自然啲，唔好過度美顏。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "唔該將相修得自然啲，唔好過度美顏。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "唔該將相修得自然啲，唔好過度美顏。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "唔該幫我執靚啲相，唔好過度美顏。",
+      "t5gemma2_hyb_ok": false,
+      "t5gemma2_onnx_hyb_pred": "唔該執個相得自然啲，唔好過度美顏呀。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00145",
+      "src": "坐头等舱比经济舱宽敞，腿部空间更大。",
+      "ref": "坐頭等艙闊落過經濟艙，腳位都大啲。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "坐頭等艙寬過經濟艙，腿部空間大過經濟艙。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "搭頭等艙闊落過經濟艙，腿部空間好多。",
+      "bart8e4d_hyb_ok": false,
+      "bart12e4d_hyb_pred": "坐頭等艙闊落過經濟艙，腿部空間大過去。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "坐頭等艙闊落過經濟艙好多，腳骨力大。",
+      "t5gemma2_hyb_ok": false,
+      "t5gemma2_onnx_hyb_pred": "坐頭等艙闊落過經濟艙，腳骨力大啲。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00148",
+      "src": "清淡的调味比浓重的香料更能突出食材原味。",
+      "ref": "清淡嘅調味比濃重嘅香料更能突出食材嘅原味。",
+      "v20_ok": true,
+      "v21_hybrid_pred": "清淡嘅調味過濃重嘅香料好多，突出啲食材原味。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "清淡嘅調味比濃重嘅香料更能突出食材原味。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "淡啲香料更加濃重嘅香料好多，有冇食材原味。",
+      "bart12e4d_hyb_ok": false,
+      "t5gemma2_hyb_pred": "清淡啲嘅調味比濃重嘅香料更能突出食材嘅原味。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "清淡調味香料多過重嘅，著齋先至覺得正。",
+      "t5gemma2_onnx_hyb_ok": false
+    },
+    {
+      "id": "test_00149",
+      "src": "如果你不介意，我们可以拼桌坐这里。",
+      "ref": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "v20_ok": false,
+      "v21_hybrid_pred": "如果你唔介意，我哋可以拼枱坐呢度。",
+      "v21_hybrid_ok": false,
+      "bart8e4d_hyb_pred": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "bart8e4d_hyb_ok": true,
+      "bart12e4d_hyb_pred": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "bart12e4d_hyb_ok": true,
+      "t5gemma2_hyb_pred": "如果你唔介意，我哋可以搭枱坐呢度。",
+      "t5gemma2_hyb_ok": true,
+      "t5gemma2_onnx_hyb_pred": "如果你唔介意，我哋可以枱腳坐呢度。",
+      "t5gemma2_onnx_hyb_ok": false
+    }
+  ],
+  "v22_t5gemma2_270m_onnx_quantized": {
+    "chosen_variant": "onnx_int4_rtn",
+    "disk_mb": 153.3,
+    "prune_meta": {
+      "orig_vocab": 262144,
+      "pruned_vocab": 18048,
+      "params_before_prune": 368424832,
+      "params_after_prune": 212203392,
+      "eval_mini_bf16_parity": 65
+    },
+    "quant_comparison_eval_mini": {
+      "onnx_int8_dynamic": {
+        "disk_mb": 232.89,
+        "hyb_eval_mini_pos": 90.0,
+        "hyb_eval_mini_neg": 100.0,
+        "l2_cpu_4t_p50_ms": 72.38,
+        "hyb_cpu_4t_em_p50_ms": 67.78,
+        "hyb_cpu_4t_t200_p50_ms": 82.99,
+        "l2_cpu_1t_p50_ms": 82.35
+      },
+      "onnx_int4_rtn": {
+        "disk_mb": 153.3,
+        "hyb_eval_mini_pos": 94.0,
+        "hyb_eval_mini_neg": 100.0,
+        "l2_cpu_4t_p50_ms": 55.85,
+        "hyb_cpu_4t_em_p50_ms": 53.98,
+        "hyb_cpu_4t_t200_p50_ms": 63.37,
+        "l2_cpu_1t_p50_ms": 71.89
+      }
+    },
+    "bare": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 24.0,
+        "pos_chrf2": 70.9,
+        "pos_judge_acceptable_pct": 86.0,
+        "pos_judge_mean_nat": 6.98,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 14.75,
+        "pos_chrf2": 63.62,
+        "pos_judge_acceptable_pct": 71.88,
+        "pos_judge_mean_nat": 4.431,
+        "neg_preservation_pct": 96.0,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 83.33,
+          "negative_entity": 100.0,
+          "negative_corpus_tatoeba_yue": 93.94,
+          "negative_already_cantonese": 100.0,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 1,
+        "g2p_fail_pct": 0.1,
+        "g2p_fail_examples": [
+          {
+            "id": "test_00460",
+            "pred": "𦧲下𦫲下咁咪當係囉。",
+            "missing": [
+              "𦫲"
+            ],
+            "unmapped": []
+          }
+        ]
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 71.88,
+          "exact_pct": 14.75,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 76.49,
+          "exact_pct": 20.54,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 68.03,
+          "exact_pct": 10.03,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 75.49,
+          "exact_pct": 10.5,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 67.06,
+          "exact_pct": 20.41,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 65.18,
+          "exact_pct": 5.36,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 7,
+      "eval_mini_fails": [
+        {
+          "id": "pos_002",
+          "should_rewrite": true,
+          "in": "不要辣，幫我打包",
+          "pred": "唔好辣，幫我拎走",
+          "ref": "唔要辣，幫我拎走",
+          "judge_note": "「唔好辣」語義有偏差，變成叫人唔好食辣/唔好整辣，唔係「唔要辣」。應為「唔要辣」。"
+        },
+        {
+          "id": "pos_004",
+          "should_rewrite": true,
+          "in": "一杯冰檸檬茶，少糖",
+          "pred": "杯冰檸茶，少甜",
+          "ref": "一杯凍檸茶，少甜",
+          "judge_note": "「冰檸茶」唔係地道講法，香港叫「凍檸茶」；「杯」字開頭雖可省略「一」，但「冰」字錯誤導致唔自然。"
+        },
+        {
+          "id": "pos_018",
+          "should_rewrite": true,
+          "in": "司機，前面路口我要下車",
+          "pred": "司機，前面路口我要落車",
+          "ref": "司機，前面路口有落",
+          "judge_note": "「我要落車」係書面語/普通話直譯，唔係地道口語。地道講法應為「有落」或「我要落呀唔該」。"
+        },
+        {
+          "id": "pos_019",
+          "should_rewrite": true,
+          "in": "麻烦帮我开一下后备箱",
+          "pred": "唔該幫我開下後尾箱",
+          "ref": "唔該幫我開一開車尾箱",
+          "judge_note": "「後尾箱」係普通話「後備箱」嘅直譯，香港地道講法係「車尾箱」。"
+        },
+        {
+          "id": "pos_026",
+          "should_rewrite": true,
+          "in": "我想去香港國際機場，走紅磡隧道嗎",
+          "pred": "我想去港國際機場，行紅隧呀？",
+          "ref": "我想去香港國際機場，行唔行紅隧㗎",
+          "judge_note": "漏咗「香港」嘅「香」字，變成「港國際機場」，語義缺失。"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試着下呢對鞋？",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "「試着下」唔係地道粵語，應該用「試下」或「試着」，多咗個「下」字。"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有新嘅冇拆過嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "「新嘅冇拆過嘅咩」語法混亂、唔自然，未能清晰表達原意。"
+        }
+      ]
+    },
+    "full_hybrid": {
+      "eval_mini": {
+        "n_total": 65,
+        "n_pos": 50,
+        "n_neg": 15,
+        "pos_exact_variant_pct": 26.0,
+        "pos_chrf2": 75.77,
+        "pos_judge_acceptable_pct": 94.0,
+        "pos_judge_mean_nat": 7.22,
+        "neg_preservation_pct": 100.0,
+        "neg_breakdown_pct": {
+          "negative_dish": 100.0,
+          "negative_entity": 100.0,
+          "negative_already_cantonese": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "eval_mini_stages": {
+        "colloquialCache": 6,
+        "localModel": 50,
+        "whitelist": 9
+      },
+      "test_1000": {
+        "n_total": 1000,
+        "n_pos": 800,
+        "n_neg": 200,
+        "pos_exact_variant_pct": 14.62,
+        "pos_chrf2": 63.57,
+        "pos_judge_acceptable_pct": 72.38,
+        "pos_judge_mean_nat": 4.76,
+        "neg_preservation_pct": 99.0,
+        "neg_breakdown_pct": {
+          "negative_corpus_hkcancor": 97.22,
+          "negative_entity": 100.0,
+          "negative_corpus_tatoeba_yue": 96.97,
+          "negative_already_cantonese": 100.0,
+          "negative_corpus_common_voice_zh_hk": 100.0
+        },
+        "simplified_leak_count": 0,
+        "simplified_leak_pct": 0.0,
+        "simplified_leak_examples": [],
+        "g2p_fail_count": 0,
+        "g2p_fail_pct": 0.0,
+        "g2p_fail_examples": []
+      },
+      "test_stages": {
+        "localModel": 885,
+        "colloquialCache": 1,
+        "pureCantonese": 104,
+        "whitelist": 9,
+        "l2_polarity_fallback": 1
+      },
+      "test_buckets": {
+        "pos_all": {
+          "count": 800,
+          "judge_acceptable_pct": 72.38,
+          "exact_pct": 14.62,
+          "simp_leak_pct": 0.0
+        },
+        "pos_short_le12": {
+          "count": 336,
+          "judge_acceptable_pct": 77.08,
+          "exact_pct": 20.24,
+          "simp_leak_pct": 0.0
+        },
+        "pos_long_ge15": {
+          "count": 319,
+          "judge_acceptable_pct": 68.65,
+          "exact_pct": 10.03,
+          "simp_leak_pct": 0.0
+        },
+        "pos_scenarios": {
+          "count": 457,
+          "judge_acceptable_pct": 75.71,
+          "exact_pct": 10.28,
+          "simp_leak_pct": 0.0
+        },
+        "pos_backtrans": {
+          "count": 343,
+          "judge_acceptable_pct": 67.93,
+          "exact_pct": 20.41,
+          "simp_leak_pct": 0.0
+        },
+        "pos_inversion": {
+          "count": 112,
+          "judge_acceptable_pct": 65.18,
+          "exact_pct": 5.36,
+          "simp_leak_pct": 0.0
+        }
+      },
+      "eval_mini_fail_count": 3,
+      "eval_mini_fails": [
+        {
+          "id": "pos_026",
+          "should_rewrite": true,
+          "in": "我想去香港國際機場，走紅磡隧道嗎",
+          "pred": "我想去港國際機場，行紅隧呀？",
+          "ref": "我想去香港國際機場，行唔行紅隧㗎",
+          "judge_note": "遺漏關鍵訊息，'香港國際機場' 被錯誤簡化為 '港國際機場'，不符合地道說法。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_029",
+          "should_rewrite": true,
+          "in": "我可以試穿一下這雙鞋子嗎",
+          "pred": "我可唔可以試着下呢對鞋？",
+          "ref": "我可唔可以試下呢對鞋",
+          "judge_note": "'試着下' 是書面語/普通話殘留，地道說法應為 '試下'。",
+          "stage": "localModel"
+        },
+        {
+          "id": "pos_036",
+          "should_rewrite": true,
+          "in": "请问还有新的没有拆封的吗",
+          "pred": "請問仲有新嘅冇拆過嘅咩",
+          "ref": "請問仲有冇全新未拆嘅貨",
+          "judge_note": "語法混亂且不自然，'新嘅冇拆過嘅咩' 不符合地道粵語表達，未能準確傳達原意。",
+          "stage": "localModel"
+        }
+      ],
+      "polarity_guard_audit": {
+        "eval_mini_triggers": 0,
+        "eval_mini_examples": [],
+        "test_triggers": 1,
+        "test_examples": [
+          {
+            "src": "請在下一個紅綠燈左轉。",
+            "blocked_pred": "唔該喺下一個紅綠燈右轉。",
+            "fallback": "請在下一個紅綠燈左轉。",
+            "reason": "side_flip(left->right)"
+          }
+        ]
+      }
+    },
+    "latency": {
+      "l2_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 15.27,
+        "ttft_mean_ms": 15.38,
+        "ttft_p95_ms": 19.71,
+        "total_p50_ms": 55.85,
+        "total_mean_ms": 52.65,
+        "total_p95_ms": 76.24
+      },
+      "l2_cpu_1t_eval_mini": {
+        "ttft_p50_ms": 25.28,
+        "ttft_mean_ms": 24.17,
+        "ttft_p95_ms": 32.37,
+        "total_p50_ms": 71.89,
+        "total_mean_ms": 67.7,
+        "total_p95_ms": 97.39
+      },
+      "hybrid_cpu_4t_eval_mini": {
+        "ttft_p50_ms": 15.22,
+        "ttft_mean_ms": 12.2,
+        "ttft_p95_ms": 18.61,
+        "total_p50_ms": 53.98,
+        "total_mean_ms": 44.41,
+        "total_p95_ms": 71.11
+      },
+      "hybrid_cpu_4t_test200": {
+        "ttft_p50_ms": 17.35,
+        "ttft_mean_ms": 16.25,
+        "ttft_p95_ms": 23.89,
+        "total_p50_ms": 63.37,
+        "total_mean_ms": 61.57,
+        "total_p95_ms": 104.86
+      },
+      "l2_only_mean_ms": 52.65,
+      "l0_l1_hit_p50_ms": 0.057
+    },
+    "acceptance_gates": {
+      "eval_mini_pos_ge_92": true,
+      "eval_mini_neg_ge_98": true,
+      "test_neg_ge_98": true,
+      "simp_leak_zero": true,
+      "g2p_fail_zero": true,
+      "l2_cpu4t_p50_lt_75": true,
+      "hybrid_cpu4t_p50_lt_35": false,
+      "all_passed": false
+    }
+  }
+}

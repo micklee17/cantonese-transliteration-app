@@ -1,0 +1,60 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Web app build & deps
+web_app/node_modules/
+web_app/dist/
+web_app/dev-dist/
+web_app/public/data/trie.txt
+web_app/public/data/jyutping_to_mandarin_pinyin.json
+web_app/public/data/phrase_overrides.json
+web_app/public/data/colloquial_cache.json
+web_app/public/data/l1_l2_deterministic_rules.json
+web_app/public/data/safe_s2t_table.json
+web_app/public/data/LICENSE_TOJYUTPING.txt
+
+# Cloudflare Worker local state & secrets
+.wrangler/
+cloudflare_worker/node_modules/
+cloudflare_worker/.wrangler/
+cloudflare_worker/.export_token.local
+*.local
+.env
+.env.*
+!.env.example
+
+# Heavy ML artifacts & caches
+cantonese_converter_research/v2_training/checkpoints/
+cantonese_converter_research/v2_training/exports/
+cantonese_converter_research/v2_training/data/downloads/
+cantonese_converter_research/v2_training/data_feedback/
+cantonese_converter_research/v2_training/v2_3_dpo/curated_data/
+__pycache__/
+*.pyc
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+*.bin
+*.tar.bz2
+*.zip
+*.dat
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

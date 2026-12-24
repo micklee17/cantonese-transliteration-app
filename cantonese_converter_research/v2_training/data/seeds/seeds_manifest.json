@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "common_voice_zh_hk": {
+      "raw": 20080,
+      "clean": 15802,
+      "colloquial": 7073
+    },
+    "hkcancor": {
+      "raw": 9085,
+      "clean": 5295,
+      "colloquial": 3922
+    },
+    "tatoeba_yue": {
+      "raw": 20853,
+      "clean": 6340,
+      "colloquial": 4614
+    }
+  },
+  "backtrans_seeds_total": 27437,
+  "already_cantonese_pool_total": 15609,
+  "tatoeba_clean_pairs_total": 723,
+  "hk_entities_total": 608,
+  "compliance_note": "Strictly CC0-1.0 (Common Voice zh-HK), CC-BY-4.0 (HKCanCor), CC-BY-2.0-FR (Tatoeba), and project assets. Zero CC-BY-NC or OpenSubtitles."
+}
