@@ -164,50 +164,16 @@ async function initModels(msg: InitMessage): Promise<void> {
   const tokText = new TextDecoder('utf-8').decode(buffers.tokenizer);
   tokenizer = T5Gemma2BpeTokenizer.fromJsonString(tokText);
 
-  const hasWebGpu =
-    typeof navigator !== 'undefined' &&
-    'gpu' in navigator &&
-    Boolean(
-      await (navigator as { gpu?: { requestAdapter?: () => Promise<unknown> } }).gpu
-        ?.requestAdapter?.()
-        .catch(() => null),
-    );
-
+  activeBackend = 'wasm';
   const wasmOpts: ort.InferenceSession.SessionOptions = {
     executionProviders: ['wasm'],
     graphOptimizationLevel: 'all',
   };
-
-  if (hasWebGpu) {
-    const webGpuOpts: ort.InferenceSession.SessionOptions = {
-      executionProviders: ['webgpu', 'wasm'],
-      graphOptimizationLevel: 'all',
-    };
-    try {
-      encSession = await ort.InferenceSession.create(buffers.encoder!, webGpuOpts);
-      decSession = await ort.InferenceSession.create(buffers.decoder!, webGpuOpts);
-      const probe = await runInfer('這個多少錢');
-      if (!probe || !/[\u3400-\u9fff]/.test(probe) || probe === '這個多少錢') {
-        throw new Error(`Unexpected WebGPU probe output: "${probe}"`);
-      }
-      activeBackend = 'webgpu';
-    } catch (err) {
-      console.warn('[CantoneseModel] WebGPU probe failed, falling back to WASM:', err);
-      await encSession?.release().catch(() => {});
-      await decSession?.release().catch(() => {});
-      encSession = null;
-      decSession = null;
-    }
-  }
-
-  if (!encSession || !decSession) {
-    activeBackend = 'wasm';
-    encSession = await ort.InferenceSession.create(buffers.encoder!, wasmOpts);
-    decSession = await ort.InferenceSession.create(buffers.decoder!, wasmOpts);
-  }
+  encSession = await ort.InferenceSession.create(buffers.encoder!, wasmOpts);
+  decSession = await ort.InferenceSession.create(buffers.decoder!, wasmOpts);
 
   console.info(
-    `[CantoneseModel] ready backend=${activeBackend} threads=1 webgpu_probe=${hasWebGpu} load=${Math.round(performance.now() - tLoadStart)}ms`,
+    `[CantoneseModel] ready backend=wasm threads=1 load=${Math.round(performance.now() - tLoadStart)}ms`,
   );
   post({ type: 'status', status: 'ready', backend: activeBackend });
 }
