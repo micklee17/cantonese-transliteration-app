@@ -333,12 +333,15 @@ def ensure_llama_cpp(work_dir: Path) -> Path:
             check=True,
         )
     env = os.environ.copy()
+    venv_bin = str(HERE / ".venv" / "bin")
+    env["PATH"] = f"{venv_bin}:{env.get('PATH', '')}"
     if Path("/usr/local/cuda-12/bin/nvcc").exists():
-        env["PATH"] = f"/usr/local/cuda-12/bin:{env.get('PATH', '')}"
+        env["PATH"] = f"/usr/local/cuda-12/bin:{env['PATH']}"
         env["CUDA_HOME"] = "/usr/local/cuda-12"
+    cmake_bin = str(HERE / ".venv" / "bin" / "cmake") if (HERE / ".venv" / "bin" / "cmake").exists() else "cmake"
     subprocess.run(
         [
-            "cmake",
+            cmake_bin,
             "-B",
             str(llama_dir / "build"),
             "-S",
@@ -351,7 +354,7 @@ def ensure_llama_cpp(work_dir: Path) -> Path:
         env=env,
     )
     subprocess.run(
-        ["cmake", "--build", str(llama_dir / "build"), "--config", "Release", "--target", "llama-server", "-j", "16"],
+        [cmake_bin, "--build", str(llama_dir / "build"), "--config", "Release", "--target", "llama-server", "-j", "16"],
         check=True,
         env=env,
     )

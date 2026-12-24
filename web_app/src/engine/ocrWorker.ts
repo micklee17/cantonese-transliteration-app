@@ -193,9 +193,9 @@ function extractTextBoxes(
       // Unclip slightly to match DBNet shrunken text kernels
       const pad = Math.max(2, Math.min(bw, bh) * 0.42);
       const rx = Math.max(0, (minX - pad) * scaleX);
-      const ry = Math.max(0, (minY - pad * 0.85) * scaleY);
+      const ry = Math.max(0, (minY - pad * 1.2) * scaleY);
       const rw = Math.min(origW - rx, (bw + pad * 2) * scaleX);
-      const rh = Math.min(origH - ry, (bh + pad * 1.7) * scaleY);
+      const rh = Math.min(origH - ry, (bh + pad * 2.3) * scaleY);
 
       if (rw * rh < BOX_MIN_AREA || rw < 10 || rh < 8) continue;
       boxes.push({ x: rx, y: ry, width: rw, height: rh });

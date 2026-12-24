@@ -4,8 +4,14 @@
 Workflow:
   1. Fetch incremental rows from Cloudflare Worker `/api/export` (or read `--input-jsonl`).
   2. Deduplicate and filter valid CJK utterances.
-  3. Run the winning teacher/judge (OpenAI-compatible endpoint OR local Transformers model)
+  3. Run the winning teacher/judge (OpenAI-compatible `llama-server`/vLLM endpoint OR local Transformers model)
      to produce authentic Hong Kong colloquial Cantonese references (`chosen`).
+     Recommended winner from `teacher_benchmark_report.md` on `sctsvr1`:
+       ./llama.cpp/build/bin/llama-server \\
+         -m <path/to/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf> \\
+         --host 127.0.0.1 --port 18090 -c 4096 -ngl 999 --split-mode layer --jinja
+     Then run this script with:
+       --base-url http://127.0.0.1:18090/v1
   4. Validate every `chosen` candidate deterministically (0 simplified leak, 100% G2P,
      no polarity flip, length bounds).
   5. Keep pairs where the deployed model's output (`rejected`) differs materially from `chosen`,
@@ -20,6 +26,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -68,7 +75,7 @@ def pull_from_worker(endpoint: str, token: str, since_id: int = 0) -> list[dict[
 
 def call_openai_compat(base_url: str, model: str, text: str, api_key: str = "local") -> str:
     url = base_url.rstrip("/") + "/chat/completions"
-    payload = {
+    base_payload: dict[str, Any] = {
         "model": model,
         "temperature": 0.0,
         "max_tokens": 96,
@@ -77,16 +84,21 @@ def call_openai_compat(base_url: str, model: str, text: str, api_key: str = "loc
             {"role": "user", "content": text},
         ],
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.loads(r.read().decode("utf-8"))
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+    }
+    payload = {**base_payload, "chat_template_kwargs": {"enable_thinking": False}}
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        req = urllib.request.Request(url, data=json.dumps(base_payload).encode("utf-8"), headers=headers)
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read().decode("utf-8"))
     raw = str(data["choices"][0]["message"]["content"] or "").strip()
     raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
     lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
@@ -128,8 +140,15 @@ def main() -> int:
     parser.add_argument("--token-file", type=Path, default=REPO_ROOT / "cloudflare_worker" / ".export_token.local")
     parser.add_argument("--input-jsonl", type=Path, default=None)
     parser.add_argument("--since-id", type=int, default=0)
-    parser.add_argument("--base-url", default="", help="OpenAI-compatible vLLM/llama-server endpoint")
-    parser.add_argument("--teacher-model", default="Qwen/Qwen3.8-27B")
+    parser.add_argument(
+        "--base-url",
+        default="",
+        help="OpenAI-compatible llama-server/vLLM endpoint (e.g. http://127.0.0.1:18090/v1)",
+    )
+    parser.add_argument(
+        "--teacher-model",
+        default="unsloth/DeepSeek-V4.1-Flash-1214-GGUF:UD-Q2_K_XL",
+    )
     parser.add_argument("--out-dir", type=Path, default=HERE / "curated_data")
     parser.add_argument("--holdout-pct", type=int, default=10)
     args = parser.parse_args()
