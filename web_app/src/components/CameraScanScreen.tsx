@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { UiStrings } from '../i18n/uiStrings.ts';
 import type { OcrStatus, WebOcrService } from '../engine/ocrService.ts';
 import type { CantoneseTransliterationPipeline } from '../engine/transliterationPipeline.ts';
 import type { WebCantoneseTtsService } from '../engine/ttsService.ts';
@@ -7,7 +8,6 @@ import {
   type OcrAnnotatedLine,
   type OcrScanResult,
 } from '../engine/types.ts';
-import { playPixelBeep } from '../utils/pixelSfx.ts';
 import { DenseOcrCanvas } from './DenseOcrCanvas.tsx';
 import { IconCamera, IconCopy, IconSend, IconSpeaker, IconUpload } from './PixelIcons.tsx';
 import { RubyTextView } from './RubyTextView.tsx';
@@ -16,7 +16,7 @@ interface Props {
   pipeline: CantoneseTransliterationPipeline;
   ocrService: WebOcrService;
   ttsService: WebCantoneseTtsService;
-  sfxEnabled: boolean;
+  strings: UiStrings;
   onSendToInput: (text: string) => void;
   onToast: (msg: string) => void;
 }
@@ -25,7 +25,7 @@ export function CameraScanScreen({
   pipeline,
   ocrService,
   ttsService,
-  sfxEnabled,
+  strings,
   onSendToInput,
   onToast,
 }: Props) {
@@ -46,6 +46,7 @@ export function CameraScanScreen({
   const [liveLine, setLiveLine] = useState<OcrAnnotatedLine | null>(null);
   const [selectedLineId, setSelectedLineId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'canvas' | 'list'>('canvas');
+  const [showAllCallouts, setShowAllCallouts] = useState(false);
 
   useEffect(() => ocrService.subscribe(setOcrStatus), [ocrService]);
 
@@ -62,7 +63,7 @@ export function CameraScanScreen({
   const startCamera = useCallback(async () => {
     setCameraError(null);
     if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError('請使用 HTTPS 或上傳圖片');
+      setCameraError(strings.noCameraHttps);
       return;
     }
     try {
@@ -76,9 +77,9 @@ export function CameraScanScreen({
         await videoRef.current.play().catch(() => {});
       }
     } catch {
-      setCameraError('無法開啟相機，請上傳圖片');
+      setCameraError(strings.noCamera);
     }
-  }, []);
+  }, [strings.noCamera, strings.noCameraHttps]);
 
   useEffect(() => {
     if (!isFrozen) {
@@ -89,7 +90,7 @@ export function CameraScanScreen({
     return () => stopStream();
   }, [isFrozen, startCamera, stopStream]);
 
-  // Live reticle scan (only crops the center band so live view never floods the screen)
+  // Live center-band reticle scan
   useEffect(() => {
     if (isFrozen || cameraError || ocrStatus !== 'ready') return;
     let busy = false;
@@ -135,15 +136,16 @@ export function CameraScanScreen({
     });
     setIsFrozen(true);
     setSelectedLineId(null);
+    setShowAllCallouts(false);
     setViewMode('canvas');
     setScanResult({ lines: [], imageWidth: canvas.width, imageHeight: canvas.height });
 
     try {
       const res = await ocrService.recognizeCanvas(canvas, pipeline);
       setScanResult(res);
-      if (res.lines.length === 0) onToast('未偵測到中文');
+      if (res.lines.length === 0) onToast(strings.noCjkFound);
     } catch {
-      onToast('辨識失敗');
+      onToast(strings.ocrFailed);
     } finally {
       setIsProcessing(false);
     }
@@ -152,7 +154,6 @@ export function CameraScanScreen({
   const handleCapture = async () => {
     const video = videoRef.current;
     if (!video || !video.videoWidth || isProcessing) return;
-    playPixelBeep(sfxEnabled, 820);
     const canvas = document.createElement('canvas');
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
@@ -168,7 +169,6 @@ export function CameraScanScreen({
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    playPixelBeep(sfxEnabled, 740);
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = async () => {
@@ -184,16 +184,16 @@ export function CameraScanScreen({
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      onToast('無法讀取圖片');
+      onToast(strings.readFailed);
     };
     img.src = url;
   };
 
   const handleResume = () => {
     ttsService.stop();
-    playPixelBeep(sfxEnabled, 520);
     setIsFrozen(false);
     setSelectedLineId(null);
+    setShowAllCallouts(false);
     setLiveLine(null);
     setScanResult({ lines: [], imageWidth: 0, imageHeight: 0 });
   };
@@ -205,26 +205,31 @@ export function CameraScanScreen({
     if (scanResult.lines.length === 0) return;
     const base = selectedIndex >= 0 ? selectedIndex : 0;
     const nextIdx = (base + delta + scanResult.lines.length) % scanResult.lines.length;
-    const target = scanResult.lines[nextIdx]!;
-    setSelectedLineId(target.id);
-    playPixelBeep(sfxEnabled, 680, 0.03);
-  };
-
-  const selectAndSpeak = (line: OcrAnnotatedLine | null) => {
-    setSelectedLineId(line?.id ?? null);
-    if (line) {
-      playPixelBeep(sfxEnabled, 700, 0.03);
-    }
+    setSelectedLineId(scanResult.lines[nextIdx]!.id);
   };
 
   const copySelected = async () => {
     if (!selectedLine) return;
     try {
-      await navigator.clipboard.writeText(formattedCopyText(selectedLine.transliteration, 'mandarinPinyin'));
-      playPixelBeep(sfxEnabled, 880);
-      onToast('已複製');
+      await navigator.clipboard.writeText(
+        formattedCopyText(selectedLine.transliteration, 'mandarinPinyin'),
+      );
+      onToast(strings.copied);
     } catch {
-      onToast('複製失敗');
+      onToast(strings.copyFailed);
+    }
+  };
+
+  const copyAllLines = async () => {
+    if (scanResult.lines.length === 0) return;
+    try {
+      const text = scanResult.lines
+        .map((l) => formattedCopyText(l.transliteration, 'mandarinPinyin'))
+        .join('\n');
+      await navigator.clipboard.writeText(text);
+      onToast(strings.copied);
+    } catch {
+      onToast(strings.copyFailed);
     }
   };
 
@@ -239,29 +244,89 @@ export function CameraScanScreen({
       />
 
       {isFrozen && viewMode === 'list' ? (
-        <div className="scan-list-view">
-          {scanResult.lines.map((line) => {
-            const active = line.id === selectedLineId;
-            return (
+        <>
+          <div className="scan-list-toolbar">
+            <div style={{ display: 'flex', gap: 6 }}>
               <button
-                key={line.id}
                 type="button"
-                className={`scan-list-item${active ? ' selected' : ''}`}
-                onClick={() => {
-                  selectAndSpeak(line);
-                  ttsService.speak(line.transliteration.processedText);
-                }}
+                className="px-btn"
+                style={{ fontSize: 12, padding: '5px 8px' }}
+                onClick={() => setViewMode('canvas')}
               >
-                <RubyTextView result={line.transliteration} compact />
+                {strings.viewOriginal}
               </button>
-            );
-          })}
-          {scanResult.lines.length === 0 && (
-            <div className="empty-camera-box">
-              <span>{isProcessing ? '辨識中...' : '未偵測到中文'}</span>
+              <button
+                type="button"
+                className="px-btn px-btn-primary"
+                style={{ fontSize: 12, padding: '5px 8px' }}
+                onClick={() => setViewMode('list')}
+              >
+                {strings.viewList} ({scanResult.lines.length})
+              </button>
             </div>
-          )}
-        </div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button
+                type="button"
+                className="px-btn"
+                style={{ fontSize: 12, padding: '5px 8px' }}
+                disabled={scanResult.lines.length === 0}
+                aria-label={strings.readAll}
+                title={strings.readAll}
+                onClick={() =>
+                  ttsService.speak(scanResult.lines.map((l) => l.transliteration.processedText).join('，'))
+                }
+              >
+                <IconSpeaker size={13} />
+              </button>
+              <button
+                type="button"
+                className="px-btn"
+                style={{ fontSize: 12, padding: '5px 8px' }}
+                disabled={scanResult.lines.length === 0}
+                aria-label={strings.copyAll}
+                title={strings.copyAll}
+                onClick={copyAllLines}
+              >
+                <IconCopy size={13} />
+              </button>
+              <button
+                type="button"
+                className="px-btn"
+                style={{ fontSize: 12, padding: '5px 8px' }}
+                disabled={scanResult.lines.length === 0}
+                aria-label={strings.sendToInput}
+                title={strings.sendToInput}
+                onClick={() => onSendToInput(scanResult.lines.map((l) => l.text).join('\n'))}
+              >
+                <IconSend size={13} />
+              </button>
+            </div>
+          </div>
+
+          <div className="scan-list-view">
+            {scanResult.lines.map((line) => {
+              const active = line.id === selectedLineId;
+              return (
+                <button
+                  key={line.id}
+                  type="button"
+                  className={`scan-list-item${active ? ' selected' : ''}`}
+                  onClick={() => {
+                    setSelectedLineId(line.id);
+                    ttsService.speak(line.transliteration.processedText);
+                  }}
+                >
+                  <RubyTextView result={line.transliteration} compact />
+                </button>
+              );
+            })}
+            {scanResult.lines.length === 0 && (
+              <div className="empty-camera-box">
+                <span>{isProcessing ? strings.loading : strings.noCjkFound}</span>
+              </div>
+            )}
+          </div>
+        </>
       ) : (
         <div className="scan-viewport">
           {isFrozen && frozenUrl ? (
@@ -273,7 +338,7 @@ export function CameraScanScreen({
                   style={{ fontSize: 12, padding: '5px 8px' }}
                   onClick={() => setViewMode('canvas')}
                 >
-                  原圖
+                  {strings.viewOriginal}
                 </button>
                 <button
                   type="button"
@@ -281,14 +346,16 @@ export function CameraScanScreen({
                   style={{ fontSize: 12, padding: '5px 8px' }}
                   onClick={() => setViewMode('list')}
                 >
-                  清單 ({scanResult.lines.length})
+                  {strings.viewList} ({scanResult.lines.length})
                 </button>
               </div>
               <DenseOcrCanvas
                 imageUrl={frozenUrl}
                 scanResult={scanResult}
                 selectedLineId={selectedLineId}
-                onSelectLine={selectAndSpeak}
+                showAllCallouts={showAllCallouts}
+                strings={strings}
+                onSelectLine={(line) => setSelectedLineId(line?.id ?? null)}
               />
             </>
           ) : cameraError ? (
@@ -300,7 +367,7 @@ export function CameraScanScreen({
                 onClick={() => fileInputRef.current?.click()}
               >
                 <IconUpload size={14} />
-                <span>上傳圖片</span>
+                <span>{strings.uploadPhoto}</span>
               </button>
             </div>
           ) : (
@@ -317,9 +384,9 @@ export function CameraScanScreen({
                   <button
                     type="button"
                     className="px-btn px-btn-primary"
-                    onClick={() => void ocrService.ensureReady().catch(() => onToast('OCR 載入失敗'))}
+                    onClick={() => void ocrService.ensureReady().catch(() => onToast(strings.ocrLoadFailed))}
                   >
-                    啟用 OCR
+                    {strings.enableOcr}
                   </button>
                 </div>
               )}
@@ -333,29 +400,7 @@ export function CameraScanScreen({
         </div>
       )}
 
-      {isFrozen && viewMode === 'list' && (
-        <div style={{ background: 'var(--surface)', padding: '6px 12px', borderTop: '2px solid var(--border)', display: 'flex', gap: 6 }}>
-          <button
-            type="button"
-            className="px-btn"
-            style={{ fontSize: 12, padding: '5px 8px' }}
-            onClick={() => setViewMode('canvas')}
-          >
-            原圖
-          </button>
-          <button
-            type="button"
-            className="px-btn px-btn-primary"
-            style={{ fontSize: 12, padding: '5px 8px' }}
-            onClick={() => setViewMode('list')}
-          >
-            清單 ({scanResult.lines.length})
-          </button>
-        </div>
-      )}
-
       <div className="scan-bottom-panel">
-        {/* Live reticle single-line readout OR Frozen Tap-to-Annotate Focus Inspector */}
         {!isFrozen && liveLine && (
           <div className="focus-inspector">
             <RubyTextView
@@ -385,7 +430,7 @@ export function CameraScanScreen({
                   type="button"
                   className="px-btn"
                   style={{ padding: '5px 9px', fontFamily: 'var(--font-px)' }}
-                  aria-label="上一行"
+                  aria-label={strings.prevLine}
                   onClick={() => stepLine(-1)}
                 >
                   &lt;
@@ -394,7 +439,7 @@ export function CameraScanScreen({
                   type="button"
                   className="px-btn"
                   style={{ padding: '5px 9px', fontFamily: 'var(--font-px)' }}
-                  aria-label="下一行"
+                  aria-label={strings.nextLine}
                   onClick={() => stepLine(1)}
                 >
                   &gt;
@@ -405,7 +450,7 @@ export function CameraScanScreen({
                   type="button"
                   className="px-btn px-btn-primary"
                   style={{ padding: '6px 9px' }}
-                  aria-label="朗讀"
+                  aria-label={strings.speak}
                   onClick={() => ttsService.speak(selectedLine.transliteration.processedText)}
                 >
                   <IconSpeaker size={14} />
@@ -414,7 +459,7 @@ export function CameraScanScreen({
                   type="button"
                   className="px-btn"
                   style={{ padding: '6px 9px' }}
-                  aria-label="複製"
+                  aria-label={strings.copy}
                   onClick={copySelected}
                 >
                   <IconCopy size={14} />
@@ -423,7 +468,7 @@ export function CameraScanScreen({
                   type="button"
                   className="px-btn"
                   style={{ padding: '6px 9px' }}
-                  aria-label="送至輸入"
+                  aria-label={strings.sendToInput}
                   onClick={() => onSendToInput(selectedLine.text)}
                 >
                   <IconSend size={14} />
@@ -438,10 +483,10 @@ export function CameraScanScreen({
             type="button"
             className="px-btn"
             onClick={() => fileInputRef.current?.click()}
-            aria-label="上傳圖片"
+            aria-label={strings.uploadPhoto}
           >
             <IconUpload size={14} />
-            <span>圖片</span>
+            <span>{strings.photoBtn}</span>
           </button>
 
           {isFrozen ? (
@@ -451,13 +496,13 @@ export function CameraScanScreen({
               style={{ padding: '12px 18px' }}
               onClick={handleResume}
             >
-              返回掃描
+              {strings.retake}
             </button>
           ) : (
             <button
               type="button"
               className="shutter-btn"
-              aria-label="拍照"
+              aria-label={strings.capture}
               disabled={!!cameraError || isProcessing}
               onClick={handleCapture}
             >
@@ -465,15 +510,15 @@ export function CameraScanScreen({
             </button>
           )}
 
+          {/* Google Translate-style overlay toggle: show all annotations vs tap-to-annotate */}
           <button
             type="button"
-            className="px-btn"
-            disabled={!isFrozen || scanResult.lines.length === 0}
-            onClick={() => onSendToInput(scanResult.lines.map((l) => l.text).join('\n'))}
-            aria-label="全部送至輸入"
+            className={`px-btn${showAllCallouts ? ' px-btn-primary' : ''}`}
+            disabled={!isFrozen || scanResult.lines.length === 0 || viewMode !== 'canvas'}
+            aria-pressed={showAllCallouts}
+            onClick={() => setShowAllCallouts((v) => !v)}
           >
-            <IconSend size={14} />
-            <span>全部</span>
+            <span>{showAllCallouts ? strings.tapOnlyOverlay : strings.showAllOverlay}</span>
           </button>
         </div>
       </div>

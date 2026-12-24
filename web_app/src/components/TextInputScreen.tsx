@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { WebCantoneseModelRunner } from '../engine/onnxT5Gemma2Runner.ts';
+import type { UiStrings } from '../i18n/uiStrings.ts';
 import type { TelemetryService } from '../engine/telemetryService.ts';
 import type { CantoneseTransliterationPipeline } from '../engine/transliterationPipeline.ts';
 import type { WebCantoneseTtsService } from '../engine/ttsService.ts';
@@ -9,37 +9,28 @@ import {
   type LocalModelStatusEvent,
   type TransliterationResult,
 } from '../engine/types.ts';
-import { playPixelBeep } from '../utils/pixelSfx.ts';
 import { IconClose, IconCopy, IconPaste, IconSpeaker, IconStop } from './PixelIcons.tsx';
 import { RubyTextView } from './RubyTextView.tsx';
 
 interface Props {
   pipeline: CantoneseTransliterationPipeline;
-  modelRunner: WebCantoneseModelRunner;
   modelStatus: LocalModelStatusEvent;
   ttsService: WebCantoneseTtsService;
   telemetry: TelemetryService;
+  strings: UiStrings;
   text: string;
   onTextChange: (next: string) => void;
-  sfxEnabled: boolean;
   onToast: (msg: string) => void;
 }
 
-const SPEED_OPTIONS = [
-  { label: '慢', value: 0.72 },
-  { label: '中', value: 0.9 },
-  { label: '快', value: 1.15 },
-] as const;
-
 export function TextInputScreen({
   pipeline,
-  modelRunner,
   modelStatus,
   ttsService,
   telemetry,
+  strings,
   text,
   onTextChange,
-  sfxEnabled,
   onToast,
 }: Props) {
   const [colloquial, setColloquial] = useState(true);
@@ -50,6 +41,12 @@ export function TextInputScreen({
     pipeline.transliterateSync(text, true),
   );
   const reqIdRef = useRef(0);
+
+  const speedOptions = [
+    { label: strings.speedSlow, value: 0.72 },
+    { label: strings.speedNormal, value: 0.9 },
+    { label: strings.speedFast, value: 1.15 },
+  ] as const;
 
   useEffect(() => {
     return ttsService.subscribe(() => {
@@ -79,30 +76,30 @@ export function TextInputScreen({
         } catch {
           if (reqId === reqIdRef.current) setIsInferring(false);
         }
-      }, 280);
+      }, 240);
       return () => clearTimeout(timer);
     }
 
     telemetry.scheduleTextEvent(text, syncRes.processedText, syncRes.stage);
-  }, [text, colloquial, pipeline, modelRunner, modelStatus.status, telemetry]);
+  }, [text, colloquial, pipeline, modelStatus.status, telemetry]);
 
   const hasInput = text.trim().length > 0;
   const pron = formattedPronunciation(result, 'mandarinPinyin');
   const hasPron = pron.length > 0;
   const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
-  const hasRewrite = colloquial && norm(result.processedText) !== norm(text) && norm(result.processedText).length > 0;
+  const hasRewrite =
+    colloquial &&
+    norm(result.processedText) !== norm(text) &&
+    norm(result.processedText).length > 0;
   const fullText = result.processedText.trim();
   const isSpeakingFull = activeTtsText === fullText;
 
   const handlePaste = async () => {
     try {
       const pasted = (await navigator.clipboard.readText()).trim();
-      if (pasted) {
-        playPixelBeep(sfxEnabled, 740);
-        onTextChange(pasted);
-      }
+      if (pasted) onTextChange(pasted);
     } catch {
-      onToast('請手動貼上');
+      onToast(strings.pasteManual);
     }
   };
 
@@ -111,10 +108,9 @@ export function TextInputScreen({
     if (!payload.trim()) return;
     try {
       await navigator.clipboard.writeText(payload);
-      playPixelBeep(sfxEnabled, 880);
-      onToast('已複製');
+      onToast(strings.copied);
     } catch {
-      onToast('複製失敗');
+      onToast(strings.copyFailed);
     }
   };
 
@@ -127,6 +123,11 @@ export function TextInputScreen({
           ? 'error'
           : 'idle';
 
+  const progressBadge =
+    modelStatus.status === 'downloading'
+      ? ` ${Math.round((modelStatus.progress ?? 0) * 100)}%`
+      : '';
+
   return (
     <main className="input-screen">
       <section className="px-card">
@@ -135,20 +136,19 @@ export function TextInputScreen({
             className="px-textarea"
             value={text}
             onChange={(e) => onTextChange(e.target.value)}
-            placeholder="輸入中文"
+            placeholder={strings.inputPlaceholder}
             rows={3}
-            aria-label="輸入中文"
+            aria-label={strings.inputPlaceholder}
           />
           <div className="input-side-actions">
             {hasInput && (
               <button
                 type="button"
                 className="px-btn px-btn-icon"
-                aria-label="清除"
-                title="清除"
+                aria-label={strings.clear}
+                title={strings.clear}
                 onClick={() => {
                   ttsService.stop();
-                  playPixelBeep(sfxEnabled, 420);
                   onTextChange('');
                 }}
               >
@@ -158,46 +158,53 @@ export function TextInputScreen({
             <button
               type="button"
               className="px-btn px-btn-icon"
-              aria-label="貼上"
-              title="貼上"
+              aria-label={strings.paste}
+              title={strings.paste}
               onClick={handlePaste}
             >
               <IconPaste size={14} />
             </button>
           </div>
         </div>
-
-        <div className="input-footer-row">
-          <span>粵語口語</span>
-          <span className={`status-dot ${dotClass}`} aria-hidden="true" />
-          <div style={{ flex: 1 }} />
-          <button
-            type="button"
-            role="switch"
-            aria-checked={colloquial}
-            aria-label="粵語口語"
-            className={`px-switch${colloquial ? ' on' : ''}`}
-            onClick={() => {
-              ttsService.stop();
-              playPixelBeep(sfxEnabled, colloquial ? 480 : 720);
-              setColloquial((v) => !v);
-            }}
-          >
-            <span className="px-switch-knob" />
-          </button>
-        </div>
       </section>
 
       {hasInput && (
         <section className={`px-card${hasPron ? ' px-card-accent' : ''}`}>
+          {/* Spoken / Written switch inside the output card */}
+          <div className="output-header-row">
+            <div className="seg-group" role="group" aria-label={`${strings.spoken} / ${strings.written}`}>
+              <button
+                type="button"
+                className={`seg-btn${colloquial ? ' active' : ''}`}
+                aria-pressed={colloquial}
+                onClick={() => {
+                  ttsService.stop();
+                  setColloquial(true);
+                }}
+              >
+                <span>{strings.spoken}</span>
+                <span className={`status-dot ${dotClass}`} aria-hidden="true" />
+                {progressBadge && <span className="status-pct">{progressBadge}</span>}
+              </button>
+              <button
+                type="button"
+                className={`seg-btn${!colloquial ? ' active' : ''}`}
+                aria-pressed={!colloquial}
+                onClick={() => {
+                  ttsService.stop();
+                  setColloquial(false);
+                }}
+              >
+                {strings.written}
+              </button>
+            </div>
+          </div>
+
           <RubyTextView
             result={result}
             mode="mandarinPinyin"
             highlightedText={activeTtsText}
-            onPhraseTap={(phrase) => {
-              playPixelBeep(sfxEnabled, 700, 0.03);
-              ttsService.speak(phrase);
-            }}
+            onPhraseTap={(phrase) => ttsService.speak(phrase)}
           />
 
           {hasRewrite && (
@@ -207,47 +214,39 @@ export function TextInputScreen({
           )}
 
           {hasPron && (
-            <>
-              <div className="pinyin-output" data-testid="pinyin-output">
-                {pron}
-              </div>
-              <div className="output-actions">
-                <div className="speed-pills">
-                  {SPEED_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      className={`px-btn${Math.abs(ttsRate - opt.value) < 0.05 ? ' px-btn-primary' : ''}`}
-                      style={{ fontSize: 12, padding: '6px 8px' }}
-                      onClick={() => {
-                        playPixelBeep(sfxEnabled, 600, 0.03);
-                        ttsService.setRate(opt.value);
-                      }}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: 6 }}>
+            <div className="output-actions">
+              <div className="speed-pills">
+                {speedOptions.map((opt) => (
                   <button
+                    key={opt.value}
                     type="button"
-                    className="px-btn px-btn-primary"
-                    aria-label={isSpeakingFull ? '停止' : '朗讀'}
-                    onClick={() => ttsService.speak(fullText)}
+                    className={`px-btn${Math.abs(ttsRate - opt.value) < 0.05 ? ' px-btn-primary' : ''}`}
+                    style={{ fontSize: 12, padding: '6px 10px' }}
+                    onClick={() => ttsService.setRate(opt.value)}
                   >
-                    {isSpeakingFull ? <IconStop size={14} /> : <IconSpeaker size={14} />}
+                    {opt.label}
                   </button>
-                  <button
-                    type="button"
-                    className="px-btn"
-                    aria-label="複製"
-                    onClick={handleCopy}
-                  >
-                    <IconCopy size={14} />
-                  </button>
-                </div>
+                ))}
               </div>
-            </>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  className="px-btn px-btn-primary"
+                  aria-label={isSpeakingFull ? strings.stop : strings.speak}
+                  onClick={() => ttsService.speak(fullText)}
+                >
+                  {isSpeakingFull ? <IconStop size={14} /> : <IconSpeaker size={14} />}
+                </button>
+                <button
+                  type="button"
+                  className="px-btn"
+                  aria-label={strings.copy}
+                  onClick={handleCopy}
+                >
+                  <IconCopy size={14} />
+                </button>
+              </div>
+            </div>
           )}
         </section>
       )}

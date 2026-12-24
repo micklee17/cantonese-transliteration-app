@@ -134,7 +134,6 @@ function computeMaxNewTokens(input: string): number {
 
 async function initModels(msg: InitMessage): Promise<void> {
   const base = msg.repoBaseUrl.endsWith('/') ? msg.repoBaseUrl : `${msg.repoBaseUrl}/`;
-  const hasWebGpu = typeof navigator !== 'undefined' && 'gpu' in navigator;
 
   ort.env.wasm.numThreads = 1;
   ort.env.wasm.proxy = false;
@@ -163,32 +162,15 @@ async function initModels(msg: InitMessage): Promise<void> {
   const tokText = new TextDecoder('utf-8').decode(buffers.tokenizer);
   tokenizer = T5Gemma2BpeTokenizer.fromJsonString(tokText);
 
-  const eps: ort.InferenceSession.ExecutionProviderConfig[] = hasWebGpu
-    ? ['webgpu', 'wasm']
-    : ['wasm'];
-  activeBackend = hasWebGpu ? 'webgpu' : 'wasm';
+  activeBackend = 'wasm';
 
   const opts: ort.InferenceSession.SessionOptions = {
-    executionProviders: eps,
+    executionProviders: ['wasm'],
     graphOptimizationLevel: 'all',
   };
 
-  try {
-    encSession = await ort.InferenceSession.create(buffers.encoder!, opts);
-    decSession = await ort.InferenceSession.create(buffers.decoder!, opts);
-  } catch (err) {
-    if (hasWebGpu) {
-      activeBackend = 'wasm';
-      const wasmOpts: ort.InferenceSession.SessionOptions = {
-        executionProviders: ['wasm'],
-        graphOptimizationLevel: 'all',
-      };
-      encSession = await ort.InferenceSession.create(buffers.encoder!, wasmOpts);
-      decSession = await ort.InferenceSession.create(buffers.decoder!, wasmOpts);
-    } else {
-      throw err;
-    }
-  }
+  encSession = await ort.InferenceSession.create(buffers.encoder!, opts);
+  decSession = await ort.InferenceSession.create(buffers.decoder!, opts);
 
   post({ type: 'status', status: 'ready', backend: activeBackend });
 }

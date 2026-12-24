@@ -1,13 +1,13 @@
 import { isLunarNewYearWindow, isMidAutumnWindow } from './lunarCalendar.ts';
 
-export type ThemeId =
+export type PermanentThemeId = 'clean' | 'cartoon' | 'geek-terminal';
+export type FestivalThemeId =
   | 'christmas'
   | 'lunar-new-year'
   | 'new-year'
   | 'mid-autumn'
-  | 'halloween'
-  | 'geek-terminal';
-
+  | 'halloween';
+export type ThemeId = PermanentThemeId | FestivalThemeId;
 export type ThemePreference = 'auto' | ThemeId;
 
 export interface FestiveTheme {
@@ -15,7 +15,9 @@ export interface FestiveTheme {
   readonly label: string;
   readonly code: string;
   readonly icon: string;
-  readonly particleKind: 'snow' | 'lantern' | 'firework' | 'moon' | 'bat' | 'matrix';
+  readonly isFestival: boolean;
+  readonly supportsFx: boolean;
+  readonly particleKind: 'none' | 'snow' | 'lantern' | 'firework' | 'moon' | 'bat' | 'matrix';
   readonly colors: {
     readonly bg: string;
     readonly surface: string;
@@ -36,11 +38,91 @@ export interface FestiveTheme {
 }
 
 export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
+  clean: {
+    id: 'clean',
+    label: '简洁',
+    code: 'CLN',
+    icon: '☀️',
+    isFestival: false,
+    supportsFx: false,
+    particleKind: 'none',
+    colors: {
+      bg: '#f5f7fa',
+      surface: '#ffffff',
+      surfaceAlt: '#eef2f6',
+      border: '#d5dce6',
+      borderStrong: '#0d9488',
+      text: '#161b22',
+      textMuted: '#5c6773',
+      accent: '#0d9488',
+      accent2: '#0f766e',
+      accentContrast: '#ffffff',
+      ruby: '#0f766e',
+      highlight: '#dff6f3',
+      shadow: 'rgba(15, 23, 42, 0.08)',
+      particle: '#0d9488',
+      particleAlt: '#14b8a6',
+    },
+  },
+  cartoon: {
+    id: 'cartoon',
+    label: '卡通',
+    code: 'POP',
+    icon: '🎨',
+    isFestival: false,
+    supportsFx: false,
+    particleKind: 'none',
+    colors: {
+      bg: '#fff7e6',
+      surface: '#ffffff',
+      surfaceAlt: '#ffeec9',
+      border: '#2a2138',
+      borderStrong: '#ff6b4a',
+      text: '#2a2138',
+      textMuted: '#6c5e82',
+      accent: '#ff6b4a',
+      accent2: '#ffb703',
+      accentContrast: '#ffffff',
+      ruby: '#d94826',
+      highlight: '#ffe19c',
+      shadow: '#2a2138',
+      particle: '#ff6b4a',
+      particleAlt: '#ffb703',
+    },
+  },
+  'geek-terminal': {
+    id: 'geek-terminal',
+    label: '终端',
+    code: 'SYS',
+    icon: '💻',
+    isFestival: false,
+    supportsFx: true,
+    particleKind: 'matrix',
+    colors: {
+      bg: '#0c1210',
+      surface: '#131d19',
+      surfaceAlt: '#1a2822',
+      border: '#2f5747',
+      borderStrong: '#36d99a',
+      text: '#e6fff4',
+      textMuted: '#88b5a2',
+      accent: '#28c78a',
+      accent2: '#f5b841',
+      accentContrast: '#07140f',
+      ruby: '#5ef2b6',
+      highlight: '#234235',
+      shadow: '#050908',
+      particle: '#28c78a',
+      particleAlt: '#5ef2b6',
+    },
+  },
   christmas: {
     id: 'christmas',
-    label: '聖誕',
+    label: '圣诞',
     code: 'XMAS',
     icon: '🎄',
+    isFestival: true,
+    supportsFx: true,
     particleKind: 'snow',
     colors: {
       bg: '#0c1f16',
@@ -62,9 +144,11 @@ export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
   },
   'lunar-new-year': {
     id: 'lunar-new-year',
-    label: '新年',
+    label: '春节',
     code: 'CNY',
     icon: '🏮',
+    isFestival: true,
+    supportsFx: true,
     particleKind: 'lantern',
     colors: {
       bg: '#260b0e',
@@ -89,6 +173,8 @@ export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
     label: '元旦',
     code: 'NYE',
     icon: '🎆',
+    isFestival: true,
+    supportsFx: true,
     particleKind: 'firework',
     colors: {
       bg: '#0f1229',
@@ -113,6 +199,8 @@ export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
     label: '中秋',
     code: 'MOON',
     icon: '🥮',
+    isFestival: true,
+    supportsFx: true,
     particleKind: 'moon',
     colors: {
       bg: '#10192b',
@@ -134,9 +222,11 @@ export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
   },
   halloween: {
     id: 'halloween',
-    label: '萬聖',
+    label: '万圣',
     code: 'HWN',
     icon: '🎃',
+    isFestival: true,
+    supportsFx: true,
     particleKind: 'bat',
     colors: {
       bg: '#150e20',
@@ -156,42 +246,15 @@ export const FESTIVE_THEMES: Readonly<Record<ThemeId, FestiveTheme>> = {
       particleAlt: '#5df58a',
     },
   },
-  'geek-terminal': {
-    id: 'geek-terminal',
-    label: '終端',
-    code: 'SYS',
-    icon: '💻',
-    particleKind: 'matrix',
-    colors: {
-      bg: '#0c1210',
-      surface: '#131d19',
-      surfaceAlt: '#1a2822',
-      border: '#2f5747',
-      borderStrong: '#36d99a',
-      text: '#e6fff4',
-      textMuted: '#88b5a2',
-      accent: '#28c78a',
-      accent2: '#f5b841',
-      accentContrast: '#07140f',
-      ruby: '#5ef2b6',
-      highlight: '#234235',
-      shadow: '#050908',
-      particle: '#28c78a',
-      particleAlt: '#5ef2b6',
-    },
-  },
 };
 
-export const THEME_LIST: readonly FestiveTheme[] = [
+export const PERMANENT_THEMES: readonly FestiveTheme[] = [
+  FESTIVE_THEMES.clean,
+  FESTIVE_THEMES.cartoon,
   FESTIVE_THEMES['geek-terminal'],
-  FESTIVE_THEMES.christmas,
-  FESTIVE_THEMES['lunar-new-year'],
-  FESTIVE_THEMES['new-year'],
-  FESTIVE_THEMES['mid-autumn'],
-  FESTIVE_THEMES.halloween,
 ];
 
-export function detectFestivalTheme(now: Date = new Date()): ThemeId {
+export function detectActiveFestival(now: Date = new Date()): FestivalThemeId | null {
   const m = now.getMonth() + 1;
   const d = now.getDate();
 
@@ -206,15 +269,29 @@ export function detectFestivalTheme(now: Date = new Date()): ThemeId {
   // Mid-Autumn: 八月十三 – 八月十六
   if (isMidAutumnWindow(now)) return 'mid-autumn';
 
-  return 'geek-terminal';
+  return null;
+}
+
+export function getAvailableThemes(now: Date = new Date()): readonly FestiveTheme[] {
+  const active = detectActiveFestival(now);
+  return active ? [...PERMANENT_THEMES, FESTIVE_THEMES[active]] : PERMANENT_THEMES;
 }
 
 export function resolveActiveTheme(
   preference: ThemePreference,
   now: Date = new Date(),
 ): FestiveTheme {
-  const id = preference === 'auto' ? detectFestivalTheme(now) : preference;
-  return FESTIVE_THEMES[id] ?? FESTIVE_THEMES['geek-terminal'];
+  const activeFestival = detectActiveFestival(now);
+  if (preference === 'auto') {
+    return activeFestival ? FESTIVE_THEMES[activeFestival] : FESTIVE_THEMES.clean;
+  }
+  const chosen = FESTIVE_THEMES[preference];
+  if (!chosen) return FESTIVE_THEMES.clean;
+  // Hide festival themes automatically once their window ends
+  if (chosen.isFestival && chosen.id !== activeFestival) {
+    return FESTIVE_THEMES.clean;
+  }
+  return chosen;
 }
 
 export function applyThemeCssVars(theme: FestiveTheme): void {

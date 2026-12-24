@@ -43,7 +43,6 @@ jobs:
         env:
           VITE_BASE_PATH: /cantonese-transliteration-app/
           VITE_MODEL_REPO: https://huggingface.co/micklee17/t5gemma-2-270m-hk-cantonese/resolve/main/
-          VITE_OCR_BASE_URL: https://huggingface.co/SWHL/RapidOCR/resolve/main/PP-OCRv4/
           VITE_TELEMETRY_URL: https://cantonese-telemetry-worker.cklkslee.workers.dev
         run: npm run build
 

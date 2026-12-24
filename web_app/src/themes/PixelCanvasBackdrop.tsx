@@ -21,7 +21,7 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !enabled) return;
+    if (!canvas || !enabled || !theme.supportsFx) return;
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
@@ -127,7 +127,7 @@ export function PixelCanvasBackdrop({ theme, enabled }: Props) {
     };
   }, [theme, enabled]);
 
-  if (!enabled) return null;
+  if (!enabled || !theme.supportsFx) return null;
 
   return (
     <canvas

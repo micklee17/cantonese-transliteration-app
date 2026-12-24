@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Optional FastAPI backend for Cantonese rewrite (T5Gemma-2 INT4 ONNX) + OCR (RapidOCR).
+"""Lightweight FastAPI backend for Cantonese colloquial rewrite (T5Gemma-2 INT4 ONNX).
 
-Designed for Hugging Face Spaces (Docker), Modal, or Google Cloud Run.
-Auto-downloads `micklee17/t5gemma-2-270m-hk-cantonese` ONNX weights from HF Hub.
+Designed for Hugging Face Spaces (Docker). Auto-downloads
+`micklee17/t5gemma-2-270m-hk-cantonese` ONNX weights from HF Hub during startup
+so `/health` returns 200 only when inference is warm and ready.
 """
 
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 import numpy as np
 import onnxruntime as ort
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from huggingface_hub import hf_hub_download
 from pydantic import BaseModel, Field
@@ -26,18 +27,10 @@ ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
         "ALLOWED_ORIGINS",
-        "https://micklee17.github.io,http://localhost:5173,http://127.0.0.1:5173",
+        "https://micklee17.github.io,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
     ).split(",")
     if o.strip()
 ]
-
-app = FastAPI(title="Cantonese Transliteration API", version="1.0.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
-)
 
 
 def _apply_no_repeat_ngram(logits: np.ndarray, seq: list[int], n: int = 3) -> None:
@@ -122,11 +115,20 @@ def get_rewriter() -> OnnxCantoneseRewriter:
     return OnnxCantoneseRewriter(MODEL_REPO, threads=ORT_THREADS)
 
 
-@lru_cache(maxsize=1)
-def get_ocr():
-    from rapidocr_onnxruntime import RapidOCR
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Eagerly download and warm ONNX sessions during startup
+    get_rewriter()
+    yield
 
-    return RapidOCR()
+
+app = FastAPI(title="Cantonese Transliteration API", version="2.0.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 class RewriteRequest(BaseModel):
@@ -135,7 +137,7 @@ class RewriteRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    return {"ok": True, "model_repo": MODEL_REPO}
+    return {"ok": True, "ready": True, "model_repo": MODEL_REPO}
 
 
 @app.post("/api/rewrite")
@@ -145,34 +147,3 @@ def api_rewrite(req: RewriteRequest) -> dict[str, str]:
         raise HTTPException(status_code=400, detail="empty text")
     output = get_rewriter().rewrite(cleaned)
     return {"input": cleaned, "output": output}
-
-
-@app.post("/api/ocr")
-async def api_ocr(file: UploadFile = File(...)) -> dict[str, Any]:
-    import cv2
-
-    raw = await file.read()
-    if not raw or len(raw) > 10 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="invalid image size")
-    arr = np.frombuffer(raw, dtype=np.uint8)
-    img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    if img is None:
-        raise HTTPException(status_code=400, detail="invalid image")
-
-    h, w = img.shape[:2]
-    result, _ = get_ocr()(img)
-    lines: list[dict[str, Any]] = []
-    for item in result or []:
-        pts, text, score = item
-        xs = [p[0] for p in pts]
-        ys = [p[1] for p in pts]
-        x0, y0 = float(min(xs)), float(min(ys))
-        x1, y1 = float(max(xs)), float(max(ys))
-        lines.append(
-            {
-                "text": str(text),
-                "score": float(score),
-                "box": {"x": x0, "y": y0, "width": max(1.0, x1 - x0), "height": max(1.0, y1 - y0)},
-            }
-        )
-    return {"width": w, "height": h, "lines": lines}

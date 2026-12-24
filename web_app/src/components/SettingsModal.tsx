@@ -1,26 +1,26 @@
-import type { LocalModelStatusEvent } from '../engine/types.ts';
-import { THEME_LIST, type ThemePreference } from '../themes/festiveThemes.ts';
+import type { UiStrings, UiLocale } from '../i18n/uiStrings.ts';
+import {
+  getAvailableThemes,
+  type FestiveTheme,
+  type ThemeId,
+} from '../themes/festiveThemes.ts';
 import { IconClose } from './PixelIcons.tsx';
 
 interface Props {
   open: boolean;
   onClose: () => void;
-  themePref: ThemePreference;
-  onThemePrefChange: (pref: ThemePreference) => void;
+  locale: UiLocale;
+  onLocaleChange: (next: UiLocale) => void;
+  strings: UiStrings;
+  activeTheme: FestiveTheme;
+  onSelectTheme: (id: ThemeId) => void;
   improveModel: boolean;
   onImproveModelChange: (enabled: boolean) => void;
-  localAiEnabled: boolean;
-  onLocalAiToggle: (enabled: boolean) => void;
-  modelStatus: LocalModelStatusEvent;
-  customApiUrl: string;
-  onCustomApiUrlChange: (url: string) => void;
   fxEnabled: boolean;
   onFxChange: (enabled: boolean) => void;
-  sfxEnabled: boolean;
-  onSfxChange: (enabled: boolean) => void;
 }
 
-function PixelSwitch({
+function ToggleSwitch({
   checked,
   onChange,
   label,
@@ -46,66 +46,78 @@ function PixelSwitch({
 export function SettingsModal({
   open,
   onClose,
-  themePref,
-  onThemePrefChange,
+  locale,
+  onLocaleChange,
+  strings,
+  activeTheme,
+  onSelectTheme,
   improveModel,
   onImproveModelChange,
-  localAiEnabled,
-  onLocalAiToggle,
-  modelStatus,
-  customApiUrl,
-  onCustomApiUrlChange,
   fxEnabled,
   onFxChange,
-  sfxEnabled,
-  onSfxChange,
 }: Props) {
   if (!open) return null;
 
-  const pct = Math.round((modelStatus.progress ?? 0) * 100);
+  const availableThemes = getAvailableThemes();
 
   return (
     <div
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="設定"
+      aria-label={strings.settings}
       onClick={onClose}
     >
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <span style={{ fontSize: 18 }}>設定</span>
+          <span className="modal-title">{strings.settings}</span>
           <button
             type="button"
             className="px-btn px-btn-icon"
-            aria-label="關閉"
+            aria-label={strings.close}
             onClick={onClose}
           >
             <IconClose size={14} />
           </button>
         </div>
 
-        {/* Theme Cartridge Picker */}
-        <div>
-          <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 6 }}>主題</div>
-          <div className="theme-grid">
+        {/* Language Toggle (Default Simplified, switchable to Traditional) */}
+        <div className="setting-row">
+          <span>{strings.language}</span>
+          <div className="seg-group" role="group" aria-label={strings.language}>
             <button
               type="button"
-              className={`px-btn${themePref === 'auto' ? ' px-btn-primary' : ''}`}
-              style={{ fontSize: 12, padding: '8px 4px' }}
-              onClick={() => onThemePrefChange('auto')}
+              className={`seg-btn${locale === 'zh-Hans' ? ' active' : ''}`}
+              aria-pressed={locale === 'zh-Hans'}
+              onClick={() => onLocaleChange('zh-Hans')}
             >
-              自動
+              {strings.langHans}
             </button>
-            {THEME_LIST.map((t) => (
+            <button
+              type="button"
+              className={`seg-btn${locale === 'zh-Hant' ? ' active' : ''}`}
+              aria-pressed={locale === 'zh-Hant'}
+              onClick={() => onLocaleChange('zh-Hant')}
+            >
+              {strings.langHant}
+            </button>
+          </div>
+        </div>
+
+        {/* Theme Picker: Permanent styles + active festival ONLY */}
+        <div>
+          <div className="setting-label">{strings.theme}</div>
+          <div className="theme-grid">
+            {availableThemes.map((t) => (
               <button
                 key={t.id}
                 type="button"
-                className={`px-btn${themePref === t.id ? ' px-btn-primary' : ''}`}
-                style={{ fontSize: 12, padding: '8px 4px' }}
-                onClick={() => onThemePrefChange(t.id)}
+                className={`px-btn theme-pill${activeTheme.id === t.id ? ' px-btn-primary' : ''}`}
+                aria-pressed={activeTheme.id === t.id}
+                onClick={() => onSelectTheme(t.id)}
               >
-                {t.icon} {t.label}
+                <span>{t.icon}</span>
+                <span>{strings.themes[t.id]}</span>
               </button>
             ))}
           </div>
@@ -113,70 +125,25 @@ export function SettingsModal({
 
         {/* Single clean toggle, default ON, zero extra text */}
         <div className="setting-row">
-          <span>改進模型</span>
-          <PixelSwitch
+          <span>{strings.improveModel}</span>
+          <ToggleSwitch
             checked={improveModel}
             onChange={onImproveModelChange}
-            label="改進模型"
+            label={strings.improveModel}
           />
         </div>
 
-        {/* Local Neural Model (on-demand 154 MB INT4 ONNX) */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {/* FX toggle shown only when the active theme supports particles */}
+        {activeTheme.supportsFx && (
           <div className="setting-row">
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span>本地 AI</span>
-              <span
-                className={`status-dot ${
-                  modelStatus.status === 'ready'
-                    ? 'ready'
-                    : modelStatus.status === 'downloading' || modelStatus.status === 'loading'
-                      ? 'loading'
-                      : modelStatus.status === 'error'
-                        ? 'error'
-                        : 'idle'
-                }`}
-              />
-            </span>
-            <PixelSwitch
-              checked={localAiEnabled}
-              onChange={onLocalAiToggle}
-              label="本地 AI"
+            <span>{strings.fx}</span>
+            <ToggleSwitch
+              checked={fxEnabled}
+              onChange={onFxChange}
+              label={strings.fx}
             />
           </div>
-          {(modelStatus.status === 'downloading' || modelStatus.status === 'loading') && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${pct}%` }} />
-              </div>
-              <span style={{ fontFamily: 'var(--font-px)', fontSize: 11, color: 'var(--text-muted)' }}>
-                {modelStatus.status === 'loading' ? 'INIT...' : `${pct}%`}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Optional Custom API Endpoint */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>API</span>
-          <input
-            type="url"
-            className="px-input"
-            placeholder="https://..."
-            value={customApiUrl}
-            onChange={(e) => onCustomApiUrlChange(e.target.value)}
-          />
-        </div>
-
-        {/* FX & SFX */}
-        <div className="setting-row">
-          <span>動效</span>
-          <PixelSwitch checked={fxEnabled} onChange={onFxChange} label="動效" />
-        </div>
-        <div className="setting-row">
-          <span>音效</span>
-          <PixelSwitch checked={sfxEnabled} onChange={onSfxChange} label="音效" />
-        </div>
+        )}
       </div>
     </div>
   );

@@ -30,11 +30,11 @@ let detSession: ort.InferenceSession | null = null;
 let recSession: ort.InferenceSession | null = null;
 let dictChars: string[] = [];
 
-const DET_MAX_SIDE = 960;
-const DET_THRESH = 0.3;
-const BOX_MIN_AREA = 80;
+const DET_MAX_SIDE = 1280;
+const DET_THRESH = 0.25;
+const BOX_MIN_AREA = 6;
 const REC_HEIGHT = 48;
-const REC_MAX_WIDTH = 640;
+const REC_MAX_WIDTH = 960;
 
 function post(msg: Record<string, unknown>): void {
   self.postMessage(msg);
@@ -184,33 +184,60 @@ function extractTextBoxes(
         }
       }
 
-      if (area < 12) continue;
+      if (area < BOX_MIN_AREA) continue;
       const meanScore = scoreSum / area;
-      if (meanScore < 0.45) continue;
+      if (meanScore < 0.35) continue;
 
       const bw = maxX - minX + 1;
       const bh = maxY - minY + 1;
       // Unclip slightly to match DBNet shrunken text kernels
       const pad = Math.max(2, Math.min(bw, bh) * 0.42);
       const rx = Math.max(0, (minX - pad) * scaleX);
-      const ry = Math.max(0, (minY - pad * 1.2) * scaleY);
+      const ry = Math.max(0, (minY - pad * 1.15) * scaleY);
       const rw = Math.min(origW - rx, (bw + pad * 2) * scaleX);
       const rh = Math.min(origH - ry, (bh + pad * 2.3) * scaleY);
 
-      if (rw * rh < BOX_MIN_AREA || rw < 10 || rh < 8) continue;
+      if (rw < 6 || rh < 5) continue;
       boxes.push({ x: rx, y: ry, width: rw, height: rh });
     }
   }
 
+  // Merge fragmented boxes on the same horizontal baseline (e.g. "一" + "站通")
+  const merged: RawBox[] = [];
+  boxes.sort((a, b) => (a.y + a.height / 2) - (b.y + b.height / 2) || a.x - b.x);
+  for (const b of boxes) {
+    let hit = false;
+    for (const m of merged) {
+      const cyB = b.y + b.height / 2;
+      const cyM = m.y + m.height / 2;
+      const minH = Math.min(b.height, m.height);
+      const maxH = Math.max(b.height, m.height);
+      const gap = Math.max(0, Math.max(b.x, m.x) - Math.min(b.x + b.width, m.x + m.width));
+      if (Math.abs(cyB - cyM) <= minH * 0.6 && gap <= maxH * 1.4 && maxH / Math.max(1, minH) < 2.2) {
+        const x0 = Math.min(m.x, b.x);
+        const y0 = Math.min(m.y, b.y);
+        const x1 = Math.max(m.x + m.width, b.x + b.width);
+        const y1 = Math.max(m.y + m.height, b.y + b.height);
+        m.x = x0;
+        m.y = y0;
+        m.width = x1 - x0;
+        m.height = y1 - y0;
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) merged.push({ ...b });
+  }
+
   // Sort reading order: top-to-bottom bands, left-to-right
-  boxes.sort((a, b) => {
+  merged.sort((a, b) => {
     const midYDiff = (a.y + a.height / 2) - (b.y + b.height / 2);
     const tol = Math.min(a.height, b.height) * 0.55;
     if (Math.abs(midYDiff) > tol) return midYDiff;
     return a.x - b.x;
   });
 
-  return boxes.slice(0, 60);
+  return merged.slice(0, 60);
 }
 
 function ctcGreedyDecode(

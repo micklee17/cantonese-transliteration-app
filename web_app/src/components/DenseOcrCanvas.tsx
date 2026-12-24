@@ -1,23 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
+import type { UiStrings } from '../i18n/uiStrings.ts';
 import { formattedPronunciation, type OcrAnnotatedLine, type OcrScanResult } from '../engine/types.ts';
 
 interface Props {
   imageUrl: string;
   scanResult: OcrScanResult;
   selectedLineId: string | null;
+  showAllCallouts: boolean;
+  strings: UiStrings;
   onSelectLine: (line: OcrAnnotatedLine | null) => void;
 }
 
 /**
- * Zero-clutter dense-text OCR canvas:
- * - Unselected lines show ONLY a faint pixel dashed underline/frame (zero floating pills).
- * - Tapping a line locks it and displays ONE edge-clamped pixel callout above/below it.
+ * Dense-text OCR canvas with Google Translate-style overlay toggle:
+ * - Default (`showAllCallouts = false`): faint underline/frame only; tap a line for ONE callout.
+ * - Overlay ON (`showAllCallouts = true`): shows compact callouts above/below every detected line.
  * - Supports drag pan + mouse wheel / button / pinch zoom.
  */
 export function DenseOcrCanvas({
   imageUrl,
   scanResult,
   selectedLineId,
+  showAllCallouts,
+  strings,
   onSelectLine,
 }: Props) {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -144,7 +149,7 @@ export function DenseOcrCanvas({
           type="button"
           className="px-btn"
           style={{ fontSize: 12, padding: '5px 8px' }}
-          aria-label="縮小"
+          aria-label={strings.zoomOut}
           onClick={() => {
             const next = clampZoom(zoom / 1.3);
             setZoom(next);
@@ -168,7 +173,7 @@ export function DenseOcrCanvas({
           type="button"
           className="px-btn"
           style={{ fontSize: 12, padding: '5px 8px' }}
-          aria-label="放大"
+          aria-label={strings.zoomIn}
           onClick={() => setZoom((z) => clampZoom(z * 1.3))}
         >
           +
@@ -214,20 +219,22 @@ export function DenseOcrCanvas({
           );
         })}
 
-        {/* Single floating callout for ONLY the tapped line */}
-        {selectedLine && (() => {
-          const pron = formattedPronunciation(selectedLine.transliteration, 'mandarinPinyin');
+        {/* Callout pills: either all detected lines OR only the tapped line */}
+        {(showAllCallouts ? scanResult.lines : selectedLine ? [selectedLine] : []).map((line) => {
+          const pron = formattedPronunciation(line.transliteration, 'mandarinPinyin');
           if (!pron) return null;
-          const bx = selectedLine.box.x * fitScale;
-          const by = selectedLine.box.y * fitScale;
-          const bh = selectedLine.box.height * fitScale;
+          const isSelected = line.id === selectedLineId;
+          const bx = line.box.x * fitScale;
+          const by = line.box.y * fitScale;
+          const bh = line.box.height * fitScale;
           const placeBelow = by < 30;
           const calloutTop = placeBelow ? by + bh + 4 : Math.max(2, by - 26);
           const calloutLeft = Math.max(4, Math.min(drawW - 140, bx));
           return (
             <div
-              className="ocr-callout"
-              data-testid="active-ocr-callout"
+              key={`c_${line.id}`}
+              className={`ocr-callout${showAllCallouts && !isSelected ? ' compact' : ''}`}
+              data-testid={isSelected ? 'active-ocr-callout' : 'ocr-callout-item'}
               style={{
                 left: calloutLeft,
                 top: calloutTop,
@@ -239,7 +246,7 @@ export function DenseOcrCanvas({
               {pron}
             </div>
           );
-        })()}
+        })}
       </div>
     </div>
   );
