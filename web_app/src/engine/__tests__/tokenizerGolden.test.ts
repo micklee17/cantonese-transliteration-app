@@ -4,14 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { T5Gemma2BpeTokenizer } from '../t5gemma2Tokenizer.ts';
 
 const repoRoot = path.resolve(process.cwd(), '..');
-const tokPath = path.join(
-  repoRoot,
-  'cantonese_converter_research',
-  'v2_training',
-  'exports',
-  'v2_2_release',
-  'tokenizer.json',
-);
+const tokPath = path.join(repoRoot, 'test', 'fixtures', 't5gemma2_tokenizer.json');
 const goldenPath = path.join(repoRoot, 'test', 'fixtures', 't5gemma2_tokenizer_golden.json');
 
 interface GoldenEntry {
