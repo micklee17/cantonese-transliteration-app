@@ -837,6 +837,7 @@ body,
 .px-switch {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   width: 44px;
   height: 24px;
   padding: 2px;
@@ -848,6 +849,7 @@ body,
 }
 
 .px-switch.on {
+  justify-content: flex-end;
   border-color: var(--accent-2);
   background: var(--accent);
 }
@@ -857,11 +859,9 @@ body,
   height: 16px;
   border-radius: 0;
   background: var(--text);
-  transition: transform 110ms steps(2, end);
 }
 
 .px-switch.on .px-switch-knob {
-  transform: translateX(20px);
   background: var(--accent-2);
 }
 
