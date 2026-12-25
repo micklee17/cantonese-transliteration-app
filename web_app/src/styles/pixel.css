@@ -826,6 +826,45 @@ body,
   font-size: 14px;
 }
 
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.px-switch {
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.px-switch.on {
+  border-color: var(--accent-2);
+  background: var(--accent);
+}
+
+.px-switch-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--text);
+  transition: transform 110ms steps(2, end);
+}
+
+.px-switch.on .px-switch-knob {
+  transform: translateX(20px);
+  background: var(--accent-2);
+}
+
 .toast {
   position: fixed;
   bottom: 20px;

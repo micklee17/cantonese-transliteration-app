@@ -20,6 +20,29 @@ interface Props {
   onFxChange: (enabled: boolean) => void;
 }
 
+function ToggleSwitch({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      className={`px-switch${checked ? ' on' : ''}`}
+      onClick={() => onChange(!checked)}
+    >
+      <span className="px-switch-knob" />
+    </button>
+  );
+}
+
 export function SettingsModal({
   open,
   onClose,
@@ -100,24 +123,22 @@ export function SettingsModal({
           </div>
         </div>
 
-        {/* Selectable preference buttons (no repetitive toggle switches) */}
-        <div className="chip-grid">
-          <button
-            type="button"
-            className={`px-btn px-chip${improveModel ? ' px-btn-primary selected' : ''}`}
-            aria-pressed={improveModel}
-            onClick={() => onImproveModelChange(!improveModel)}
-          >
-            {strings.improveModel}
-          </button>
-          <button
-            type="button"
-            className={`px-btn px-chip${fxEnabled ? ' px-btn-primary selected' : ''}`}
-            aria-pressed={fxEnabled}
-            onClick={() => onFxChange(!fxEnabled)}
-          >
-            {strings.fx}
-          </button>
+        {/* Toggle switches for boolean preferences */}
+        <div className="setting-row">
+          <span>{strings.improveModel}</span>
+          <ToggleSwitch
+            checked={improveModel}
+            onChange={onImproveModelChange}
+            label={strings.improveModel}
+          />
+        </div>
+        <div className="setting-row">
+          <span>{strings.fx}</span>
+          <ToggleSwitch
+            checked={fxEnabled}
+            onChange={onFxChange}
+            label={strings.fx}
+          />
         </div>
       </div>
     </div>
