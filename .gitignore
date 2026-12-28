@@ -1,0 +1,61 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Web app build & deps
+web_app/node_modules/
+web_app/dist/
+web_app/dev-dist/
+web_app/public/data/trie.txt
+web_app/public/data/jyutping_to_mandarin_pinyin.json
+web_app/public/data/phrase_overrides.json
+web_app/public/data/colloquial_cache.json
+web_app/public/data/l1_l2_deterministic_rules.json
+web_app/public/data/safe_s2t_table.json
+web_app/public/data/LICENSE_TOJYUTPING.txt
+
+# Internal research, local infra & dev scripts (kept locally only)
+cantonese_converter_research/
+cloudflare_worker/
+backend/
+tool/build_standalone_apk.ps1
+tool/publish_hf_model.py
+tool/push_v2_2_model_android.ps1
+tool/generate_v2_2_assets_and_golden.py
+
+# Local state & secrets
+.wrangler/
+*.local
+.env
+.env.*
+!.env.example
+
+# Heavy ML artifacts & caches
+__pycache__/
+*.pyc
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+*.bin
+*.tar.bz2
+*.zip
+*.dat
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
